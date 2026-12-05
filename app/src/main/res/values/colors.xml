@@ -7,4 +7,65 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Warna Utama -->
+    <color name="primary">#102F5C</color>
+    <color name="primary_dark">#0B2345</color>
+    <color name="primary_light">#244A7C</color>
+
+    <!-- Warna Sekunder -->
+    <color name="secondary">#2478BD</color>
+    <color name="secondary_dark">#17649F</color>
+    <color name="secondary_light">#DCEBFA</color>
+
+    <!-- Warna Aksen -->
+    <color name="accent_yellow">#F5B52E</color>
+    <color name="accent_orange">#E99B27</color>
+
+    <!-- Background -->
+    <color name="background">#F7F9FC</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_variant">#EDF3F9</color>
+    <color name="surface_blue">#EAF3FC</color>
+
+    <!-- Warna Teks -->
+    <color name="text_primary">#172B45</color>
+    <color name="text_secondary">#64748B</color>
+    <color name="text_hint">#94A3B8</color>
+    <color name="text_white">#FFFFFF</color>
+    <color name="text_link">#2478BD</color>
+
+    <!-- Border dan Divider -->
+    <color name="border">#DCE4EE</color>
+    <color name="divider">#E8EDF3</color>
+    <color name="outline">#B9C9DA</color>
+
+    <!-- Status -->
+    <color name="success">#23865B</color>
+    <color name="success_light">#E5F5EC</color>
+    <color name="warning">#D99418</color>
+    <color name="warning_light">#FFF4D9</color>
+    <color name="error">#D64545</color>
+    <color name="error_light">#FDECEC</color>
+    <color name="info">#2478BD</color>
+    <color name="info_light">#E6F2FC</color>
+
+    <!-- Warna AI -->
+    <color name="rule_based_ai">#2478BD</color>
+    <color name="contextual_ai">#102F5C</color>
+    <color name="ai_bubble">#EAF3FC</color>
+    <color name="user_bubble">#102F5C</color>
+
+    <!-- Warna Tingkat Penguasaan -->
+    <color name="mastery_low">#D64545</color>
+    <color name="mastery_medium">#E9A326</color>
+    <color name="mastery_high">#23865B</color>
+
+    <!-- Warna Netral -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="gray">#94A3B8</color>
+    <color name="light_gray">#F1F5F9</color>
+    <color name="dark_gray">#475569</color>
+
 </resources>
