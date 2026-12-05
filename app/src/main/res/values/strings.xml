@@ -1,3 +1,346 @@
 <resources>
     <string name="app_name">StudyPilot</string>
+    <string name="app_tagline">Temukan Cara Belajar Terbaikmu</string>
+    <string name="app_description">Asisten belajar cerdas yang membantumu memahami materi, mengukur pemahaman, dan meningkatkan kemampuan belajar.</string>
+    <string name="app_welcome">Selamat Datang di StudyPilot</string>
+
+    <!-- =============================== -->
+    <!-- SPLASH SCREEN -->
+    <!-- =============================== -->
+
+    <string name="splash_loading">Menyiapkan pengalaman belajarmu...</string>
+    <string name="splash_subtitle">Belajar lebih terarah, pahami setiap materi.</string>
+
+    <!-- =============================== -->
+    <!-- ONBOARDING -->
+    <!-- =============================== -->
+
+    <string name="onboarding_title_1">Materi Terstruktur</string>
+    <string name="onboarding_desc_1">Atur materi perkuliahan berdasarkan mata kuliah, pertemuan, dan topik.</string>
+
+    <string name="onboarding_title_2">AI Membantu Belajar</string>
+    <string name="onboarding_desc_2">Dapatkan penjelasan, ringkasan, dan bantuan memahami materi dengan AI.</string>
+
+    <string name="onboarding_title_3">Kenali Kemampuanmu</string>
+    <string name="onboarding_desc_3">Evaluasi pemahaman dan dapatkan rekomendasi belajar sesuai hasil belajarmu.</string>
+
+    <string name="button_next">Selanjutnya</string>
+    <string name="button_skip">Lewati</string>
+    <string name="button_start">Mulai Belajar</string>
+
+    <!-- =============================== -->
+    <!-- AUTENTIKASI -->
+    <!-- =============================== -->
+
+    <string name="login_title">Selamat Datang Kembali</string>
+    <string name="login_subtitle">Masuk untuk melanjutkan perjalanan belajarmu.</string>
+    <string name="login_email">Email Mahasiswa</string>
+    <string name="login_password">Kata Sandi</string>
+    <string name="login_forgot_password">Lupa Kata Sandi?</string>
+    <string name="login_button">Masuk</string>
+    <string name="login_no_account">Belum memiliki akun?</string>
+    <string name="login_register_link">Daftar Sekarang</string>
+
+    <string name="register_title">Buat Akun Mahasiswa</string>
+    <string name="register_subtitle">Daftar untuk mulai menggunakan StudyPilot.</string>
+    <string name="register_name">Nama Lengkap</string>
+    <string name="register_email">Email Mahasiswa</string>
+    <string name="register_nim">Nomor Induk Mahasiswa (NIM)</string>
+    <string name="register_password">Kata Sandi</string>
+    <string name="register_confirm_password">Konfirmasi Kata Sandi</string>
+    <string name="register_button">Buat Akun</string>
+    <string name="register_have_account">Sudah memiliki akun?</string>
+    <string name="register_login_link">Masuk</string>
+
+    <string name="logout">Keluar</string>
+    <string name="logout_confirmation">Apakah kamu yakin ingin keluar dari akun?</string>
+
+    <!-- =============================== -->
+    <!-- UMUM -->
+    <!-- =============================== -->
+
+    <string name="button_save">Simpan</string>
+    <string name="button_cancel">Batal</string>
+    <string name="button_delete">Hapus</string>
+    <string name="button_edit">Ubah</string>
+    <string name="button_add">Tambah</string>
+    <string name="button_search">Cari</string>
+    <string name="button_detail">Lihat Detail</string>
+    <string name="button_back">Kembali</string>
+    <string name="button_submit">Kirim</string>
+    <string name="button_retry">Coba Lagi</string>
+    <string name="button_confirm">Konfirmasi</string>
+    <string name="button_continue">Lanjutkan</string>
+    <string name="button_finish">Selesai</string>
+    <string name="button_start_quiz">Mulai Quiz</string>
+    <string name="button_start_practice">Mulai Practice</string>
+    <string name="button_view_all">Lihat Semua</string>
+
+    <string name="label_loading">Memuat data...</string>
+    <string name="label_search">Cari sesuatu...</string>
+    <string name="label_required">Wajib diisi</string>
+    <string name="label_optional">Opsional</string>
+    <string name="label_no_data">Belum ada data.</string>
+    <string name="label_error">Terjadi kesalahan.</string>
+    <string name="label_success">Berhasil!</string>
+
+    <!-- =============================== -->
+    <!-- NAVIGASI -->
+    <!-- =============================== -->
+
+    <string name="nav_home">Beranda</string>
+    <string name="nav_courses">Mata Kuliah</string>
+    <string name="nav_ai">AI Belajar</string>
+    <string name="nav_history">Riwayat</string>
+    <string name="nav_profile">Profil</string>
+
+    <!-- =============================== -->
+    <!-- DASHBOARD -->
+    <!-- =============================== -->
+
+    <string name="dashboard_greeting">Halo, %1$s!</string>
+    <string name="dashboard_subtitle">Siap melanjutkan belajarmu hari ini?</string>
+    <string name="dashboard_title">Dashboard</string>
+    <string name="dashboard_overview">Ringkasan Pembelajaran</string>
+    <string name="dashboard_mastery">Tingkat Pemahaman</string>
+    <string name="dashboard_learning_progress">Progres Belajar</string>
+    <string name="dashboard_total_courses">Total Mata Kuliah</string>
+    <string name="dashboard_total_materials">Total Materi</string>
+    <string name="dashboard_completed_quiz">Quiz Selesai</string>
+    <string name="dashboard_average_score">Nilai Rata-rata</string>
+    <string name="dashboard_quick_access">Akses Cepat</string>
+    <string name="dashboard_ai_title">Asisten Belajar AI</string>
+    <string name="dashboard_ai_desc">Tanyakan hal yang ingin kamu pelajari.</string>
+    <string name="dashboard_recommendation">Rekomendasi Belajar</string>
+    <string name="dashboard_recent_material">Materi Terakhir Dibuka</string>
+    <string name="dashboard_continue_learning">Lanjutkan Belajar</string>
+
+    <!-- =============================== -->
+    <!-- MATA KULIAH -->
+    <!-- =============================== -->
+
+    <string name="course_title">Mata Kuliah</string>
+    <string name="course_add">Tambah Mata Kuliah</string>
+    <string name="course_edit">Ubah Mata Kuliah</string>
+    <string name="course_detail">Detail Mata Kuliah</string>
+    <string name="course_name">Nama Mata Kuliah</string>
+    <string name="course_code">Kode Mata Kuliah</string>
+    <string name="course_description">Deskripsi Mata Kuliah</string>
+    <string name="course_search">Cari mata kuliah...</string>
+    <string name="course_empty">Belum ada mata kuliah.</string>
+    <string name="course_delete_confirmation">Apakah kamu yakin ingin menghapus mata kuliah ini?</string>
+
+    <!-- =============================== -->
+    <!-- PERTEMUAN / TOPIK -->
+    <!-- =============================== -->
+
+    <string name="topic_title">Pertemuan dan Topik</string>
+    <string name="topic_add">Tambah Pertemuan</string>
+    <string name="topic_edit">Ubah Pertemuan</string>
+    <string name="topic_detail">Detail Pertemuan</string>
+    <string name="topic_name">Nama Pertemuan atau Topik</string>
+    <string name="topic_number">Pertemuan Ke-</string>
+    <string name="topic_description">Deskripsi Pertemuan</string>
+    <string name="topic_search">Cari pertemuan atau topik...</string>
+    <string name="topic_empty">Belum ada pertemuan atau topik.</string>
+
+    <!-- =============================== -->
+    <!-- MATERI -->
+    <!-- =============================== -->
+
+    <string name="material_title">Materi Pembelajaran</string>
+    <string name="material_add">Tambah Materi</string>
+    <string name="material_edit">Ubah Materi</string>
+    <string name="material_detail">Detail Materi</string>
+    <string name="material_name">Judul Materi</string>
+    <string name="material_description">Deskripsi Materi</string>
+    <string name="material_search">Cari materi...</string>
+    <string name="material_upload">Unggah Materi</string>
+    <string name="material_upload_instruction">Pilih dokumen atau gambar materi yang ingin diunggah.</string>
+    <string name="material_select_file">Pilih File</string>
+    <string name="material_select_image">Pilih Gambar</string>
+    <string name="material_supported_files">Format yang didukung: PDF, DOCX, PPT, PPTX, teks, dan gambar.</string>
+    <string name="material_empty">Belum ada materi pembelajaran.</string>
+    <string name="material_processing">Materi sedang diproses...</string>
+    <string name="material_processed">Materi berhasil diproses.</string>
+    <string name="material_processing_failed">Materi gagal diproses.</string>
+    <string name="material_delete_confirmation">Apakah kamu yakin ingin menghapus materi ini?</string>
+    <string name="material_history">Riwayat Materi</string>
+
+    <!-- =============================== -->
+    <!-- RULE-BASED AI -->
+    <!-- =============================== -->
+
+    <string name="rule_ai_title">Rule-Based AI</string>
+    <string name="rule_ai_subtitle">Asisten belajar untuk pertanyaan umum.</string>
+    <string name="rule_ai_welcome">Halo! Ada yang bisa aku bantu dalam kegiatan belajarmu?</string>
+    <string name="rule_ai_input_hint">Tanyakan sesuatu tentang materi...</string>
+    <string name="rule_ai_empty">Mulai percakapan dengan asisten belajar.</string>
+    <string name="rule_ai_suggestion_1">Bantu aku memahami materi.</string>
+    <string name="rule_ai_suggestion_2">Apa saja materi yang perlu aku pelajari?</string>
+    <string name="rule_ai_suggestion_3">Jelaskan konsep yang belum aku pahami.</string>
+
+    <!-- =============================== -->
+    <!-- CONTEXTUAL AI -->
+    <!-- =============================== -->
+
+    <string name="contextual_ai_title">Contextual AI</string>
+    <string name="contextual_ai_subtitle">Asisten AI berdasarkan materi yang sedang kamu pelajari.</string>
+    <string name="contextual_ai_welcome">Halo! Aku siap membantu memahami materi ini.</string>
+    <string name="contextual_ai_input_hint">Tanyakan sesuatu tentang materi ini...</string>
+    <string name="contextual_ai_summary">Ringkasan Materi</string>
+    <string name="contextual_ai_explanation">Penjelasan Materi</string>
+    <string name="contextual_ai_generate_summary">Buat Ringkasan</string>
+    <string name="contextual_ai_generate_explanation">Jelaskan Materi</string>
+    <string name="contextual_ai_generate_quiz">Buat Quiz</string>
+    <string name="contextual_ai_analyze">Analisis Hasil Evaluasi</string>
+    <string name="contextual_ai_empty">Mulai bertanya berdasarkan materi yang dipilih.</string>
+
+    <!-- =============================== -->
+    <!-- PRACTICE -->
+    <!-- =============================== -->
+
+    <string name="practice_title">Practice</string>
+    <string name="practice_subtitle">Latihan untuk memperkuat pemahamanmu.</string>
+    <string name="practice_instruction">Pilih jawaban yang menurutmu paling tepat.</string>
+    <string name="practice_question">Pertanyaan</string>
+    <string name="practice_correct">Jawaban Benar!</string>
+    <string name="practice_incorrect">Jawaban Belum Tepat.</string>
+    <string name="practice_explanation">Pembahasan Jawaban</string>
+    <string name="practice_result">Hasil Practice</string>
+    <string name="practice_empty">Belum ada latihan tersedia.</string>
+    <string name="practice_score">Skor Practice: %1$d</string>
+
+    <!-- =============================== -->
+    <!-- QUIZ -->
+    <!-- =============================== -->
+
+    <string name="quiz_title">Quiz</string>
+    <string name="quiz_subtitle">Uji pemahamanmu terhadap materi.</string>
+    <string name="quiz_instruction">Kerjakan semua soal sebelum waktu habis.</string>
+    <string name="quiz_question_number">Soal %1$d dari %2$d</string>
+    <string name="quiz_timer">Sisa Waktu</string>
+    <string name="quiz_duration">10 menit</string>
+    <string name="quiz_submit">Kumpulkan Jawaban</string>
+    <string name="quiz_submit_confirmation">Apakah kamu yakin ingin mengumpulkan jawaban?</string>
+    <string name="quiz_time_finished">Waktu quiz telah habis. Jawaban akan dikumpulkan otomatis.</string>
+    <string name="quiz_result">Hasil Quiz</string>
+    <string name="quiz_score">Nilai Quiz</string>
+    <string name="quiz_total_questions">Jumlah Soal</string>
+    <string name="quiz_correct_answers">Jawaban Benar</string>
+    <string name="quiz_wrong_answers">Jawaban Salah</string>
+    <string name="quiz_retake">Ulangi Quiz</string>
+    <string name="quiz_empty">Belum ada quiz tersedia.</string>
+    <string name="quiz_connection_failed">Koneksi terputus. Percobaan quiz dinyatakan gagal dan kamu perlu mengulanginya.</string>
+
+    <!-- =============================== -->
+    <!-- TINGKAT KESULITAN -->
+    <!-- =============================== -->
+
+    <string name="difficulty_easy">Mudah</string>
+    <string name="difficulty_medium">Sedang</string>
+    <string name="difficulty_hard">Sulit</string>
+
+    <!-- =============================== -->
+    <!-- EVALUASI -->
+    <!-- =============================== -->
+
+    <string name="evaluation_title">Evaluasi Pembelajaran</string>
+    <string name="evaluation_subtitle">Kenali tingkat pemahamanmu berdasarkan hasil quiz.</string>
+    <string name="evaluation_score">Nilai Evaluasi</string>
+    <string name="evaluation_analysis">Analisis Hasil</string>
+    <string name="evaluation_strength">Kelebihan yang Dikuasai</string>
+    <string name="evaluation_weakness">Materi yang Perlu Ditingkatkan</string>
+    <string name="evaluation_recommendation">Saran Pembelajaran</string>
+    <string name="evaluation_empty">Belum ada hasil evaluasi.</string>
+
+    <!-- =============================== -->
+    <!-- TINGKAT PENGUASAAN -->
+    <!-- =============================== -->
+
+    <string name="mastery_not_understood">Belum Menguasai</string>
+    <string name="mastery_understood">Cukup Memahami</string>
+    <string name="mastery_mastered">Menguasai</string>
+    <string name="mastery_range_low">0–49</string>
+    <string name="mastery_range_medium">50–74</string>
+    <string name="mastery_range_high">75–100</string>
+
+    <!-- =============================== -->
+    <!-- REKOMENDASI -->
+    <!-- =============================== -->
+
+    <string name="recommendation_title">Rekomendasi Belajar</string>
+    <string name="recommendation_subtitle">Saran belajar berdasarkan hasil evaluasimu.</string>
+    <string name="recommendation_material">Materi yang Direkomendasikan</string>
+    <string name="recommendation_reason">Alasan Rekomendasi</string>
+    <string name="recommendation_action">Mulai Pelajari</string>
+    <string name="recommendation_empty">Belum ada rekomendasi pembelajaran.</string>
+
+    <!-- =============================== -->
+    <!-- RIWAYAT -->
+    <!-- =============================== -->
+
+    <string name="history_title">Riwayat Pembelajaran</string>
+    <string name="history_subtitle">Lihat aktivitas belajar yang telah kamu lakukan.</string>
+    <string name="history_material">Riwayat Materi</string>
+    <string name="history_practice">Riwayat Practice</string>
+    <string name="history_quiz">Riwayat Quiz</string>
+    <string name="history_ai">Riwayat Percakapan AI</string>
+    <string name="history_empty">Belum ada riwayat pembelajaran.</string>
+
+    <!-- =============================== -->
+    <!-- PROGRESS -->
+    <!-- =============================== -->
+
+    <string name="progress_title">Progres Pembelajaran</string>
+    <string name="progress_subtitle">Pantau perkembangan kemampuan belajarmu.</string>
+    <string name="progress_overall">Progres Keseluruhan</string>
+    <string name="progress_mastery">Tingkat Penguasaan</string>
+    <string name="progress_course">Progres Mata Kuliah</string>
+    <string name="progress_material">Progres Materi</string>
+    <string name="progress_quiz">Perkembangan Nilai Quiz</string>
+    <string name="progress_empty">Belum ada progres pembelajaran.</string>
+
+    <!-- =============================== -->
+    <!-- STATUS PEMROSESAN -->
+    <!-- =============================== -->
+
+    <string name="status_waiting">Menunggu</string>
+    <string name="status_processing">Diproses</string>
+    <string name="status_completed">Selesai</string>
+    <string name="status_failed">Gagal</string>
+    <string name="status_ongoing">Berlangsung</string>
+
+    <!-- =============================== -->
+    <!-- PROFIL -->
+    <!-- =============================== -->
+
+    <string name="profile_title">Profil Saya</string>
+    <string name="profile_name">Nama Lengkap</string>
+    <string name="profile_email">Email</string>
+    <string name="profile_prodi">Program Studi</string>
+    <string name="profile_edit">Ubah Profil</string>
+    <string name="profile_settings">Pengaturan</string>
+    <string name="profile_logout">Keluar Akun</string>
+
+    <!-- =============================== -->
+    <!-- VALIDASI DAN PESAN -->
+    <!-- =============================== -->
+
+    <string name="error_empty_field">Kolom ini tidak boleh kosong.</string>
+    <string name="error_invalid_email">Format email tidak valid.</string>
+    <string name="error_password_short">Kata sandi minimal 8 karakter.</string>
+    <string name="error_password_mismatch">Konfirmasi kata sandi tidak sesuai.</string>
+    <string name="error_login_failed">Email atau kata sandi salah.</string>
+    <string name="error_register_failed">Pendaftaran akun gagal.</string>
+    <string name="error_connection">Tidak dapat terhubung ke server.</string>
+    <string name="error_file_format">Format file tidak didukung.</string>
+    <string name="error_file_size">Ukuran file melebihi batas yang ditentukan.</string>
+    <string name="error_general">Terjadi kesalahan. Silakan coba kembali.</string>
+
+    <string name="success_login">Berhasil masuk ke StudyPilot.</string>
+    <string name="success_register">Akun berhasil dibuat.</string>
+    <string name="success_save">Data berhasil disimpan.</string>
+    <string name="success_delete">Data berhasil dihapus.</string>
+    <string name="success_upload">Materi berhasil diunggah.</string>
 </resources>
