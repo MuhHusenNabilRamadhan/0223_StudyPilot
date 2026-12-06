@@ -18,3 +18,10 @@
 - **Konfigurasi Jaringan Android** (`<hash>`): Izin INTERNET dan network security config untuk akses HTTP ke server lokal saat development.
 - **Scaffold Backend Laravel** (`<hash>`): Instalasi Laravel + Sanctum(Auth), route `/api/v1` sesuai SRS, `config/studypilot.php` (upload, AI, OCR, RAG, adaptive), `.env` MySQL XAMPP, dan respons error API dalam format JSON.
 
+```Progress Meet 12```
+
+- Resource Android: Membuat dan menyesuaikan colors.xml, dimens.xml, dan strings.xml untuk kebutuhan tampilan aplikasi StudyPilot.
+- Color Palette: Menambahkan palet warna utama StudyPilot sebagai dasar konsistensi desain antarmuka.
+- Dimens: Mengatur ukuran teks, spacing, padding, corner radius, tombol, ikon, dan komponen UI.
+- Strings: Menambahkan kumpulan teks aplikasi untuk kebutuhan autentikasi, dashboard, manajemen materi, AI, Practice, Quiz, Evaluasi, Rekomendasi, Riwayat, dan Progress.
+- Konfigurasi Gradle & Dependency: Memperbarui build.gradle.kts untuk konfigurasi modul aplikasi serta libs.versions.toml untuk pengelolaan versi plugin dan dependency.
