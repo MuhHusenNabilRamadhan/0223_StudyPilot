@@ -5,3 +5,16 @@
 ```Progress Meet 10 : Perancangan Skema Database, ERD dan RAT```
 
 <img width="1525" height="773" alt="image" src="https://github.com/user-attachments/assets/8002f4a0-7e54-42d2-a248-8b1025d67f1e" />
+
+```Progress Meet 11 ```
+
+<img width="491" height="745" alt="image" src="https://github.com/user-attachments/assets/218b0aee-3be1-4556-8eab-eb31c3a8b492" />
+<img width="292" height="607" alt="image" src="https://github.com/user-attachments/assets/b3ac268d-73c0-417c-a247-55f9bea9a936" />
+
+
+- **Finalisasi SRS**
+- **Struktur Folder Android** (`<hash>`): Pembagian package MVVM (`apiservice`, `modeldata`, `repositori`, `uicontroller/route`, `view`, `viewmodel`, `util`) 
+- **Konfigurasi Gradle & Dependency** (`<hash>`): Version catalog (`libs.versions.toml`) dan `build.gradle.kts` untuk Retrofit, OkHttp, kotlinx-serialization, Navigation Compose, DataStore, Coil, serta `BASE_URL` lewat BuildConfig.
+- **Konfigurasi Jaringan Android** (`<hash>`): Izin INTERNET dan network security config untuk akses HTTP ke server lokal saat development.
+- **Scaffold Backend Laravel** (`<hash>`): Instalasi Laravel + Sanctum(Auth), route `/api/v1` sesuai SRS, `config/studypilot.php` (upload, AI, OCR, RAG, adaptive), `.env` MySQL XAMPP, dan respons error API dalam format JSON.
+
