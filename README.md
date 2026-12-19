@@ -32,3 +32,11 @@
 - **Data Request & Response:** Menambahkan struktur data seperti `ApiResponse`, `DataUser`, `DataMataKuliah`, `DataMateri`, `DataTopik`, `DataChat`, `DataQuiz`, `DataEvaluasi`, `DataPractice`, `DataRekomendasi`, dan model data lainnya.
 - **Remote:** Membuat konfigurasi komunikasi API dengan backend melalui `ApiConfig`, `AuthInterceptor`, serta package `service` untuk pengelolaan layanan jaringan.
 - **Local:** Membuat `SessionManager.kt` untuk mengelola penyimpanan sesi pengguna pada aplikasi StudyPilot.
+
+```Progress Meet 14```
+
+- **Dependency Injection (DI):** Membuat dan mengatur dependency injection pada package `di` melalui `AplikasiStudyPilot.kt` dan `ContainerApp.kt` untuk mengelola serta menyediakan dependency yang dibutuhkan aplikasi StudyPilot.
+- **Local:** Menambahkan `SessionManager.kt` untuk mengelola penyimpanan dan sesi pengguna pada aplikasi.
+- **Remote:** Membuat konfigurasi komunikasi API melalui `ApiConfig.kt` serta `AuthInterceptor.kt` untuk mengatur koneksi Retrofit dan autentikasi pada setiap request ke backend.
+- **Util:** Menambahkan berbagai helper aplikasi, meliputi `ErrorHandler.kt` untuk penanganan error, `FileUploadHelper.kt` untuk upload file, `FormatTeks.kt` untuk pemformatan teks, `JsonConfig.kt` untuk konfigurasi JSON, dan `ValidasiInput.kt` untuk validasi input.
+- **Theme:** Menambahkan konfigurasi tampilan aplikasi melalui package `theme`, meliputi pengaturan warna, tema, dan tipografi.
