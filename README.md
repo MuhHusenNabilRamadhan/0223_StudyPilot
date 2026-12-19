@@ -25,3 +25,10 @@
 - Dimens: Mengatur ukuran teks, spacing, padding, corner radius, tombol, ikon, dan komponen UI.
 - Strings: Menambahkan kumpulan teks aplikasi untuk kebutuhan autentikasi, dashboard, manajemen materi, AI, Practice, Quiz, Evaluasi, Rekomendasi, Riwayat, dan Progress.
 - Konfigurasi Gradle & Dependency: Memperbarui build.gradle.kts untuk konfigurasi modul aplikasi serta libs.versions.toml untuk pengelolaan versi plugin dan dependency.
+
+```Progress Meet 13```
+
+- **Model Data:** Membuat dan mengelompokkan model data aplikasi StudyPilot pada package `modeldata` untuk kebutuhan pertukaran data antara aplikasi dan backend.
+- **Data Request & Response:** Menambahkan struktur data seperti `ApiResponse`, `DataUser`, `DataMataKuliah`, `DataMateri`, `DataTopik`, `DataChat`, `DataQuiz`, `DataEvaluasi`, `DataPractice`, `DataRekomendasi`, dan model data lainnya.
+- **Remote:** Membuat konfigurasi komunikasi API dengan backend melalui `ApiConfig`, `AuthInterceptor`, serta package `service` untuk pengelolaan layanan jaringan.
+- **Local:** Membuat `SessionManager.kt` untuk mengelola penyimpanan sesi pengguna pada aplikasi StudyPilot.
