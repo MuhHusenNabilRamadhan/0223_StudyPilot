@@ -40,3 +40,6 @@
 - **Remote:** Membuat konfigurasi komunikasi API melalui `ApiConfig.kt` serta `AuthInterceptor.kt` untuk mengatur koneksi Retrofit dan autentikasi pada setiap request ke backend.
 - **Util:** Menambahkan berbagai helper aplikasi, meliputi `ErrorHandler.kt` untuk penanganan error, `FileUploadHelper.kt` untuk upload file, `FormatTeks.kt` untuk pemformatan teks, `JsonConfig.kt` untuk konfigurasi JSON, dan `ValidasiInput.kt` untuk validasi input.
 - **Theme:** Menambahkan konfigurasi tampilan aplikasi melalui package `theme`, meliputi pengaturan warna, tema, dan tipografi.
+
+```Progress Meet 15```
+- Mengetes API dalam Postman dan endpoint
