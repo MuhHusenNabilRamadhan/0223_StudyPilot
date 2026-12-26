@@ -48,7 +48,6 @@
 - **Pengujian Endpoint:** Memvalidasi endpoint utama, meliputi autentikasi, mata kuliah, topik, materi, AI Chat, Practice, Quiz, Evaluasi, dan Dashboard.
 - **Perbaikan Fitur AI:** Menyempurnakan layanan Rule-Based AI dan Contextual AI agar dapat memproses permintaan serta menyimpan riwayat percakapan dengan baik.
 - **Pengujian dan Validasi:** Melakukan pengujian fungsional serta pemeriksaan kode untuk mengidentifikasi dan memperbaiki kesalahan pada backend.
-- **GitHub Repository:** Menginisialisasi Git, membuat commit awal, dan mengunggah source code backend StudyPilot ke GitHub.
 
 **Repository Backend:**  
 https://github.com/MuhHusenNabilRamadhan/0223_API_StudyPilot
