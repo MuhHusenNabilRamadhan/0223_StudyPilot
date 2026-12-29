@@ -52,3 +52,13 @@
 **Repository Backend:**  
 https://github.com/MuhHusenNabilRamadhan/0223_API_StudyPilot
 
+```Progress Week 16```
+
+- **Dashboard:** Melakukan penyesuaian integrasi data Dashboard agar sesuai dengan respons API Laravel. Data yang ditangani meliputi ringkasan progres belajar, materi terakhir dipelajari, penguasaan topik, dan rekomendasi pembelajaran.
+- **Riwayat:** Menyesuaikan pemetaan data riwayat aktivitas dan percakapan AI dari backend. Aktivitas dikelompokkan berdasarkan jenisnya, meliputi Practice, Quiz, dan Evaluasi, serta tetap mendukung riwayat percakapan AI.
+- **DTO / Model Data:** Melakukan pemeriksaan dan penyesuaian struktur DTO Android agar sesuai dengan format respons API Laravel (`success`, `message`, dan `data`), khususnya pada data Dashboard, Progress, dan History.
+- **Rekomendasi:** Mempertahankan struktur data rekomendasi yang digunakan pada Dashboard, Hasil Evaluasi, dan komponen `KartuBelajar`, meliputi judul, deskripsi, alasan rekomendasi, dan tingkat kesulitan yang disarankan.
+- **ViewModel dan Repository:** Memeriksa alur pengambilan data Dashboard dan Riwayat melalui `RepositoryDashboard`, termasuk pengelolaan kondisi loading, berhasil, dan gagal.
+- **UI dan Navigasi:** Mempertahankan tampilan progres belajar, materi terakhir, evaluasi terakhir, penguasaan topik, rekomendasi, serta filter riwayat berdasarkan kategori aktivitas.
+- **Integrasi API:** Melakukan audit kesesuaian kontrak komunikasi Android–Laravel tanpa mengubah endpoint backend yang sudah tersedia. Konfigurasi `ApiConfig.kt` dan respons dasar `ApiResponse.kt` tetap dipertahankan karena sudah sesuai dengan kebutuhan integrasi.
+
