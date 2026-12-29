@@ -14,12 +14,22 @@ android {
 
     defaultConfig {
         applicationId = "com.example.studypilot"
+
         minSdk = 24
         targetSdk = 37
+
         versionCode = 1
         versionName = "1.0"
 
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        testInstrumentationRunner =
+            "androidx.test.runner.AndroidJUnitRunner"
+
+        // Backend Laravel - Android Emulator
+        buildConfigField(
+            "String",
+            "BASE_URL",
+            "\"http://10.0.2.2:8000/api/v1/\""
+        )
     }
 
     buildTypes {
@@ -37,14 +47,18 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
 dependencies {
+
     // Jetpack Compose
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.material.icons.extended)
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
@@ -73,7 +87,7 @@ dependencies {
     // Image Loading
     implementation(libs.coil.compose)
 
-    // Core
+    // Android Core
     implementation(libs.androidx.core.ktx)
 
     // Unit Testing
