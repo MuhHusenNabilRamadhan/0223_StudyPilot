@@ -1,124 +1,202 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!-- =============================== -->
-    <!-- UKURAN TEKS (sp) -->
-    <!-- =============================== -->
+    <!-- LOGIN SCREEN -->
+    <dimen name="login_screen_horizontal">24dp</dimen>
+    <dimen name="login_screen_vertical">20dp</dimen>
+    <dimen name="login_top_spacing">12dp</dimen>
+    <dimen name="login_bottom_spacing">8dp</dimen>
 
-    <dimen name="text_extra_small">10sp</dimen>
-    <dimen name="text_small">12sp</dimen>
-    <dimen name="text_caption">13sp</dimen>
-    <dimen name="text_body_small">14sp</dimen>
-    <dimen name="text_body">16sp</dimen>
-    <dimen name="text_subtitle">18sp</dimen>
-    <dimen name="text_title">20sp</dimen>
-    <dimen name="text_heading">24sp</dimen>
-    <dimen name="text_display">28sp</dimen>
-    <dimen name="text_splash">30sp</dimen>
+    <!-- BRAND -->
+    <dimen name="login_brand_radius">50dp</dimen>
+    <dimen name="login_brand_horizontal">20dp</dimen>
+    <dimen name="login_brand_vertical">10dp</dimen>
+    <dimen name="login_brand_spacing">10dp</dimen>
 
-    <!-- =============================== -->
-    <!-- SPACING / JARAK (dp) -->
-    <!-- =============================== -->
+    <!-- HEADER -->
+    <dimen name="login_header_spacing">24dp</dimen>
+    <dimen name="login_subtitle_spacing">8dp</dimen>
+    <dimen name="login_card_spacing">28dp</dimen>
 
-    <dimen name="spacing_xs">4dp</dimen>
-    <dimen name="spacing_sm">8dp</dimen>
-    <dimen name="spacing_md">12dp</dimen>
-    <dimen name="spacing_lg">16dp</dimen>
-    <dimen name="spacing_xl">20dp</dimen>
-    <dimen name="spacing_2xl">24dp</dimen>
-    <dimen name="spacing_3xl">32dp</dimen>
-    <dimen name="spacing_4xl">40dp</dimen>
+    <!-- LOGIN CARD -->
+    <dimen name="login_card_radius">24dp</dimen>
+    <dimen name="login_card_padding">20dp</dimen>
+    <dimen name="login_card_elevation">2dp</dimen>
 
-    <!-- =============================== -->
-    <!-- PADDING LAYAR -->
-    <!-- =============================== -->
+    <!-- FORM -->
+    <dimen name="login_field_spacing">8dp</dimen>
+    <dimen name="login_input_radius">14dp</dimen>
 
-    <dimen name="screen_padding_horizontal">20dp</dimen>
-    <dimen name="screen_padding_vertical">16dp</dimen>
-    <dimen name="screen_padding_top">24dp</dimen>
-    <dimen name="screen_padding_bottom">24dp</dimen>
+    <!-- ERROR -->
+    <dimen name="login_error_radius">12dp</dimen>
+    <dimen name="login_error_padding">12dp</dimen>
+    <dimen name="login_error_spacing">4dp</dimen>
 
-    <!-- =============================== -->
-    <!-- PADDING KOMPONEN -->
-    <!-- =============================== -->
+    <!-- BUTTON -->
+    <dimen name="login_button_spacing">12dp</dimen>
+    <dimen name="login_button_height">54dp</dimen>
+    <dimen name="login_button_radius">14dp</dimen>
+    <dimen name="login_loading_size">20dp</dimen>
+    <dimen name="login_loading_stroke">2dp</dimen>
 
-    <dimen name="card_padding">16dp</dimen>
-    <dimen name="card_padding_small">12dp</dimen>
-    <dimen name="button_padding_horizontal">20dp</dimen>
-    <dimen name="button_padding_vertical">12dp</dimen>
-    <dimen name="input_padding_horizontal">14dp</dimen>
-    <dimen name="input_padding_vertical">12dp</dimen>
+    <!-- FOOTER -->
+    <dimen name="login_footer_spacing">16dp</dimen>
 
-    <!-- =============================== -->
-    <!-- SUDUT / CORNER RADIUS -->
-    <!-- =============================== -->
+    <!-- Registrasi -->
+    <dimen name="register_screen_horizontal">24dp</dimen>
+    <dimen name="register_screen_vertical">20dp</dimen>
+    <dimen name="register_back_size">42dp</dimen>
+    <dimen name="register_back_radius">14dp</dimen>
+    <dimen name="register_badge_radius">50dp</dimen>
+    <dimen name="register_badge_horizontal">12dp</dimen>
+    <dimen name="register_badge_vertical">8dp</dimen>
+    <dimen name="register_badge_spacing">6dp</dimen>
+    <dimen name="register_header_spacing">24dp</dimen>
+    <dimen name="register_subtitle_spacing">8dp</dimen>
+    <dimen name="register_info_spacing">20dp</dimen>
+    <dimen name="register_info_radius">18dp</dimen>
+    <dimen name="register_info_padding">14dp</dimen>
+    <dimen name="register_info_icon_size">48dp</dimen>
+    <dimen name="register_info_icon_radius">12dp</dimen>
+    <dimen name="register_info_text_spacing">4dp</dimen>
+    <dimen name="register_form_spacing">24dp</dimen>
+    <dimen name="register_card_radius">22dp</dimen>
+    <dimen name="register_card_padding">18dp</dimen>
+    <dimen name="register_card_elevation">2dp</dimen>
+    <dimen name="register_field_spacing">10dp</dimen>
+    <dimen name="register_form_title_spacing">4dp</dimen>
+    <dimen name="register_input_radius">14dp</dimen>
+    <dimen name="register_message_radius">12dp</dimen>
+    <dimen name="register_message_padding">12dp</dimen>
+    <dimen name="register_button_spacing">8dp</dimen>
+    <dimen name="register_button_height">54dp</dimen>
+    <dimen name="register_button_radius">14dp</dimen>
+    <dimen name="register_loading_size">20dp</dimen>
+    <dimen name="register_loading_stroke">2dp</dimen>
+    <dimen name="register_footer_spacing">16dp</dimen>
+    <dimen name="register_bottom_spacing">8dp</dimen>
+    <!-- DASHBOARD SCREEN -->
+    <dimen name="dashboard_screen_horizontal">20dp</dimen>
+    <dimen name="dashboard_screen_vertical">18dp</dimen>
+    <dimen name="dashboard_section_spacing">22dp</dimen>
+    <dimen name="dashboard_bottom_spacing">12dp</dimen>
 
-    <dimen name="radius_small">8dp</dimen>
-    <dimen name="radius_medium">12dp</dimen>
-    <dimen name="radius_large">16dp</dimen>
-    <dimen name="radius_extra_large">20dp</dimen>
-    <dimen name="radius_round">100dp</dimen>
+    <!-- HEADER -->
+    <dimen name="dashboard_header_vertical">12dp</dimen>
+    <dimen name="dashboard_header_elevation">2dp</dimen>
+    <dimen name="dashboard_logo_size">42dp</dimen>
+    <dimen name="dashboard_logo_radius">13dp</dimen>
+    <dimen name="dashboard_logo_spacing">10dp</dimen>
+    <dimen name="dashboard_header_action_spacing">2dp</dimen>
 
-    <!-- =============================== -->
-    <!-- TINGGI KOMPONEN -->
-    <!-- =============================== -->
+    <!-- PROGRESS CARD -->
+    <dimen name="dashboard_progress_radius">22dp</dimen>
+    <dimen name="dashboard_progress_padding">20dp</dimen>
+    <dimen name="dashboard_progress_bar_height">9dp</dimen>
+    <dimen name="dashboard_stat_spacing">16dp</dimen>
+    <dimen name="dashboard_stat_divider_height">36dp</dimen>
 
-    <dimen name="button_height">48dp</dimen>
-    <dimen name="button_height_small">40dp</dimen>
-    <dimen name="input_height">52dp</dimen>
-    <dimen name="top_app_bar_height">56dp</dimen>
-    <dimen name="bottom_bar_height">68dp</dimen>
-    <dimen name="search_bar_height">48dp</dimen>
+    <!-- QUICK ACCESS -->
+    <dimen name="dashboard_title_spacing">6dp</dimen>
+    <dimen name="dashboard_quick_card_spacing">8dp</dimen>
+    <dimen name="dashboard_quick_card_height">126dp</dimen>
+    <dimen name="dashboard_quick_card_radius">16dp</dimen>
+    <dimen name="dashboard_quick_card_padding">10dp</dimen>
+    <dimen name="dashboard_quick_icon_size">42dp</dimen>
+    <dimen name="dashboard_quick_icon_radius">12dp</dimen>
+    <dimen name="dashboard_quick_text_spacing">10dp</dimen>
 
-    <!-- =============================== -->
-    <!-- UKURAN IKON -->
-    <!-- =============================== -->
+    <!-- CONTENT CARDS -->
+    <dimen name="dashboard_content_card_radius">18dp</dimen>
+    <dimen name="dashboard_content_card_padding">16dp</dimen>
+    <dimen name="dashboard_card_elevation">2dp</dimen>
+    <dimen name="dashboard_card_content_spacing">10dp</dimen>
+    <dimen name="dashboard_content_icon_size">42dp</dimen>
+    <dimen name="dashboard_content_icon_radius">12dp</dimen>
 
-    <dimen name="icon_extra_small">14dp</dimen>
-    <dimen name="icon_small">18dp</dimen>
-    <dimen name="icon_medium">24dp</dimen>
-    <dimen name="icon_large">32dp</dimen>
-    <dimen name="icon_extra_large">48dp</dimen>
+    <!-- TOPIC MASTERY -->
+    <dimen name="dashboard_topic_padding">16dp</dimen>
+    <dimen name="dashboard_topic_progress_height">7dp</dimen>
 
-    <!-- =============================== -->
-    <!-- KOMPONEN KARTU -->
-    <!-- =============================== -->
+    <!-- LOADING AND ERROR -->
+    <dimen name="dashboard_loading_spacing">14dp</dimen>
+    <dimen name="dashboard_error_padding">24dp</dimen>
 
-    <dimen name="card_elevation">2dp</dimen>
-    <dimen name="card_spacing">12dp</dimen>
-    <dimen name="card_min_height">80dp</dimen>
+    <!-- SMALL SPACING -->
+    <dimen name="dashboard_micro_spacing">4dp</dimen>
+    <dimen name="dashboard_small_spacing">8dp</dimen>
+    <dimen name="dashboard_divider_width">1dp</dimen>
 
-    <!-- =============================== -->
-    <!-- AUTENTIKASI -->
-    <!-- =============================== -->
+    <!-- MANAJEMEN MATERI -->
+    <dimen name="material_screen_horizontal">20dp</dimen>
+    <dimen name="material_header_vertical">14dp</dimen>
+    <dimen name="material_search_radius">14dp</dimen>
+    <dimen name="material_course_card_radius">18dp</dimen>
+    <dimen name="material_topic_card_radius">14dp</dimen>
+    <dimen name="material_item_card_radius">12dp</dimen>
+    <dimen name="material_card_padding">15dp</dimen>
+    <dimen name="material_section_spacing">14dp</dimen>
+    <dimen name="material_item_spacing">8dp</dimen>
+    <dimen name="material_icon_radius">12dp</dimen>
+    <dimen name="material_status_padding">6dp</dimen>
+    <!-- MANAJEMEN MATERI - HEADER DAN PENCARIAN -->
+    <dimen name="material_header_horizontal">20dp</dimen>
+    <dimen name="material_header_elevation">2dp</dimen>
+    <dimen name="material_header_title_spacing">3dp</dimen>
+    <dimen name="material_search_horizontal">20dp</dimen>
+    <dimen name="material_search_vertical">14dp</dimen>
+    <dimen name="material_search_height">54dp</dimen>
 
-    <dimen name="auth_logo_size">64dp</dimen>
-    <dimen name="auth_form_spacing">16dp</dimen>
-    <dimen name="auth_section_spacing">24dp</dimen>
+    <!-- MANAJEMEN MATERI - AKSI -->
+    <dimen name="material_action_horizontal">20dp</dimen>
+    <dimen name="material_action_spacing">10dp</dimen>
+    <dimen name="material_action_height">46dp</dimen>
+    <dimen name="material_action_radius">13dp</dimen>
 
-    <!-- =============================== -->
-    <!-- DASHBOARD -->
-    <!-- =============================== -->
+    <!-- MANAJEMEN MATERI - FORMAT FILE -->
+    <dimen name="material_format_horizontal">20dp</dimen>
+    <dimen name="material_format_vertical">12dp</dimen>
+    <dimen name="material_format_radius">12dp</dimen>
 
-    <dimen name="dashboard_card_height">100dp</dimen>
-    <dimen name="dashboard_stat_icon_size">40dp</dimen>
-    <dimen name="progress_bar_height">8dp</dimen>
+    <!-- MANAJEMEN MATERI - DAFTAR -->
+    <dimen name="material_list_top_spacing">10dp</dimen>
+    <dimen name="material_list_bottom_spacing">24dp</dimen>
+    <dimen name="material_course_padding">16dp</dimen>
+    <dimen name="material_topic_padding">12dp</dimen>
+    <dimen name="material_item_padding">11dp</dimen>
+    <dimen name="material_card_border">1dp</dimen>
+    <dimen name="material_icon_size">42dp</dimen>
+    <dimen name="material_item_icon_size">36dp</dimen>
+    <dimen name="material_message_radius">12dp</dimen>
+    <dimen name="material_message_padding">12dp</dimen>
+    <dimen name="material_dialog_radius">22dp</dimen>
 
-    <!-- =============================== -->
-    <!-- CHAT AI -->
-    <!-- =============================== -->
+    <dimen name="course_list_horizontal">20dp</dimen>
+    <dimen name="course_list_header_vertical">16dp</dimen>
+    <dimen name="course_list_content_vertical">20dp</dimen>
+    <dimen name="course_list_card_spacing">14dp</dimen>
+    <dimen name="course_list_card_radius">20dp</dimen>
+    <dimen name="course_list_card_padding">16dp</dimen>
 
-    <dimen name="chat_bubble_padding">12dp</dimen>
-    <dimen name="chat_bubble_radius">16dp</dimen>
-    <dimen name="chat_input_height">52dp</dimen>
-    <dimen name="chat_avatar_size">32dp</dimen>
+    <dimen name="topic_form_horizontal">20dp</dimen>
+    <dimen name="topic_form_header_vertical">16dp</dimen>
+    <dimen name="topic_form_content_vertical">22dp</dimen>
+    <dimen name="topic_form_section_spacing">20dp</dimen>
+    <dimen name="topic_form_card_radius">20dp</dimen>
+    <dimen name="topic_form_card_padding">18dp</dimen>
+    <dimen name="topic_form_button_height">54dp</dimen>
 
-    <!-- =============================== -->
-    <!-- QUIZ DAN PRACTICE -->
-    <!-- =============================== -->
+    <dimen name="course_form_horizontal">20dp</dimen>
+    <dimen name="course_form_header_vertical">16dp</dimen>
+    <dimen name="course_form_content_vertical">22dp</dimen>
+    <dimen name="course_form_section_spacing">20dp</dimen>
+    <dimen name="course_form_card_radius">20dp</dimen>
+    <dimen name="course_form_card_padding">18dp</dimen>
+    <dimen name="course_form_button_height">54dp</dimen>
 
-    <dimen name="quiz_option_height">52dp</dimen>
-    <dimen name="quiz_option_spacing">10dp</dimen>
-    <dimen name="quiz_question_spacing">20dp</dimen>
+
+
+
+
 
 </resources>
