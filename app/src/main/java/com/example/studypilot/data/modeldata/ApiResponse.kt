@@ -1,10 +1,11 @@
-package com.example.percobaanstudy.data.model
+package com.example.studypilot.data.modeldata
 
-import com.google.gson.annotations.SerializedName
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class ApiResponse<T>(
-    @SerializedName("success") val success: Boolean = true,
-    @SerializedName("message") val message: String? = null,
-    @SerializedName("data") val data: T? = null,
-    @SerializedName("errors") val errors: Map<String, List<String>>? = null
+    val success: Boolean = true,
+    val message: String? = null,
+    val data: T? = null,
+    val errors: Map<String, List<String>>? = null
 )
