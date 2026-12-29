@@ -1,53 +1,74 @@
 package com.example.studypilot.ui.theme
 
-import android.app.Activity
-import android.os.Build
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.ui.graphics.Color
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+    primary = Color(0xFF9CC5FF),
+    onPrimary = NavyPrimary,
+    primaryContainer = NavyPrimaryContainer,
+    onPrimaryContainer = PureWhite,
+
+    secondary = Color(0xFF9CC5FF),
+    onSecondary = NavyPrimary,
+    secondaryContainer = Color(0xFF244A7C),
+    onSecondaryContainer = PureWhite,
+
+    tertiary = AccentYellow,
+    onTertiary = NavyPrimary,
+
+    background = Color(0xFF0D1728),
+    onBackground = PureWhite,
+
+    surface = Color(0xFF142238),
+    onSurface = PureWhite,
+    surfaceVariant = Color(0xFF263A55),
+    onSurfaceVariant = Color(0xFFD0DCEC),
+
+    outline = Color(0xFF526780),
+    error = ErrorRed
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
+    primary = NavyPrimary,
+    onPrimary = PureWhite,
+    primaryContainer = NavyPrimaryContainer,
+    onPrimaryContainer = PureWhite,
 
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+    secondary = MediumBlueSecondary,
+    onSecondary = PureWhite,
+    secondaryContainer = BlueSecondaryContainer,
+    onSecondaryContainer = NavyPrimary,
+
+    tertiary = AccentYellow,
+    onTertiary = NavyPrimary,
+
+    background = AppBackground,
+    onBackground = TextDarkNavy,
+
+    surface = PureWhite,
+    onSurface = TextDarkNavy,
+    surfaceVariant = SurfaceLightBlue,
+    onSurfaceVariant = TextSecondaryGray,
+
+    outline = BorderLightBlue,
+    error = ErrorRed
 )
 
 @Composable
 fun StudyPilotTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
+    val colorScheme = if (darkTheme) {
+        DarkColorScheme
+    } else {
+        LightColorScheme
     }
 
     MaterialTheme(
