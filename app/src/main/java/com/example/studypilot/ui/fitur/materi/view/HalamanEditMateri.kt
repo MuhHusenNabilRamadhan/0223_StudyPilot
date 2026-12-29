@@ -8,11 +8,15 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
@@ -27,15 +31,85 @@ import com.example.studypilot.ui.komponen.HeaderStudyPilot
 fun EditMateriScreen(
     viewModel: EditMateriViewModel,
     onBack: () -> Unit = {},
-    onSelesai: () -> Unit = onBack
+    onSelesai: () -> Unit = onBack,
+    onHapusSelesai: () -> Unit = onSelesai
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    var tampilkanDialogHapus by remember { mutableStateOf(false) }
+    val sedangSibuk = state.sedangMenyimpan || state.sedangMenghapus
 
     LaunchedEffect(state.pesanSukses) {
         if (state.pesanSukses != null) {
             viewModel.hapusPesan()
             onSelesai()
         }
+    }
+
+    LaunchedEffect(state.terhapus) {
+        if (state.terhapus) {
+            viewModel.hapusPesan()
+            onHapusSelesai()
+        }
+    }
+
+    if (tampilkanDialogHapus) {
+        AlertDialog(
+            onDismissRequest = {
+                if (!state.sedangMenghapus) {
+                    tampilkanDialogHapus = false
+                }
+            },
+            icon = {
+                Icon(
+                    imageVector = Icons.Default.Delete,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.error
+                )
+            },
+            title = {
+                Text(
+                    text = "Hapus Materi?",
+                    fontWeight = FontWeight.Bold
+                )
+            },
+            text = {
+                val namaMateri = state.judul.trim().ifBlank { "materi ini" }
+                Text(
+                    text = "Apakah kamu yakin ingin menghapus \"$namaMateri\"? Berkas dan data terkait akan dihapus permanen."
+                )
+            },
+            dismissButton = {
+                OutlinedIconButton(
+                    onClick = { tampilkanDialogHapus = false },
+                    enabled = !state.sedangMenghapus,
+                    modifier = Modifier.semantics { contentDescription = "Batal" }
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Close,
+                        contentDescription = "Batal"
+                    )
+                }
+            },
+            confirmButton = {
+                FilledIconButton(
+                    onClick = {
+                        tampilkanDialogHapus = false
+                        viewModel.hapusMateri()
+                    },
+                    enabled = !state.sedangMenghapus,
+                    modifier = Modifier.semantics { contentDescription = "Hapus Materi" },
+                    colors = IconButtonDefaults.filledIconButtonColors(
+                        containerColor = MaterialTheme.colorScheme.error,
+                        contentColor = MaterialTheme.colorScheme.onError
+                    )
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Delete,
+                        contentDescription = "Hapus Materi"
+                    )
+                }
+            }
+        )
     }
 
     Column(
@@ -47,7 +121,7 @@ fun EditMateriScreen(
             judul = "Edit Materi",
             subjudul = "Perbarui informasi materi pembelajaran",
             onBack = onBack,
-            backEnabled = !state.sedangMenyimpan,
+            backEnabled = !sedangSibuk,
             backContentDescription = "Kembali"
         )
 
@@ -215,7 +289,7 @@ fun EditMateriScreen(
                                     Text("Masukkan judul materi")
                                 },
                                 singleLine = true,
-                                enabled = !state.sedangMenyimpan,
+                                enabled = !sedangSibuk,
                                 shape = RoundedCornerShape(14.dp),
                                 colors = OutlinedTextFieldDefaults.colors(
                                     focusedBorderColor = MaterialTheme.colorScheme.primary,
@@ -267,7 +341,7 @@ fun EditMateriScreen(
                     }
                 }
 
-                // Tombol simpan (icon-only)
+                // Tombol simpan & hapus (icon-only)
                 Column(
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
@@ -277,7 +351,7 @@ fun EditMateriScreen(
                             .fillMaxWidth()
                             .height(56.dp)
                             .semantics { contentDescription = "Simpan Perubahan" },
-                        enabled = !state.sedangMenyimpan,
+                        enabled = !sedangSibuk,
                         shape = RoundedCornerShape(14.dp)
                     ) {
                         if (state.sedangMenyimpan) {
@@ -294,8 +368,42 @@ fun EditMateriScreen(
                         }
                     }
 
+                    OutlinedButton(
+                        onClick = { tampilkanDialogHapus = true },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(56.dp)
+                            .semantics { contentDescription = "Hapus Materi" },
+                        enabled = !sedangSibuk,
+                        shape = RoundedCornerShape(14.dp),
+                        border = BorderStroke(
+                            1.dp,
+                            if (!sedangSibuk) {
+                                MaterialTheme.colorScheme.error
+                            } else {
+                                MaterialTheme.colorScheme.outlineVariant
+                            }
+                        ),
+                        colors = ButtonDefaults.outlinedButtonColors(
+                            contentColor = MaterialTheme.colorScheme.error
+                        )
+                    ) {
+                        if (state.sedangMenghapus) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(21.dp),
+                                strokeWidth = 2.dp,
+                                color = MaterialTheme.colorScheme.error
+                            )
+                        } else {
+                            Icon(
+                                imageVector = Icons.Default.Delete,
+                                contentDescription = "Hapus Materi"
+                            )
+                        }
+                    }
+
                     Text(
-                        text = "Pastikan judul materi sudah sesuai sebelum menyimpan perubahan.",
+                        text = "Pastikan judul materi sudah sesuai sebelum menyimpan. Gunakan tombol hapus jika materi ini tidak lagi diperlukan.",
                         modifier = Modifier.fillMaxWidth(),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
