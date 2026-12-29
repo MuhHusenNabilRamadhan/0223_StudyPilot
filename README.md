@@ -52,13 +52,12 @@
 **Repository Backend:**  
 https://github.com/MuhHusenNabilRamadhan/0223_API_StudyPilot
 
-```Progress Week 16```
+### Progress Week 16
 
-- **Dashboard:** Melakukan penyesuaian integrasi data Dashboard agar sesuai dengan respons API Laravel. Data yang ditangani meliputi ringkasan progres belajar, materi terakhir dipelajari, penguasaan topik, dan rekomendasi pembelajaran.
-- **Riwayat:** Menyesuaikan pemetaan data riwayat aktivitas dan percakapan AI dari backend. Aktivitas dikelompokkan berdasarkan jenisnya, meliputi Practice, Quiz, dan Evaluasi, serta tetap mendukung riwayat percakapan AI.
-- **DTO / Model Data:** Melakukan pemeriksaan dan penyesuaian struktur DTO Android agar sesuai dengan format respons API Laravel (`success`, `message`, dan `data`), khususnya pada data Dashboard, Progress, dan History.
-- **Rekomendasi:** Mempertahankan struktur data rekomendasi yang digunakan pada Dashboard, Hasil Evaluasi, dan komponen `KartuBelajar`, meliputi judul, deskripsi, alasan rekomendasi, dan tingkat kesulitan yang disarankan.
-- **ViewModel dan Repository:** Memeriksa alur pengambilan data Dashboard dan Riwayat melalui `RepositoryDashboard`, termasuk pengelolaan kondisi loading, berhasil, dan gagal.
-- **UI dan Navigasi:** Mempertahankan tampilan progres belajar, materi terakhir, evaluasi terakhir, penguasaan topik, rekomendasi, serta filter riwayat berdasarkan kategori aktivitas.
-- **Integrasi API:** Melakukan audit kesesuaian kontrak komunikasi Android–Laravel tanpa mengubah endpoint backend yang sudah tersedia. Konfigurasi `ApiConfig.kt` dan respons dasar `ApiResponse.kt` tetap dipertahankan karena sudah sesuai dengan kebutuhan integrasi.
-
+- **Status Pemrosesan Materi:** Menambahkan custom `KSerializer` pada `StatusPemrosesan.kt` agar nilai `"siap"` dari backend Laravel otomatis dipetakan ke `StatusPemrosesan.SELESAI`, sehingga indikator loading berhenti dan tombol **Tanya AI** serta **Latihan / Quiz** langsung aktif.
+- **Practice & Quiz (Integrasi AI):** Menyelaraskan `@SerialName` pada DTO `DataPractice.kt` dan `DataQuiz.kt` (baik *request* maupun *response*, termasuk konversi otomatis `opsi_jawaban` menjadi opsi pilihan ganda A–D) agar sesuai dengan `AktivitasResource.php` dan `SoalResource.php`. Pembuatan soal sudah terhubung ke backend (`QuestionGeneratorService` & `AiProviderService` / Gemini API).
+- **Stabilitas Backend & AI Provider:** Memperbaiki `AiProviderService.php` dengan menurunkan `connectTimeout` (10s) dan `timeout` (25s) untuk mencegah error `Maximum execution time of 120 seconds exceeded`, serta membersihkan typo sintaks agar koneksi ke Gemini API tertangani dengan rapi.
+- **Rule-Based AI (`RuleEngineService`):** Memperluas deteksi intent (termasuk variasi imbuhan seperti *"materinya"*, *"terbaru"*, *"matkul"*, *"aktivitas"*) dan mengubah respons `jawabMateri()` serta `jawabRiwayat()` agar langsung membaca daftar judul materi, topik, mata kuliah, status pemrosesan, dan 5 aktivitas terbaru dari database.
+- **Dashboard & Riwayat:** Menyesuaikan integrasi data Dashboard (ringkasan progres belajar, materi terakhir, penguasaan topik, dan rekomendasi) serta pemetaan riwayat aktivitas (Practice, Quiz, Evaluasi) dan percakapan AI dari backend Laravel.
+- **DTO / Model Data, ViewModel & Repository:** Menyelaraskan struktur DTO Android dengan format respons API Laravel (`success`, `message`, dan `data`), mempertahankan struktur rekomendasi pada `KartuBelajar`, serta memastikan pengelolaan state loading/sukses/gagal berjalan baik di `RepositoryDashboard` dan ViewModel terkait.
+- **UI, Navigasi & Audit API:** Mempertahankan alur navigasi dari `DetailMateriScreen` ke `PracticeScreen`/`QuizScreen` dan tampilan filter riwayat. Audit kontrak komunikasi Android–Laravel selesai dengan konfigurasi `ApiConfig.kt` dan `ApiResponse.kt` tetap dipertahankan.
