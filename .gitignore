@@ -13,3 +13,9 @@
 .externalNativeBuild
 .cxx
 local.properties
+stitch-export/
+batch2_screens.txt
+hs_err_pid*.log
+.idea/deviceManager.xml
+replay_pid*.log
+StudyPilot-Stitch-Design.zip
