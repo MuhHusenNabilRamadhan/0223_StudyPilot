@@ -41,6 +41,12 @@
     <string name="login_no_account">Belum memiliki akun?</string>
     <string name="login_register_link">Daftar Sekarang</string>
 
+    <string name="login_email_hint">nama@kampus.ac.id</string>
+    <string name="login_password_hint">Masukkan kata sandi</string>
+    <string name="login_show_password">Lihat</string>
+    <string name="login_hide_password">Sembunyikan</string>
+    <string name="login_network_hint">Periksa koneksi internet kamu lalu coba lagi.</string>
+
     <string name="register_title">Buat Akun Mahasiswa</string>
     <string name="register_subtitle">Daftar untuk mulai menggunakan StudyPilot.</string>
     <string name="register_name">Nama Lengkap</string>
@@ -51,6 +57,22 @@
     <string name="register_button">Buat Akun</string>
     <string name="register_have_account">Sudah memiliki akun?</string>
     <string name="register_login_link">Masuk</string>
+
+    <!-- Registrasi: tambahan UI -->
+    <string name="register_badge">AKSES MAHASISWA</string>
+    <string name="register_info_title">Ruang Belajar StudyPilot</string>
+    <string name="register_info_subtitle">Buat akun untuk mengelola materi dan mengevaluasi pemahamanmu.</string>
+    <string name="register_form_title">Informasi Akun</string>
+    <string name="register_name_hint">Contoh: Siti Rahmawati</string>
+    <string name="register_program_hint">Contoh: Teknik Informatika</string>
+    <string name="register_email_hint">nama@kampus.ac.id</string>
+    <string name="register_email_helper">Gunakan email aktif yang dapat kamu akses.</string>
+    <string name="register_password_hint">Minimal 8 karakter</string>
+    <string name="register_confirm_password_hint">Masukkan kembali kata sandi</string>
+    <string name="register_show_password">Lihat</string>
+    <string name="register_hide_password">Sembunyikan</string>
+    <string name="register_program">Program Studi</string>
+
 
     <string name="logout">Keluar</string>
     <string name="logout_confirmation">Apakah kamu yakin ingin keluar dari akun?</string>
@@ -114,6 +136,23 @@
     <string name="dashboard_recommendation">Rekomendasi Belajar</string>
     <string name="dashboard_recent_material">Materi Terakhir Dibuka</string>
     <string name="dashboard_continue_learning">Lanjutkan Belajar</string>
+    <!-- DASHBOARD UI -->
+    <string name="dashboard_ui_progress_description">Perkembangan pembelajaranmu saat ini.</string>
+    <string name="dashboard_ui_quick_description">Pilih aktivitas belajar yang ingin kamu lakukan.</string>
+    <string name="dashboard_ui_mastery_description">Lihat tingkat pemahaman dari setiap topik.</string>
+    <string name="dashboard_ui_recommendation_description">Saran berdasarkan hasil evaluasi belajarmu.</string>
+    <string name="dashboard_ui_latest_evaluation">Evaluasi Terakhir</string>
+    <string name="dashboard_ui_view_result">Lihat Hasil</string>
+    <string name="dashboard_ui_suggested_level">Tingkat yang disarankan</string>
+    <string name="dashboard_ui_start_recommendation">Mulai Belajar</string>
+    <string name="dashboard_ui_loading">Memuat dashboard...</string>
+    <string name="dashboard_ui_error_title">Dashboard tidak dapat dimuat</string>
+    <string name="dashboard_ui_retry">Coba Lagi</string>
+    <string name="dashboard_ui_history">Riwayat</string>
+    <string name="dashboard_ui_profile">Profil</string>
+    <string name="dashboard_ui_courses">Mata Kuliah</string>
+    <string name="dashboard_ui_practice">Latihan</string>
+
 
     <!-- =============================== -->
     <!-- MATA KULIAH -->
@@ -130,6 +169,23 @@
     <string name="course_empty">Belum ada mata kuliah.</string>
     <string name="course_delete_confirmation">Apakah kamu yakin ingin menghapus mata kuliah ini?</string>
 
+    <string name="course_form_add_title">Tambah Mata Kuliah</string>
+    <string name="course_form_edit_title">Edit Mata Kuliah</string>
+    <string name="course_form_subtitle">Atur informasi mata kuliah pembelajaranmu.</string>
+    <string name="course_form_loading">Memuat data mata kuliah...</string>
+    <string name="course_form_heading">Informasi Mata Kuliah</string>
+    <string name="course_form_description">Lengkapi informasi mata kuliah agar materi pembelajaranmu tersusun dengan rapi.</string>
+    <string name="course_form_code_label">Kode Mata Kuliah (Opsional)</string>
+    <string name="course_form_code_hint">Contoh: IF201</string>
+    <string name="course_form_name_label">Nama Mata Kuliah</string>
+    <string name="course_form_name_hint">Contoh: Pemrograman Perangkat Bergerak</string>
+    <string name="course_form_description_label">Deskripsi (Opsional)</string>
+    <string name="course_form_description_hint">Ringkasan singkat mengenai mata kuliah ini...</string>
+    <string name="course_form_close">Tutup</string>
+    <string name="course_form_save">Simpan Mata Kuliah</string>
+    <string name="course_form_update">Perbarui Mata Kuliah</string>
+
+
     <!-- =============================== -->
     <!-- PERTEMUAN / TOPIK -->
     <!-- =============================== -->
@@ -143,6 +199,26 @@
     <string name="topic_description">Deskripsi Pertemuan</string>
     <string name="topic_search">Cari pertemuan atau topik...</string>
     <string name="topic_empty">Belum ada pertemuan atau topik.</string>
+
+    <string name="topic_form_add_title">Tambah Topik</string>
+    <string name="topic_form_edit_title">Edit Topik</string>
+    <string name="topic_form_subtitle">Atur topik pembelajaran mata kuliah.</string>
+    <string name="topic_form_loading">Memuat data topik...</string>
+    <string name="topic_form_heading">Informasi Topik</string>
+    <string name="topic_form_description">Lengkapi informasi topik yang akan digunakan untuk mengelompokkan materi pembelajaran.</string>
+    <string name="topic_form_course_label">Mata Kuliah</string>
+    <string name="topic_form_no_course">Belum ada mata kuliah</string>
+    <string name="topic_form_choose_course">Pilih mata kuliah</string>
+    <string name="topic_form_name_label">Nama Topik</string>
+    <string name="topic_form_name_hint">Contoh: Pengenalan Arsitektur MVVM</string>
+    <string name="topic_form_meeting_label">Pertemuan Ke (Opsional)</string>
+    <string name="topic_form_meeting_hint">Contoh: 1</string>
+    <string name="topic_form_description_label">Deskripsi (Opsional)</string>
+    <string name="topic_form_description_hint">Ringkasan singkat materi pada topik ini...</string>
+    <string name="topic_form_close">Tutup</string>
+    <string name="topic_form_save">Simpan Topik</string>
+    <string name="topic_form_update">Perbarui Topik</string>
+
 
     <!-- =============================== -->
     <!-- MATERI -->
@@ -166,6 +242,47 @@
     <string name="material_processing_failed">Materi gagal diproses.</string>
     <string name="material_delete_confirmation">Apakah kamu yakin ingin menghapus materi ini?</string>
     <string name="material_history">Riwayat Materi</string>
+
+    <string name="course_list_title">Daftar Mata Kuliah</string>
+    <string name="course_list_subtitle">Kelola mata kuliah dan materi pembelajaranmu.</string>
+    <string name="course_list_add">+ Tambah</string>
+    <string name="course_list_loading">Memuat mata kuliah...</string>
+    <string name="course_list_error_title">Mata kuliah tidak dapat dimuat</string>
+    <string name="course_list_retry">Coba Lagi</string>
+    <string name="course_list_empty_title">Belum Ada Mata Kuliah</string>
+    <string name="course_list_empty_description">Tambahkan mata kuliah untuk mulai mengatur topik dan materi pembelajaran.</string>
+    <string name="course_list_add_first">Tambah Mata Kuliah</string>
+    <string name="course_list_count">%1$d Mata Kuliah Terdaftar</string>
+    <string name="course_list_edit">Edit</string>
+    <string name="course_list_topic_count">%1$d Topik</string>
+    <string name="course_list_open">Lihat Materi →</string>
+
+
+    <!-- MANAJEMEN MATERI -->
+    <string name="material_header_brand">STUDYPILOT</string>
+    <string name="material_management_title">Materi Kuliah</string>
+    <string name="material_search_all">Cari mata kuliah atau materi...</string>
+    <string name="button_reset">Reset</string>
+    <string name="course_add_short">Tambah Kuliah</string>
+    <string name="material_supported_title">FORMAT FILE DIDUKUNG</string>
+    <string name="material_supported_short">PDF, DOC, DOCX, PPT, PPTX, teks, dan gambar.</string>
+    <string name="material_loading_list">Memuat daftar materi...</string>
+    <string name="material_search_not_found">Materi tidak ditemukan untuk "%1$s".</string>
+    <string name="material_course_empty">Belum ada mata kuliah dan materi tersimpan.</string>
+    <string name="button_show_all">Tampilkan Semua</string>
+    <string name="material_course_section">MATA KULIAH</string>
+    <string name="material_course_count">%1$d mata kuliah</string>
+    <string name="material_topic_count">%1$d pertemuan/topik</string>
+    <string name="topic_add_short">+ Topik</string>
+    <string name="material_topic_empty">Belum ada topik pada mata kuliah ini.</string>
+    <string name="material_meeting_number">Pertemuan %1$d</string>
+    <string name="material_add_short">+ Materi</string>
+    <string name="material_empty_in_topic">Belum ada materi di topik ini.</string>
+    <string name="material_processing_status">Status pemrosesan</string>
+    <string name="material_delete_title">Hapus Materi?</string>
+    <string name="material_delete_message">Materi "%1$s" akan dihapus permanen. Lanjutkan?</string>
+    <string name="button_close">Tutup</string>
+
 
     <!-- =============================== -->
     <!-- RULE-BASED AI -->
