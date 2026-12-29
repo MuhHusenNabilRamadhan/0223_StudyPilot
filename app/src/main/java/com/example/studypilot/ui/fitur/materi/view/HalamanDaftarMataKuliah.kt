@@ -10,12 +10,17 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
@@ -44,6 +49,7 @@ fun DaftarMataKuliahScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val lifecycleOwner = LocalLifecycleOwner.current
+    var mataKuliahAkanDihapus by remember { mutableStateOf<CourseDto?>(null) }
 
     val labelBack = stringResource(R.string.button_back)
     val labelAdd = stringResource(R.string.course_list_add)
@@ -62,6 +68,67 @@ fun DaftarMataKuliahScreen(
         onDispose {
             lifecycleOwner.lifecycle.removeObserver(observer)
         }
+    }
+
+    mataKuliahAkanDihapus?.let { target ->
+        AlertDialog(
+            onDismissRequest = {
+                if (state.sedangMenghapusMataKuliah == null) {
+                    mataKuliahAkanDihapus = null
+                }
+            },
+            icon = {
+                Icon(
+                    imageVector = Icons.Default.Delete,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.error
+                )
+            },
+            title = {
+                Text(
+                    text = "Hapus Mata Kuliah?",
+                    fontWeight = FontWeight.Bold
+                )
+            },
+            text = {
+                Text(
+                    text = "Apakah kamu yakin ingin menghapus \"${target.namaMk}\"? Semua topik, materi, dan berkas terkait akan ikut terhapus permanen."
+                )
+            },
+            dismissButton = {
+                OutlinedIconButton(
+                    onClick = { mataKuliahAkanDihapus = null },
+                    enabled = state.sedangMenghapusMataKuliah == null,
+                    modifier = Modifier.semantics { contentDescription = "Batal" }
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Close,
+                        contentDescription = "Batal"
+                    )
+                }
+            },
+            confirmButton = {
+                FilledIconButton(
+                    onClick = {
+                        mataKuliahAkanDihapus = null
+                        viewModel.hapusMataKuliah(target.id)
+                    },
+                    enabled = state.sedangMenghapusMataKuliah == null,
+                    modifier = Modifier.semantics {
+                        contentDescription = "Hapus Mata Kuliah"
+                    },
+                    colors = IconButtonDefaults.filledIconButtonColors(
+                        containerColor = MaterialTheme.colorScheme.error,
+                        contentColor = MaterialTheme.colorScheme.onError
+                    )
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Delete,
+                        contentDescription = "Hapus Mata Kuliah"
+                    )
+                }
+            }
+        )
     }
 
     Column(
@@ -93,7 +160,7 @@ fun DaftarMataKuliahScreen(
         )
 
         // Refresh tidak menghilangkan daftar yang sudah tampil.
-        if (state.sedangRefresh) {
+        if (state.sedangRefresh || state.sedangMenghapusMataKuliah != null) {
             LinearProgressIndicator(
                 modifier = Modifier.fillMaxWidth()
             )
@@ -184,6 +251,37 @@ fun DaftarMataKuliahScreen(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
+                        state.pesanSukses?.let { pesan ->
+                            Surface(
+                                color = MaterialTheme.colorScheme.secondaryContainer,
+                                shape = RoundedCornerShape(12.dp),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(
+                                        horizontal = 12.dp,
+                                        vertical = 8.dp
+                                    ),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Text(
+                                        text = pesan,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                        modifier = Modifier.weight(1f)
+                                    )
+
+                                    IconButton(onClick = viewModel::hapusPesan) {
+                                        Icon(
+                                            imageVector = Icons.Default.Close,
+                                            contentDescription = "Tutup",
+                                            tint = MaterialTheme.colorScheme.onSecondaryContainer
+                                        )
+                                    }
+                                }
+                            }
+                        }
+
                         Surface(
                             shape = RoundedCornerShape(22.dp),
                             color = MaterialTheme.colorScheme.surfaceVariant
@@ -234,6 +332,46 @@ fun DaftarMataKuliahScreen(
                         .weight(1f)
                         .fillMaxWidth()
                 ) {
+                    state.pesanSukses?.let { pesan ->
+                        Surface(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(
+                                    horizontal = dimensionResource(
+                                        R.dimen.course_list_horizontal
+                                    ),
+                                    vertical = 8.dp
+                                ),
+                            color = MaterialTheme.colorScheme.secondaryContainer,
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(
+                                    start = 12.dp,
+                                    end = 4.dp,
+                                    top = 4.dp,
+                                    bottom = 4.dp
+                                ),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    text = pesan,
+                                    modifier = Modifier.weight(1f),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSecondaryContainer
+                                )
+
+                                IconButton(onClick = viewModel::hapusPesan) {
+                                    Icon(
+                                        imageVector = Icons.Default.Close,
+                                        contentDescription = "Tutup",
+                                        tint = MaterialTheme.colorScheme.onSecondaryContainer
+                                    )
+                                }
+                            }
+                        }
+                    }
+
                     // Jika refresh gagal tetapi data lama tersedia,
                     // data lama tetap tampil dan pesan error tetap terlihat.
                     state.pesanError?.let { pesan ->
@@ -293,6 +431,7 @@ fun DaftarMataKuliahScreen(
                             ItemKartuMataKuliah(
                                 mataKuliah = barisMk.mataKuliah,
                                 jumlahTopikAktual = barisMk.daftarTopik.size,
+                                sedangMenghapus = state.sedangMenghapusMataKuliah == barisMk.mataKuliah.id,
                                 onPilih = {
                                     viewModel.toggleMataKuliah(
                                         barisMk.mataKuliah.id
@@ -301,6 +440,9 @@ fun DaftarMataKuliahScreen(
                                 },
                                 onEdit = {
                                     onEditMataKuliah(barisMk.mataKuliah.id)
+                                },
+                                onHapus = {
+                                    mataKuliahAkanDihapus = barisMk.mataKuliah
                                 }
                             )
                         }
@@ -315,8 +457,10 @@ fun DaftarMataKuliahScreen(
 private fun ItemKartuMataKuliah(
     mataKuliah: CourseDto,
     jumlahTopikAktual: Int,
+    sedangMenghapus: Boolean = false,
     onPilih: () -> Unit,
-    onEdit: () -> Unit
+    onEdit: () -> Unit,
+    onHapus: () -> Unit
 ) {
     val totalTopik = if (jumlahTopikAktual > 0) {
         jumlahTopikAktual
@@ -329,7 +473,7 @@ private fun ItemKartuMataKuliah(
     Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onPilih),
+            .clickable(enabled = !sedangMenghapus, onClick = onPilih),
         shape = RoundedCornerShape(
             dimensionResource(R.dimen.course_list_card_radius)
         ),
@@ -390,12 +534,39 @@ private fun ItemKartuMataKuliah(
                     )
                 }
 
-                IconButton(onClick = onEdit) {
-                    Icon(
-                        imageVector = Icons.Default.Edit,
-                        contentDescription = labelEdit,
-                        tint = MaterialTheme.colorScheme.primary
-                    )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    IconButton(
+                        onClick = onEdit,
+                        enabled = !sedangMenghapus
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Edit,
+                            contentDescription = labelEdit,
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                    }
+
+                    IconButton(
+                        onClick = onHapus,
+                        enabled = !sedangMenghapus,
+                        modifier = Modifier.semantics {
+                            contentDescription = "Hapus Mata Kuliah"
+                        }
+                    ) {
+                        if (sedangMenghapus) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(18.dp),
+                                strokeWidth = 2.dp,
+                                color = MaterialTheme.colorScheme.error
+                            )
+                        } else {
+                            Icon(
+                                imageVector = Icons.Default.Delete,
+                                contentDescription = "Hapus Mata Kuliah",
+                                tint = MaterialTheme.colorScheme.error
+                            )
+                        }
+                    }
                 }
             }
 

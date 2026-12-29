@@ -76,9 +76,9 @@ fun MateriScreen(
         }
     }
 
-    var materiAkanDihapus by remember {
-        mutableStateOf<Pair<Int, String>?>(null)
-    }
+    var materiAkanDihapus by remember { mutableStateOf<Pair<Int, String>?>(null) }
+    var mataKuliahAkanDihapus by remember { mutableStateOf<Pair<Int, String>?>(null) }
+    var topikAkanDihapus by remember { mutableStateOf<Pair<Int, String>?>(null) }
 
     val warnaUtama = MaterialTheme.colorScheme.primary
     val warnaSekunder = MaterialTheme.colorScheme.secondary
@@ -86,12 +86,11 @@ fun MateriScreen(
     val warnaTeksSekunder = MaterialTheme.colorScheme.onSurfaceVariant
     val warnaBorder = MaterialTheme.colorScheme.outlineVariant
 
+    // Dialog hapus materi
     materiAkanDihapus?.let { (idMateri, judulMateri) ->
         AlertDialog(
             onDismissRequest = {
-                if (state.sedangMenghapusMateri == null) {
-                    materiAkanDihapus = null
-                }
+                if (state.sedangMenghapusMateri == null) materiAkanDihapus = null
             },
             shape = RoundedCornerShape(22.dp),
             containerColor = MaterialTheme.colorScheme.surface,
@@ -104,10 +103,7 @@ fun MateriScreen(
             },
             text = {
                 Text(
-                    text = stringResource(
-                        R.string.material_delete_message,
-                        judulMateri
-                    ),
+                    text = stringResource(R.string.material_delete_message, judulMateri),
                     color = warnaTeksSekunder
                 )
             },
@@ -131,6 +127,96 @@ fun MateriScreen(
                     enabled = state.sedangMenghapusMateri == null,
                     onClick = { materiAkanDihapus = null }
                 ) {
+                    Icon(
+                        imageVector = Icons.Default.Close,
+                        contentDescription = labelCancel,
+                        tint = warnaTeksSekunder
+                    )
+                }
+            }
+        )
+    }
+
+    // Dialog hapus mata kuliah
+    mataKuliahAkanDihapus?.let { (idMk, namaMk) ->
+        AlertDialog(
+            onDismissRequest = { mataKuliahAkanDihapus = null },
+            shape = RoundedCornerShape(22.dp),
+            containerColor = MaterialTheme.colorScheme.surface,
+            title = {
+                Text(
+                    text = "Hapus Mata Kuliah?",
+                    fontWeight = FontWeight.Bold,
+                    color = warnaTeks
+                )
+            },
+            text = {
+                Text(
+                    text = "Mata kuliah \"$namaMk\" beserta topik dan materinya akan dihapus. Lanjutkan?",
+                    color = warnaTeksSekunder
+                )
+            },
+            confirmButton = {
+                IconButton(
+                    onClick = {
+                        viewModel.hapusMataKuliah(idMk)
+                        mataKuliahAkanDihapus = null
+                    }
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Delete,
+                        contentDescription = labelDelete,
+                        tint = MaterialTheme.colorScheme.error
+                    )
+                }
+            },
+            dismissButton = {
+                IconButton(onClick = { mataKuliahAkanDihapus = null }) {
+                    Icon(
+                        imageVector = Icons.Default.Close,
+                        contentDescription = labelCancel,
+                        tint = warnaTeksSekunder
+                    )
+                }
+            }
+        )
+    }
+
+    // Dialog hapus topik
+    topikAkanDihapus?.let { (idTopik, namaTopik) ->
+        AlertDialog(
+            onDismissRequest = { topikAkanDihapus = null },
+            shape = RoundedCornerShape(22.dp),
+            containerColor = MaterialTheme.colorScheme.surface,
+            title = {
+                Text(
+                    text = "Hapus Topik?",
+                    fontWeight = FontWeight.Bold,
+                    color = warnaTeks
+                )
+            },
+            text = {
+                Text(
+                    text = "Topik \"$namaTopik\" beserta materinya akan dihapus. Lanjutkan?",
+                    color = warnaTeksSekunder
+                )
+            },
+            confirmButton = {
+                IconButton(
+                    onClick = {
+                        viewModel.hapusTopik(idTopik)
+                        topikAkanDihapus = null
+                    }
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Delete,
+                        contentDescription = labelDelete,
+                        tint = MaterialTheme.colorScheme.error
+                    )
+                }
+            },
+            dismissButton = {
+                IconButton(onClick = { topikAkanDihapus = null }) {
                     Icon(
                         imageVector = Icons.Default.Close,
                         contentDescription = labelCancel,
@@ -190,9 +276,7 @@ fun MateriScreen(
                 },
                 trailingIcon = {
                     if (state.kataKunci.isNotBlank()) {
-                        IconButton(
-                            onClick = { viewModel.ubahPencarian("") }
-                        ) {
+                        IconButton(onClick = { viewModel.ubahPencarian("") }) {
                             Icon(
                                 imageVector = Icons.Default.Close,
                                 contentDescription = labelReset,
@@ -216,34 +300,25 @@ fun MateriScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 12.dp)
-                    .height(48.dp)
-                    .semantics { contentDescription = labelAddCourseShort },
+                    .height(48.dp),
                 shape = RoundedCornerShape(13.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = warnaUtama,
                     contentColor = MaterialTheme.colorScheme.onPrimary
                 )
             ) {
-                Icon(
-                    imageVector = Icons.Default.Add,
-                    contentDescription = labelAddCourseShort
+                Text(
+                    text = labelAddCourseShort,
+                    fontWeight = FontWeight.SemiBold
                 )
             }
 
             state.pesanSukses?.let { pesan ->
-                PesanMateri(
-                    pesan = pesan,
-                    sukses = true,
-                    onTutup = viewModel::hapusPesan
-                )
+                PesanMateri(pesan = pesan, sukses = true, onTutup = viewModel::hapusPesan)
             }
 
             state.pesanError?.let { pesan ->
-                PesanMateri(
-                    pesan = pesan,
-                    sukses = false,
-                    onTutup = viewModel::hapusPesan
-                )
+                PesanMateri(pesan = pesan, sukses = false, onTutup = viewModel::hapusPesan)
             }
 
             when {
@@ -258,15 +333,9 @@ fun MateriScreen(
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.spacedBy(14.dp)
                         ) {
-                            CircularProgressIndicator(
-                                color = warnaSekunder,
-                                strokeWidth = 3.dp
-                            )
-
+                            CircularProgressIndicator(color = warnaSekunder, strokeWidth = 3.dp)
                             Text(
-                                text = stringResource(
-                                    R.string.material_loading_list
-                                ),
+                                text = stringResource(R.string.material_loading_list),
                                 color = warnaTeksSekunder,
                                 style = MaterialTheme.typography.bodyMedium
                             )
@@ -305,14 +374,9 @@ fun MateriScreen(
 
                             Text(
                                 text = if (sedangMencariKosong) {
-                                    stringResource(
-                                        R.string.material_search_not_found,
-                                        state.kataKunci
-                                    )
+                                    stringResource(R.string.material_search_not_found, state.kataKunci)
                                 } else {
-                                    stringResource(
-                                        R.string.material_course_empty
-                                    )
+                                    stringResource(R.string.material_course_empty)
                                 },
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = warnaTeksSekunder
@@ -320,25 +384,12 @@ fun MateriScreen(
 
                             Button(
                                 onClick = {
-                                    if (sedangMencariKosong) {
-                                        viewModel.ubahPencarian("")
-                                    } else {
-                                        onTambahMataKuliah()
-                                    }
+                                    if (sedangMencariKosong) viewModel.ubahPencarian("") else onTambahMataKuliah()
                                 },
-                                modifier = Modifier.semantics {
-                                    contentDescription = labelAksiKosong
-                                },
+                                modifier = Modifier.semantics { contentDescription = labelAksiKosong },
                                 shape = RoundedCornerShape(12.dp)
                             ) {
-                                Icon(
-                                    imageVector = if (sedangMencariKosong) {
-                                        Icons.Default.Refresh
-                                    } else {
-                                        Icons.Default.Add
-                                    },
-                                    contentDescription = labelAksiKosong
-                                )
+                                Text(labelAksiKosong)
                             }
                         }
                     }
@@ -359,17 +410,12 @@ fun MateriScreen(
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(
-                                        horizontal = 2.dp,
-                                        vertical = 4.dp
-                                    ),
+                                    .padding(horizontal = 2.dp, vertical = 4.dp),
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Text(
-                                    text = stringResource(
-                                        R.string.material_course_section
-                                    ),
+                                    text = stringResource(R.string.material_course_section),
                                     style = MaterialTheme.typography.labelLarge,
                                     color = warnaTeksSekunder,
                                     fontWeight = FontWeight.Bold
@@ -387,10 +433,7 @@ fun MateriScreen(
                                         style = MaterialTheme.typography.labelSmall,
                                         color = warnaSekunder,
                                         fontWeight = FontWeight.SemiBold,
-                                        modifier = Modifier.padding(
-                                            horizontal = 11.dp,
-                                            vertical = 6.dp
-                                        )
+                                        modifier = Modifier.padding(horizontal = 11.dp, vertical = 6.dp)
                                     )
                                 }
                             }
@@ -403,29 +446,17 @@ fun MateriScreen(
                             KartuMataKuliahExpandable(
                                 barisMk = barisMk,
                                 paksaTerbuka = sedangMencari,
-                                sedangMenghapusMateri =
-                                    state.sedangMenghapusMateri,
-                                onToggleMk = {
-                                    viewModel.toggleMataKuliah(
-                                        barisMk.mataKuliah.id
-                                    )
+                                sedangMenghapusMateri = state.sedangMenghapusMateri,
+                                onToggleMk = { viewModel.toggleMataKuliah(barisMk.mataKuliah.id) },
+                                onEditMk = { onEditMataKuliah(barisMk.mataKuliah.id) },
+                                onHapusMk = {
+                                    mataKuliahAkanDihapus = barisMk.mataKuliah.id to barisMk.mataKuliah.namaMk
                                 },
-                                onEditMk = {
-                                    onEditMataKuliah(
-                                        barisMk.mataKuliah.id
-                                    )
-                                },
-                                onTambahTopik = {
-                                    onTambahTopik(
-                                        barisMk.mataKuliah.id
-                                    )
-                                },
+                                onTambahTopik = { onTambahTopik(barisMk.mataKuliah.id) },
                                 onToggleTopik = viewModel::toggleTopik,
-                                onEditTopik = { topikId ->
-                                    onEditTopik(
-                                        topikId,
-                                        barisMk.mataKuliah.id
-                                    )
+                                onEditTopik = { topikId -> onEditTopik(topikId, barisMk.mataKuliah.id) },
+                                onHapusTopik = { topikId, namaTopik ->
+                                    topikAkanDihapus = topikId to namaTopik
                                 },
                                 onTambahMateri = onTambahMateri,
                                 onBukaDetailMateri = onBukaDetailMateri,
@@ -449,18 +480,8 @@ private fun PesanMateri(
     onTutup: () -> Unit
 ) {
     val labelClose = stringResource(R.string.button_close)
-
-    val warnaLatar = if (sukses) {
-        MaterialTheme.colorScheme.primaryContainer
-    } else {
-        MaterialTheme.colorScheme.errorContainer
-    }
-
-    val warnaTeks = if (sukses) {
-        MaterialTheme.colorScheme.onPrimaryContainer
-    } else {
-        MaterialTheme.colorScheme.onErrorContainer
-    }
+    val warnaLatar = if (sukses) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.errorContainer
+    val warnaTeks = if (sukses) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onErrorContainer
 
     Surface(
         color = warnaLatar,
@@ -470,12 +491,7 @@ private fun PesanMateri(
             .padding(top = 8.dp)
     ) {
         Row(
-            modifier = Modifier.padding(
-                start = 12.dp,
-                end = 4.dp,
-                top = 6.dp,
-                bottom = 6.dp
-            ),
+            modifier = Modifier.padding(start = 12.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
@@ -503,9 +519,11 @@ private fun KartuMataKuliahExpandable(
     sedangMenghapusMateri: Int?,
     onToggleMk: () -> Unit,
     onEditMk: () -> Unit,
+    onHapusMk: () -> Unit,
     onTambahTopik: () -> Unit,
     onToggleTopik: (Int) -> Unit,
     onEditTopik: (Int) -> Unit,
+    onHapusTopik: (Int, String) -> Unit,
     onTambahMateri: (Int) -> Unit,
     onBukaDetailMateri: (Int) -> Unit,
     onEditMateri: (Int) -> Unit,
@@ -514,21 +532,17 @@ private fun KartuMataKuliahExpandable(
     val mk = barisMk.mataKuliah
     val terbuka = barisMk.terbuka || paksaTerbuka
     val labelEdit = stringResource(R.string.button_edit)
+    val labelDelete = stringResource(R.string.button_delete)
     val labelAddTopic = stringResource(R.string.topic_add_short)
 
     Surface(
         color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(
-            1.dp,
-            MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f)
-        ),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f)),
         shape = RoundedCornerShape(18.dp),
         shadowElevation = 2.dp,
         modifier = Modifier.fillMaxWidth()
     ) {
-        Column(
-            modifier = Modifier.padding(15.dp)
-        ) {
+        Column(modifier = Modifier.padding(15.dp)) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -582,10 +596,7 @@ private fun KartuMataKuliahExpandable(
                     }
 
                     Text(
-                        text = stringResource(
-                            R.string.material_topic_count,
-                            barisMk.daftarTopik.size
-                        ),
+                        text = stringResource(R.string.material_topic_count, barisMk.daftarTopik.size),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.secondary
                     )
@@ -594,11 +605,7 @@ private fun KartuMataKuliahExpandable(
                 Spacer(Modifier.width(6.dp))
 
                 Icon(
-                    imageVector = if (terbuka) {
-                        Icons.Default.KeyboardArrowUp
-                    } else {
-                        Icons.Default.KeyboardArrowDown
-                    },
+                    imageVector = if (terbuka) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary
                 )
@@ -623,6 +630,14 @@ private fun KartuMataKuliahExpandable(
                         )
                     }
 
+                    IconButton(onClick = onHapusMk) {
+                        Icon(
+                            imageVector = Icons.Default.Delete,
+                            contentDescription = labelDelete,
+                            tint = MaterialTheme.colorScheme.error
+                        )
+                    }
+
                     IconButton(onClick = onTambahTopik) {
                         Icon(
                             imageVector = Icons.Default.Add,
@@ -640,28 +655,21 @@ private fun KartuMataKuliahExpandable(
                         modifier = Modifier.padding(vertical = 10.dp)
                     )
                 } else {
-                    Column(
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         barisMk.daftarTopik.forEach { barisTopik ->
                             KartuTopikExpandable(
                                 barisTopik = barisTopik,
                                 paksaTerbuka = paksaTerbuka,
-                                sedangMenghapusMateri =
-                                    sedangMenghapusMateri,
-                                onToggleTopik = {
-                                    onToggleTopik(barisTopik.topik.id)
+                                sedangMenghapusMateri = sedangMenghapusMateri,
+                                onToggleTopik = { onToggleTopik(barisTopik.topik.id) },
+                                onEditTopik = { onEditTopik(barisTopik.topik.id) },
+                                onHapusTopik = {
+                                    onHapusTopik(barisTopik.topik.id, barisTopik.topik.namaTopik)
                                 },
-                                onEditTopik = {
-                                    onEditTopik(barisTopik.topik.id)
-                                },
-                                onTambahMateri = {
-                                    onTambahMateri(barisTopik.topik.id)
-                                },
+                                onTambahMateri = { onTambahMateri(barisTopik.topik.id) },
                                 onBukaDetailMateri = onBukaDetailMateri,
                                 onEditMateri = onEditMateri,
-                                onKonfirmasiHapusMateri =
-                                    onKonfirmasiHapusMateri
+                                onKonfirmasiHapusMateri = onKonfirmasiHapusMateri
                             )
                         }
                     }
@@ -678,6 +686,7 @@ private fun KartuTopikExpandable(
     sedangMenghapusMateri: Int?,
     onToggleTopik: () -> Unit,
     onEditTopik: () -> Unit,
+    onHapusTopik: () -> Unit,
     onTambahMateri: () -> Unit,
     onBukaDetailMateri: (Int) -> Unit,
     onEditMateri: (Int) -> Unit,
@@ -686,20 +695,16 @@ private fun KartuTopikExpandable(
     val topik = barisTopik.topik
     val terbuka = barisTopik.terbuka || paksaTerbuka
     val labelEdit = stringResource(R.string.button_edit)
+    val labelDelete = stringResource(R.string.button_delete)
     val labelAddMaterial = stringResource(R.string.material_add_short)
 
     Surface(
         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.48f),
-        border = BorderStroke(
-            1.dp,
-            MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.65f)
-        ),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.65f)),
         shape = RoundedCornerShape(15.dp),
         modifier = Modifier.fillMaxWidth()
     ) {
-        Column(
-            modifier = Modifier.padding(13.dp)
-        ) {
+        Column(modifier = Modifier.padding(13.dp)) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -720,10 +725,7 @@ private fun KartuTopikExpandable(
                 ) {
                     topik.pertemuanKe?.let { pertemuan ->
                         Text(
-                            text = stringResource(
-                                R.string.material_meeting_number,
-                                pertemuan
-                            ),
+                            text = stringResource(R.string.material_meeting_number, pertemuan),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.secondary,
                             fontWeight = FontWeight.SemiBold
@@ -751,11 +753,7 @@ private fun KartuTopikExpandable(
                 Spacer(Modifier.width(6.dp))
 
                 Icon(
-                    imageVector = if (terbuka) {
-                        Icons.Default.KeyboardArrowUp
-                    } else {
-                        Icons.Default.KeyboardArrowDown
-                    },
+                    imageVector = if (terbuka) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary
                 )
@@ -776,6 +774,14 @@ private fun KartuTopikExpandable(
                         )
                     }
 
+                    IconButton(onClick = onHapusTopik) {
+                        Icon(
+                            imageVector = Icons.Default.Delete,
+                            contentDescription = labelDelete,
+                            tint = MaterialTheme.colorScheme.error
+                        )
+                    }
+
                     IconButton(onClick = onTambahMateri) {
                         Icon(
                             imageVector = Icons.Default.Add,
@@ -793,22 +799,13 @@ private fun KartuTopikExpandable(
                         modifier = Modifier.padding(vertical = 8.dp)
                     )
                 } else {
-                    Column(
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         barisTopik.daftarMateri.forEach { barisMateri ->
                             ItemMateriRow(
                                 barisMateri = barisMateri,
-                                sedangMenghapusMateri =
-                                    sedangMenghapusMateri,
-                                onBukaDetail = {
-                                    onBukaDetailMateri(
-                                        barisMateri.materi.id
-                                    )
-                                },
-                                onEdit = {
-                                    onEditMateri(barisMateri.materi.id)
-                                },
+                                sedangMenghapusMateri = sedangMenghapusMateri,
+                                onBukaDetail = { onBukaDetailMateri(barisMateri.materi.id) },
+                                onEdit = { onEditMateri(barisMateri.materi.id) },
                                 onHapus = {
                                     onKonfirmasiHapusMateri(
                                         barisMateri.materi.id,
@@ -841,17 +838,11 @@ private fun ItemMateriRow(
 
     Surface(
         color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(
-            1.dp,
-            MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)
-        ),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)),
         shape = RoundedCornerShape(13.dp),
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(
-                enabled = !sedangMenghapus,
-                onClick = onBukaDetail
-            )
+            .clickable(enabled = !sedangMenghapus, onClick = onBukaDetail)
     ) {
         Column(
             modifier = Modifier.padding(11.dp),
@@ -911,11 +902,7 @@ private fun ItemMateriRow(
                 )
             }
 
-            HorizontalDivider(
-                color = MaterialTheme.colorScheme.outlineVariant.copy(
-                    alpha = 0.6f
-                )
-            )
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -926,9 +913,7 @@ private fun ItemMateriRow(
                     verticalArrangement = Arrangement.spacedBy(3.dp)
                 ) {
                     Text(
-                        text = stringResource(
-                            R.string.material_processing_status
-                        ),
+                        text = stringResource(R.string.material_processing_status),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -942,18 +927,12 @@ private fun ItemMateriRow(
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.secondary,
-                            modifier = Modifier.padding(
-                                horizontal = 9.dp,
-                                vertical = 5.dp
-                            )
+                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp)
                         )
                     }
                 }
 
-                IconButton(
-                    onClick = onBukaDetail,
-                    enabled = !adaPenghapusan
-                ) {
+                IconButton(onClick = onBukaDetail, enabled = !adaPenghapusan) {
                     Icon(
                         imageVector = Icons.Default.Visibility,
                         contentDescription = labelDetail,
@@ -961,10 +940,7 @@ private fun ItemMateriRow(
                     )
                 }
 
-                IconButton(
-                    onClick = onEdit,
-                    enabled = !adaPenghapusan
-                ) {
+                IconButton(onClick = onEdit, enabled = !adaPenghapusan) {
                     Icon(
                         imageVector = Icons.Default.Edit,
                         contentDescription = labelEdit,
@@ -972,10 +948,7 @@ private fun ItemMateriRow(
                     )
                 }
 
-                IconButton(
-                    onClick = onHapus,
-                    enabled = !adaPenghapusan
-                ) {
+                IconButton(onClick = onHapus, enabled = !adaPenghapusan) {
                     if (sedangMenghapus) {
                         CircularProgressIndicator(
                             modifier = Modifier.size(17.dp),

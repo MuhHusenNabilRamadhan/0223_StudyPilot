@@ -7,23 +7,19 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.studypilot.domain.model.StatusPemrosesan
 import com.example.studypilot.ui.fitur.materi.viewmodel.DetailMateriViewModel
 import com.example.studypilot.ui.komponen.HeaderStudyPilot
 
@@ -124,8 +120,6 @@ fun DetailMateriScreen(
         )
 
         when {
-
-            // LOADING
             state.memuat -> {
                 Box(
                     modifier = Modifier.fillMaxSize(),
@@ -146,7 +140,6 @@ fun DetailMateriScreen(
                 }
             }
 
-            // ERROR
             state.gagalMuat != null && state.materi == null -> {
                 Box(
                     modifier = Modifier
@@ -174,23 +167,19 @@ fun DetailMateriScreen(
                             onClick = {
                                 viewModel.muat(tampilkanMemuat = true)
                             },
-                            modifier = Modifier.semantics {
-                                contentDescription = "Coba Lagi"
-                            },
                             shape = RoundedCornerShape(12.dp)
                         ) {
-                            Icon(
-                                imageVector = Icons.Default.Refresh,
-                                contentDescription = "Coba Lagi"
-                            )
+                            Text("Coba Lagi")
                         }
                     }
                 }
             }
 
-            // DETAIL MATERI
             state.materi != null -> {
                 val materi = state.materi!!
+                val statusSelesai = materi.statusPemrosesan == StatusPemrosesan.SELESAI
+                val statusGagal = materi.statusPemrosesan == StatusPemrosesan.GAGAL
+                val bisaAksiBelajar = statusSelesai && !state.menghapus && !state.memprosesUlang
 
                 Column(
                     modifier = Modifier
@@ -199,8 +188,6 @@ fun DetailMateriScreen(
                         .padding(horizontal = 20.dp, vertical = 18.dp),
                     verticalArrangement = Arrangement.spacedBy(18.dp)
                 ) {
-
-                    // PESAN INFORMASI
                     state.pesanInfo?.let { pesan ->
                         Surface(
                             color = MaterialTheme.colorScheme.secondaryContainer,
@@ -234,7 +221,6 @@ fun DetailMateriScreen(
                         }
                     }
 
-                    // LABEL DETAIL
                     Column(
                         verticalArrangement = Arrangement.spacedBy(5.dp)
                     ) {
@@ -252,7 +238,6 @@ fun DetailMateriScreen(
                         )
                     }
 
-                    // KARTU INFORMASI UTAMA
                     Surface(
                         color = MaterialTheme.colorScheme.surface,
                         border = BorderStroke(
@@ -269,7 +254,6 @@ fun DetailMateriScreen(
                             modifier = Modifier.padding(18.dp),
                             verticalArrangement = Arrangement.spacedBy(14.dp)
                         ) {
-
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 verticalAlignment = Alignment.CenterVertically
@@ -333,7 +317,6 @@ fun DetailMateriScreen(
                                     )
                                 }
 
-                            // STATUS PEMROSESAN
                             Surface(
                                 color = MaterialTheme.colorScheme.primaryContainer,
                                 shape = RoundedCornerShape(12.dp)
@@ -399,7 +382,6 @@ fun DetailMateriScreen(
                         }
                     }
 
-                    // ISI MATERI
                     materi.isiTeks
                         ?.takeIf { it.isNotBlank() }
                         ?.let { isi ->
@@ -416,28 +398,11 @@ fun DetailMateriScreen(
                                     modifier = Modifier.padding(18.dp),
                                     verticalArrangement = Arrangement.spacedBy(12.dp)
                                 ) {
-                                    Row(
-                                        verticalAlignment = Alignment.CenterVertically
-                                    ) {
-                                        Surface(
-                                            color = MaterialTheme.colorScheme.secondaryContainer,
-                                            shape = RoundedCornerShape(10.dp)
-                                        ) {
-                                            Text(
-                                                text = "▤",
-                                                color = MaterialTheme.colorScheme.secondary,
-                                                modifier = Modifier.padding(9.dp)
-                                            )
-                                        }
-
-                                        Spacer(modifier = Modifier.width(10.dp))
-
-                                        Text(
-                                            text = "Isi Materi",
-                                            style = MaterialTheme.typography.titleMedium,
-                                            fontWeight = FontWeight.Bold
-                                        )
-                                    }
+                                    Text(
+                                        text = "Isi Materi",
+                                        style = MaterialTheme.typography.titleMedium,
+                                        fontWeight = FontWeight.Bold
+                                    )
 
                                     HorizontalDivider(
                                         color = MaterialTheme.colorScheme.outlineVariant
@@ -452,7 +417,7 @@ fun DetailMateriScreen(
                             }
                         }
 
-                    // AKSI PEMBELAJARAN (icon-only)
+                    // AKSI PEMBELAJARAN (aktif hanya saat StatusPemrosesan.SELESAI)
                     Column(
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
@@ -464,7 +429,11 @@ fun DetailMateriScreen(
                         )
 
                         Text(
-                            text = "Gunakan bantuan AI atau uji pemahamanmu melalui latihan.",
+                            text = if (statusSelesai) {
+                                "Gunakan bantuan AI atau uji pemahamanmu melalui latihan."
+                            } else {
+                                "Materi harus selesai diproses sebelum bisa digunakan untuk Tanya AI atau Latihan."
+                            },
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -474,75 +443,65 @@ fun DetailMateriScreen(
                             horizontalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
                             Button(
-                                onClick = {
-                                    onTanyaAI(materi.id)
-                                },
+                                onClick = { onTanyaAI(materi.id) },
                                 modifier = Modifier
                                     .weight(1f)
-                                    .height(50.dp)
-                                    .semantics { contentDescription = "Tanya AI" },
+                                    .height(50.dp),
                                 shape = RoundedCornerShape(14.dp),
-                                enabled = !state.menghapus &&
-                                        !state.memprosesUlang
+                                enabled = bisaAksiBelajar
                             ) {
-                                Icon(
-                                    imageVector = Icons.Default.AutoAwesome,
-                                    contentDescription = "Tanya AI"
+                                Text(
+                                    text = "Tanya AI",
+                                    fontWeight = FontWeight.SemiBold
                                 )
                             }
 
                             OutlinedButton(
-                                onClick = {
-                                    onMulaiLatihan(materi.id)
-                                },
+                                onClick = { onMulaiLatihan(materi.id) },
                                 modifier = Modifier
                                     .weight(1f)
-                                    .height(50.dp)
-                                    .semantics { contentDescription = "Latihan / Quiz" },
+                                    .height(50.dp),
                                 shape = RoundedCornerShape(14.dp),
-                                enabled = !state.menghapus &&
-                                        !state.memprosesUlang
+                                enabled = bisaAksiBelajar
                             ) {
-                                Icon(
-                                    imageVector = Icons.Default.PlayArrow,
-                                    contentDescription = "Latihan / Quiz"
+                                Text(
+                                    text = "Latihan / Quiz",
+                                    fontWeight = FontWeight.SemiBold
                                 )
                             }
                         }
                     }
 
-                    // PROSES ULANG (icon-only)
-                    OutlinedButton(
-                        onClick = viewModel::prosesUlang,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(50.dp)
-                            .semantics { contentDescription = "Proses Ulang Materi" },
-                        enabled = !state.memprosesUlang && !state.menghapus,
-                        shape = RoundedCornerShape(14.dp)
-                    ) {
-                        if (state.memprosesUlang) {
-                            CircularProgressIndicator(
-                                modifier = Modifier.size(19.dp),
-                                strokeWidth = 2.dp
-                            )
-                        } else {
-                            Icon(
-                                imageVector = Icons.Default.Refresh,
-                                contentDescription = "Proses Ulang Materi"
-                            )
+                    // PROSES ULANG — hanya muncul saat StatusPemrosesan.GAGAL
+                    if (statusGagal) {
+                        OutlinedButton(
+                            onClick = viewModel::prosesUlang,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(50.dp),
+                            enabled = !state.memprosesUlang && !state.menghapus,
+                            shape = RoundedCornerShape(14.dp)
+                        ) {
+                            if (state.memprosesUlang) {
+                                CircularProgressIndicator(
+                                    modifier = Modifier.size(19.dp),
+                                    strokeWidth = 2.dp
+                                )
+                            } else {
+                                Text(
+                                    text = "Proses Ulang",
+                                    fontWeight = FontWeight.SemiBold
+                                )
+                            }
                         }
                     }
 
-                    // HAPUS MATERI (icon-only)
+                    // HAPUS MATERI
                     OutlinedButton(
-                        onClick = {
-                            tampilDialogHapus = true
-                        },
+                        onClick = { tampilDialogHapus = true },
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(50.dp)
-                            .semantics { contentDescription = "Hapus Materi" },
+                            .height(50.dp),
                         enabled = !state.menghapus && !state.memprosesUlang,
                         shape = RoundedCornerShape(14.dp),
                         colors = ButtonDefaults.outlinedButtonColors(
@@ -560,9 +519,9 @@ fun DetailMateriScreen(
                                 color = MaterialTheme.colorScheme.error
                             )
                         } else {
-                            Icon(
-                                imageVector = Icons.Default.Delete,
-                                contentDescription = "Hapus Materi"
+                            Text(
+                                text = "Hapus Materi",
+                                fontWeight = FontWeight.SemiBold
                             )
                         }
                     }

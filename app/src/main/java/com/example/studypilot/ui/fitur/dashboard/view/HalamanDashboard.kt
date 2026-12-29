@@ -53,7 +53,7 @@ fun DashboardScreen(
     viewModel: DashboardViewModel,
     onKeMataKuliah: () -> Unit = {},
     onKeAI: () -> Unit = {},
-    onKeLatihan: () -> Unit = {},
+    onTambahMateri: () -> Unit = {},
     onKeRiwayat: () -> Unit = {},
     onKeProfil: () -> Unit = {},
     onLogoutSuccess: () -> Unit = {},
@@ -245,8 +245,8 @@ fun DashboardScreen(
 
                     item {
                         BagianAksesCepat(
-                            onKeMataKuliah = onKeMataKuliah,
-                            onKeLatihan = onKeLatihan
+                            onTambahMateri = onTambahMateri,
+                            onKeAI = onKeAI
                         )
                     }
 
@@ -470,7 +470,7 @@ private fun KartuRingkasanBelajar(
                         )
 
                         Text(
-                            text = "${evaluasiTerakhir.masteryCategory} •${evaluasiTerakhir.difficulty}",
+                            text = "${evaluasiTerakhir.masteryCategory} • ${evaluasiTerakhir.difficulty}",
                             style = MaterialTheme.typography.labelSmall,
                             color = PureWhite.copy(alpha = 0.75f),
                             maxLines = 1,
@@ -573,7 +573,7 @@ private fun KartuRingkasanBelajar(
 
                         val infoRekomendasi = rekomendasiUtama.suggestedDifficulty
                             ?.takeIf { it.isNotBlank() }
-                            ?.let { "${stringResource(R.string.dashboard_ui_suggested_level)}:$it" }
+                            ?.let { "${stringResource(R.string.dashboard_ui_suggested_level)}: $it" }
                             ?: rekomendasiUtama.reason?.takeIf { it.isNotBlank() }
 
                         if (!infoRekomendasi.isNullOrBlank()) {
@@ -699,8 +699,8 @@ private fun ItemStatistik(
 
 @Composable
 private fun BagianAksesCepat(
-    onKeMataKuliah: () -> Unit,
-    onKeLatihan: () -> Unit
+    onTambahMateri: () -> Unit,
+    onKeAI: () -> Unit
 ) {
     Column(
         verticalArrangement = Arrangement.spacedBy(
@@ -709,9 +709,7 @@ private fun BagianAksesCepat(
     ) {
         JudulBagian(
             judul = stringResource(R.string.dashboard_quick_access),
-            keterangan = stringResource(
-                R.string.dashboard_ui_quick_description
-            )
+            keterangan = "Pintasan cepat untuk menambah materi atau bertanya ke AI."
         )
 
         Row(
@@ -724,18 +722,18 @@ private fun BagianAksesCepat(
         ) {
             KartuAksesCepat(
                 modifier = Modifier.weight(1f),
-                icon = Icons.AutoMirrored.Outlined.MenuBook,
-                judul = stringResource(R.string.nav_courses),
+                icon = Icons.Outlined.Description,
+                judul = "Tambah Materi",
                 warna = MediumBlueSecondary,
-                onClick = onKeMataKuliah
+                onClick = onTambahMateri
             )
 
             KartuAksesCepat(
                 modifier = Modifier.weight(1f),
-                icon = Icons.Outlined.CheckCircle,
-                judul = stringResource(R.string.dashboard_ui_practice),
+                icon = Icons.Outlined.AutoAwesome,
+                judul = "StudyPilot AI",
                 warna = SuccessGreen,
-                onClick = onKeLatihan
+                onClick = onKeAI
             )
         }
     }
@@ -1237,7 +1235,7 @@ private fun ItemRekomendasi(
                 Column(modifier = Modifier.weight(1f)) {
                     rekomendasi.reason?.takeIf { it.isNotBlank() }?.let {
                         Text(
-                            text = "${stringResource(R.string.recommendation_reason)}:$it",
+                            text = "${stringResource(R.string.recommendation_reason)}: $it",
                             style = MaterialTheme.typography.labelSmall,
                             color = SuccessGreen
                         )
@@ -1245,7 +1243,7 @@ private fun ItemRekomendasi(
 
                     rekomendasi.suggestedDifficulty?.let {
                         Text(
-                            text = "${stringResource(R.string.dashboard_ui_suggested_level)}:$it",
+                            text = "${stringResource(R.string.dashboard_ui_suggested_level)}: $it",
                             style = MaterialTheme.typography.labelSmall,
                             color = TextSecondaryGray
                         )

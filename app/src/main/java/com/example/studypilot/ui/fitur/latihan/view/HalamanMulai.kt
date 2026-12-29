@@ -7,16 +7,12 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -61,7 +57,6 @@ fun MulaiScreen(
             backContentDescription = "Kembali"
         )
 
-        // Konten
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -69,7 +64,6 @@ fun MulaiScreen(
                 .padding(horizontal = 20.dp, vertical = 24.dp),
             verticalArrangement = Arrangement.spacedBy(22.dp)
         ) {
-            // Pengantar
             Column(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
@@ -103,7 +97,6 @@ fun MulaiScreen(
                 )
             }
 
-            // Informasi konteks materi/topik
             val infoKonteks = listOfNotNull(
                 state.materialId?.let { "Materi #$it" },
                 state.topicId?.let { "Topik #$it" }
@@ -157,7 +150,6 @@ fun MulaiScreen(
                 }
             }
 
-            // Pesan error
             state.errorMessage?.let { pesan ->
                 Surface(
                     color = MaterialTheme.colorScheme.errorContainer,
@@ -173,7 +165,6 @@ fun MulaiScreen(
                 }
             }
 
-            // Pilihan mode
             Column(
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
@@ -184,7 +175,6 @@ fun MulaiScreen(
                     color = MaterialTheme.colorScheme.onSurface
                 )
 
-                // Practice
                 KartuModeLatihan(
                     badge = "LATIHAN MANDIRI",
                     judul = "Practice",
@@ -194,7 +184,6 @@ fun MulaiScreen(
                     onPilih = viewModel::pilihPractice
                 )
 
-                // Quiz
                 KartuModeLatihan(
                     badge = "EVALUASI PEMAHAMAN",
                     judul = "Quiz",
@@ -313,13 +302,13 @@ private fun KartuModeLatihan(
                     onClick = onPilih,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(50.dp)
-                        .semantics { contentDescription = teksTombol },
+                        .height(50.dp),
                     shape = RoundedCornerShape(12.dp)
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.PlayArrow,
-                        contentDescription = teksTombol
+                    Text(
+                        text = teksTombol,
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.SemiBold
                     )
                 }
             } else {
@@ -327,13 +316,13 @@ private fun KartuModeLatihan(
                     onClick = onPilih,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(50.dp)
-                        .semantics { contentDescription = teksTombol },
+                        .height(50.dp),
                     shape = RoundedCornerShape(12.dp)
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.PlayArrow,
-                        contentDescription = teksTombol
+                    Text(
+                        text = teksTombol,
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.SemiBold
                     )
                 }
             }

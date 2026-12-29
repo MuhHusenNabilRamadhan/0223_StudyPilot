@@ -8,11 +8,15 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
@@ -30,9 +34,12 @@ import com.example.studypilot.ui.komponen.HeaderStudyPilot
 fun FormMataKuliahScreen(
     viewModel: FormMataKuliahViewModel,
     onBack: () -> Unit = {},
-    onSelesai: () -> Unit = onBack
+    onSelesai: () -> Unit = onBack,
+    onHapusSelesai: () -> Unit = onSelesai
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    var tampilkanDialogHapus by remember { mutableStateOf(false) }
+    val sedangSibuk = state.menyimpan || state.sedangMenghapus
 
     val judulHalaman = if (state.id == null) {
         stringResource(R.string.course_form_add_title)
@@ -54,6 +61,74 @@ fun FormMataKuliahScreen(
         }
     }
 
+    LaunchedEffect(state.terhapus) {
+        if (state.terhapus) {
+            onHapusSelesai()
+        }
+    }
+
+    if (tampilkanDialogHapus) {
+        AlertDialog(
+            onDismissRequest = {
+                if (!state.sedangMenghapus) {
+                    tampilkanDialogHapus = false
+                }
+            },
+            icon = {
+                Icon(
+                    imageVector = Icons.Default.Delete,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.error
+                )
+            },
+            title = {
+                Text(
+                    text = "Hapus Mata Kuliah?",
+                    fontWeight = FontWeight.Bold
+                )
+            },
+            text = {
+                val namaMk = state.namaMk.trim().ifBlank { "mata kuliah ini" }
+                Text(
+                    text = "Apakah kamu yakin ingin menghapus \"$namaMk\"? Semua topik, materi, dan berkas terkait akan ikut terhapus permanen."
+                )
+            },
+            dismissButton = {
+                OutlinedIconButton(
+                    onClick = { tampilkanDialogHapus = false },
+                    enabled = !state.sedangMenghapus,
+                    modifier = Modifier.semantics { contentDescription = "Batal" }
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Close,
+                        contentDescription = "Batal"
+                    )
+                }
+            },
+            confirmButton = {
+                FilledIconButton(
+                    onClick = {
+                        tampilkanDialogHapus = false
+                        viewModel.hapus()
+                    },
+                    enabled = !state.sedangMenghapus,
+                    modifier = Modifier.semantics {
+                        contentDescription = "Hapus Mata Kuliah"
+                    },
+                    colors = IconButtonDefaults.filledIconButtonColors(
+                        containerColor = MaterialTheme.colorScheme.error,
+                        contentColor = MaterialTheme.colorScheme.onError
+                    )
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Delete,
+                        contentDescription = "Hapus Mata Kuliah"
+                    )
+                }
+            }
+        )
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -63,7 +138,7 @@ fun FormMataKuliahScreen(
             judul = judulHalaman,
             subjudul = stringResource(R.string.course_form_subtitle),
             onBack = onBack,
-            backEnabled = !state.menyimpan,
+            backEnabled = !sedangSibuk,
             backContentDescription = labelBack
         )
 
@@ -161,7 +236,7 @@ fun FormMataKuliahScreen(
                                     }
                                 },
                                 singleLine = true,
-                                enabled = !state.menyimpan,
+                                enabled = !sedangSibuk,
                                 shape = RoundedCornerShape(14.dp)
                             )
                         }
@@ -196,7 +271,7 @@ fun FormMataKuliahScreen(
                                     }
                                 },
                                 singleLine = true,
-                                enabled = !state.menyimpan,
+                                enabled = !sedangSibuk,
                                 shape = RoundedCornerShape(14.dp)
                             )
                         }
@@ -228,7 +303,7 @@ fun FormMataKuliahScreen(
                                 },
                                 minLines = 3,
                                 maxLines = 5,
-                                enabled = !state.menyimpan,
+                                enabled = !sedangSibuk,
                                 shape = RoundedCornerShape(14.dp)
                             )
                         }
@@ -274,7 +349,7 @@ fun FormMataKuliahScreen(
                                     dimensionResource(R.dimen.course_form_button_height)
                                 )
                                 .semantics { contentDescription = labelSave },
-                            enabled = !state.menyimpan,
+                            enabled = !sedangSibuk,
                             shape = RoundedCornerShape(14.dp)
                         ) {
                             if (state.menyimpan) {
@@ -288,6 +363,47 @@ fun FormMataKuliahScreen(
                                     imageVector = Icons.Default.Save,
                                     contentDescription = labelSave
                                 )
+                            }
+                        }
+
+                        // Tombol hapus (khusus mode edit, icon-only)
+                        if (state.id != null) {
+                            OutlinedButton(
+                                onClick = { tampilkanDialogHapus = true },
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(
+                                        dimensionResource(R.dimen.course_form_button_height)
+                                    )
+                                    .semantics {
+                                        contentDescription = "Hapus Mata Kuliah"
+                                    },
+                                enabled = !sedangSibuk,
+                                shape = RoundedCornerShape(14.dp),
+                                border = BorderStroke(
+                                    1.dp,
+                                    if (!sedangSibuk) {
+                                        MaterialTheme.colorScheme.error
+                                    } else {
+                                        MaterialTheme.colorScheme.outlineVariant
+                                    }
+                                ),
+                                colors = ButtonDefaults.outlinedButtonColors(
+                                    contentColor = MaterialTheme.colorScheme.error
+                                )
+                            ) {
+                                if (state.sedangMenghapus) {
+                                    CircularProgressIndicator(
+                                        modifier = Modifier.size(20.dp),
+                                        strokeWidth = 2.dp,
+                                        color = MaterialTheme.colorScheme.error
+                                    )
+                                } else {
+                                    Icon(
+                                        imageVector = Icons.Default.Delete,
+                                        contentDescription = "Hapus Mata Kuliah"
+                                    )
+                                }
                             }
                         }
                     }

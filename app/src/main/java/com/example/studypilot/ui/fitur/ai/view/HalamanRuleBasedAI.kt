@@ -7,6 +7,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -37,6 +38,7 @@ fun RuleBasedAIScreen(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
+    val listState = rememberLazyListState()
 
     val tutupKeyboard: () -> Unit = {
         focusManager.clearFocus()
@@ -46,6 +48,12 @@ fun RuleBasedAIScreen(
         if (!state.mengirim && state.inputPesan.isNotBlank()) {
             tutupKeyboard()
             viewModel.kirimPesan()
+        }
+    }
+
+    LaunchedEffect(state.daftarPesan.size) {
+        if (state.daftarPesan.isNotEmpty()) {
+            listState.animateScrollToItem(0)
         }
     }
 
@@ -196,40 +204,9 @@ fun RuleBasedAIScreen(
                     }
                 }
 
-                state.hasilChat != null -> {
-                    val hasil = state.hasilChat!!
-
+                state.daftarPesan.isNotEmpty() -> {
                     LazyColumn(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(horizontal = 18.dp),
-                        contentPadding = PaddingValues(vertical = 18.dp),
-                        verticalArrangement = Arrangement.spacedBy(16.dp)
-                    ) {
-                        item {
-                            hasil.userMessage?.let { pesanUser ->
-                                ChatBubble(
-                                    message = pesanUser.content,
-                                    isUser = true
-                                )
-                            }
-                        }
-
-                        item {
-                            hasil.assistantMessage?.let { pesanAi ->
-                                ChatBubble(
-                                    message = pesanAi.content,
-                                    isUser = false
-                                )
-                            }
-                        }
-                    }
-                }
-
-                state.detailPercakapan != null -> {
-                    val pesanPercakapan = state.detailPercakapan!!.messages
-
-                    LazyColumn(
+                        state = listState,
                         modifier = Modifier
                             .fillMaxSize()
                             .padding(horizontal = 18.dp),
@@ -237,7 +214,10 @@ fun RuleBasedAIScreen(
                         contentPadding = PaddingValues(vertical = 18.dp),
                         verticalArrangement = Arrangement.spacedBy(14.dp)
                     ) {
-                        items(pesanPercakapan.reversed()) { pesan ->
+                        items(
+                            items = state.daftarPesan.reversed(),
+                            key = { it.key }
+                        ) { pesan ->
                             ChatBubble(
                                 message = pesan.content,
                                 isUser = pesan.isUser
