@@ -20,15 +20,39 @@ class RepositoryMateri(
         safeApiCall { service.getMaterialDetail(id.toLong()) }
 
     override suspend fun createTextMaterial(request: MaterialTextCreateRequest) =
-        safeApiCall { service.createTextMaterial(request.topikId.toLong(), request) }
+        when (val hasil = safeApiCall {
+            service.createTextMaterial(request.topikId.toLong(), request)
+        }) {
+            is Hasil.Sukses -> {
+                val pertama = hasil.data.firstOrNull()
+                if (pertama != null) {
+                    Hasil.Sukses(pertama)
+                } else {
+                    Hasil.Gagal("Server tidak mengembalikan data materi yang dibuat.")
+                }
+            }
+            is Hasil.Gagal -> hasil
+            Hasil.Loading -> Hasil.Loading
+        }
 
     override suspend fun createMultipartMaterial(
         topicId: Int,
         title: RequestBody,
         sourceType: RequestBody,
         files: List<MultipartBody.Part>
-    ) = safeApiCall {
+    ) = when (val hasil = safeApiCall {
         service.createMultipartMaterial(topicId.toLong(), title, sourceType, files)
+    }) {
+        is Hasil.Sukses -> {
+            val pertama = hasil.data.firstOrNull()
+            if (pertama != null) {
+                Hasil.Sukses(pertama)
+            } else {
+                Hasil.Gagal("Server tidak mengembalikan data materi yang dibuat.")
+            }
+        }
+        is Hasil.Gagal -> hasil
+        Hasil.Loading -> Hasil.Loading
     }
 
     override suspend fun updateMaterial(id: Int, request: MaterialUpdateRequest) =

@@ -20,16 +20,16 @@ interface ServiceApiMateri {
     suspend fun createTextMaterial(
         @Path("topic_id") topicId: Long,
         @Body request: MaterialTextCreateRequest
-    ): Response<ApiResponse<MaterialDto>>
+    ): Response<ApiResponse<List<MaterialDto>>>
 
     @Multipart
     @POST("topics/{topic_id}/materials")
     suspend fun createMultipartMaterial(
         @Path("topic_id") topicId: Long,
-        @Part("title") title: RequestBody,
+        @Part("judul_materi") title: RequestBody,
         @Part("source_type") sourceType: RequestBody,
         @Part files: List<MultipartBody.Part>
-    ): Response<ApiResponse<MaterialDto>>
+    ): Response<ApiResponse<List<MaterialDto>>>
 
     @GET("topics/{topic_id}/materials")
     suspend fun getMaterials(
