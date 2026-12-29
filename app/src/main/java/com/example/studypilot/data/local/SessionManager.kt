@@ -16,6 +16,8 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import java.nio.charset.StandardCharsets
 import java.security.KeyStore
 import javax.crypto.Cipher
@@ -26,7 +28,15 @@ import javax.crypto.spec.GCMParameterSpec
 private val Context.studyPilotDataStore: DataStore<Preferences>
         by preferencesDataStore(name = "studypilot_session")
 
+data class BasicUserInfo(
+    val name: String = "",
+    val email: String = "",
+    val studyProgram: String = ""
+)
+
 class SessionManager(private val context: Context) {
+
+    private val appContext = context.applicationContext
 
     companion object {
 
@@ -49,10 +59,20 @@ class SessionManager(private val context: Context) {
 
         private val KEY_USER_STUDY_PROGRAM =
             stringPreferencesKey("cached_user_program")
-    }
 
-    @Volatile
-    private var cachedToken: String? = null
+        private val initMutex = Mutex()
+
+        // Dibagikan antar instance agar cache token selalu sinkron.
+        @Volatile
+        private var cachedToken: String? = null
+
+        @Volatile
+        private var isInitialized: Boolean = false
+
+        // Cache SecretKey supaya tidak memanggil AndroidKeyStore berulang kali.
+        @Volatile
+        private var cachedSecretKey: SecretKey? = null
+    }
 
     private val _sessionExpiredEvents = MutableSharedFlow<Unit>(
         extraBufferCapacity = 1
@@ -62,45 +82,75 @@ class SessionManager(private val context: Context) {
         _sessionExpiredEvents.asSharedFlow()
 
     suspend fun initialize() {
-        cachedToken = getToken()
+        if (isInitialized) return
+        initMutex.withLock {
+            if (!isInitialized) {
+                getToken()
+            }
+        }
     }
+
+    fun isInitialized(): Boolean = isInitialized
 
     fun getCachedToken(): String? = cachedToken
 
-    suspend fun saveToken(token: String) {
-
+    suspend fun saveSession(
+        token: String,
+        name: String,
+        email: String,
+        studyProgram: String
+    ) {
         val encrypted = encrypt(token)
 
-        context.studyPilotDataStore.edit { prefs ->
+        // Satu transaksi disk write agar lebih cepat dan atomik.
+        appContext.studyPilotDataStore.edit { prefs ->
+            prefs[KEY_ENCRYPTED_TOKEN] = encrypted
+            prefs[KEY_USER_NAME] = name
+            prefs[KEY_USER_EMAIL] = email
+            prefs[KEY_USER_STUDY_PROGRAM] = studyProgram
+        }
+
+        cachedToken = token
+        isInitialized = true
+    }
+
+    suspend fun saveToken(token: String) {
+        val encrypted = encrypt(token)
+
+        appContext.studyPilotDataStore.edit { prefs ->
             prefs[KEY_ENCRYPTED_TOKEN] = encrypted
         }
 
         cachedToken = token
+        isInitialized = true
     }
 
     suspend fun getToken(): String? {
-
-        val prefs = context.studyPilotDataStore.data.first()
-
+        val prefs = appContext.studyPilotDataStore.data.first()
         val encrypted = prefs[KEY_ENCRYPTED_TOKEN]
-            ?: return null
+
+        if (encrypted.isNullOrBlank()) {
+            cachedToken = null
+            isInitialized = true
+            return null
+        }
 
         val decrypted = decrypt(encrypted)
 
         if (decrypted == null) {
-            context.studyPilotDataStore.edit {
+            appContext.studyPilotDataStore.edit {
                 it.remove(KEY_ENCRYPTED_TOKEN)
             }
         }
 
         cachedToken = decrypted
+        isInitialized = true
 
         return decrypted
     }
 
     fun hasTokenFlow(): Flow<Boolean> {
-
-        return context.studyPilotDataStore.data.map { prefs ->
+        return appContext.studyPilotDataStore.data.map { prefs ->
             !prefs[KEY_ENCRYPTED_TOKEN].isNullOrBlank()
         }
     }
@@ -110,40 +160,44 @@ class SessionManager(private val context: Context) {
         email: String,
         studyProgram: String
     ) {
-
-        context.studyPilotDataStore.edit { prefs ->
-
+        appContext.studyPilotDataStore.edit { prefs ->
             prefs[KEY_USER_NAME] = name
             prefs[KEY_USER_EMAIL] = email
             prefs[KEY_USER_STUDY_PROGRAM] = studyProgram
         }
     }
 
+    suspend fun getBasicUserInfo(): BasicUserInfo {
+        val prefs = appContext.studyPilotDataStore.data.first()
+        return BasicUserInfo(
+            name = prefs[KEY_USER_NAME].orEmpty(),
+            email = prefs[KEY_USER_EMAIL].orEmpty(),
+            studyProgram = prefs[KEY_USER_STUDY_PROGRAM].orEmpty()
+        )
+    }
+
     fun cachedUserNameFlow(): Flow<String?> =
-        context.studyPilotDataStore.data.map {
+        appContext.studyPilotDataStore.data.map {
             it[KEY_USER_NAME]
         }
 
     suspend fun setOnboardingDone(done: Boolean) {
-
-        context.studyPilotDataStore.edit { prefs ->
+        appContext.studyPilotDataStore.edit { prefs ->
             prefs[KEY_ONBOARDING_DONE] = done
         }
     }
 
     suspend fun isOnboardingDone(): Boolean {
-
-        return context.studyPilotDataStore.data.first()[
+        return appContext.studyPilotDataStore.data.first()[
             KEY_ONBOARDING_DONE
         ] ?: false
     }
 
     suspend fun clearSession() {
-
         cachedToken = null
+        isInitialized = true
 
-        context.studyPilotDataStore.edit { prefs ->
-
+        appContext.studyPilotDataStore.edit { prefs ->
             prefs.remove(KEY_ENCRYPTED_TOKEN)
             prefs.remove(KEY_USER_NAME)
             prefs.remove(KEY_USER_EMAIL)
@@ -151,24 +205,36 @@ class SessionManager(private val context: Context) {
         }
     }
 
+    // Mencegah 401 lama menghapus sesi baru yang baru saja login.
+    suspend fun clearSessionIfTokenUnchanged() {
+        if (cachedToken != null) return
+        clearSession()
+    }
+
     fun clearCachedTokenSync() {
         cachedToken = null
+        isInitialized = true
     }
 
     fun notifySessionExpired() {
         cachedToken = null
+        isInitialized = true
         _sessionExpiredEvents.tryEmit(Unit)
     }
 
+    @Synchronized
     private fun getOrCreateSecretKey(): SecretKey {
+        cachedSecretKey?.let { return it }
 
         val keyStore = KeyStore.getInstance(KEYSTORE_PROVIDER).apply {
             load(null)
         }
 
         val existing = keyStore.getKey(KEY_ALIAS, null) as? SecretKey
-
-        if (existing != null) return existing
+        if (existing != null) {
+            cachedSecretKey = existing
+            return existing
+        }
 
         val keyGenerator = KeyGenerator.getInstance(
             KeyProperties.KEY_ALGORITHM_AES,
@@ -189,11 +255,12 @@ class SessionManager(private val context: Context) {
 
         keyGenerator.init(spec)
 
-        return keyGenerator.generateKey()
+        return keyGenerator.generateKey().also {
+            cachedSecretKey = it
+        }
     }
 
     private fun encrypt(plainText: String): String {
-
         val cipher = Cipher.getInstance(AES_MODE)
 
         cipher.init(
@@ -202,44 +269,25 @@ class SessionManager(private val context: Context) {
         )
 
         val iv = cipher.iv
-
         val cipherBytes = cipher.doFinal(
             plainText.toByteArray(StandardCharsets.UTF_8)
         )
 
-        val ivB64 = Base64.encodeToString(
-            iv,
-            Base64.NO_WRAP
-        )
-
-        val cipherB64 = Base64.encodeToString(
-            cipherBytes,
-            Base64.NO_WRAP
-        )
+        val ivB64 = Base64.encodeToString(iv, Base64.NO_WRAP)
+        val cipherB64 = Base64.encodeToString(cipherBytes, Base64.NO_WRAP)
 
         return "$ivB64:$cipherB64"
     }
 
     private fun decrypt(payload: String): String? {
-
         return try {
-
             val parts = payload.split(":")
-
             if (parts.size != 2) return null
 
-            val iv = Base64.decode(
-                parts[0],
-                Base64.NO_WRAP
-            )
-
-            val cipherBytes = Base64.decode(
-                parts[1],
-                Base64.NO_WRAP
-            )
+            val iv = Base64.decode(parts[0], Base64.NO_WRAP)
+            val cipherBytes = Base64.decode(parts[1], Base64.NO_WRAP)
 
             val cipher = Cipher.getInstance(AES_MODE)
-
             cipher.init(
                 Cipher.DECRYPT_MODE,
                 getOrCreateSecretKey(),
@@ -250,7 +298,6 @@ class SessionManager(private val context: Context) {
                 cipher.doFinal(cipherBytes),
                 StandardCharsets.UTF_8
             )
-
         } catch (_: Exception) {
             null
         }
