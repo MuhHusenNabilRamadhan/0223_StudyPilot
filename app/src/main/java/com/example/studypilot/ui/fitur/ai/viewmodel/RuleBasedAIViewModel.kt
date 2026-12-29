@@ -14,6 +14,12 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
+data class PesanChatRuleBasedUi(
+    val key: String,
+    val content: String,
+    val isUser: Boolean
+)
+
 data class RuleBasedAIUiState(
     val memuat: Boolean = true,
     val mengirim: Boolean = false,
@@ -21,6 +27,7 @@ data class RuleBasedAIUiState(
     val percakapanAktifId: Int? = null,
     val detailPercakapan: ConversationDetailDto? = null,
     val hasilChat: RuleBasedChatResponseDto? = null,
+    val daftarPesan: List<PesanChatRuleBasedUi> = emptyList(),
     val inputPesan: String = "",
     val pesanError: String? = null
 )
@@ -29,6 +36,8 @@ class RuleBasedAIViewModel(
     private val repositoryAI: RepositoryAI,
     initialConversationId: Int? = null
 ) : ViewModel() {
+
+    private var urutanPesan = 0L
 
     private val _uiState = MutableStateFlow(
         RuleBasedAIUiState(
@@ -40,24 +49,72 @@ class RuleBasedAIViewModel(
         _uiState.asStateFlow()
 
     init {
-        muatPercakapan()
+        muatPercakapan(tampilkanLoading = initialConversationId == null)
         if (initialConversationId != null) {
             pilihPercakapan(initialConversationId)
         }
     }
 
-    fun muatPercakapan() {
+    fun muatPercakapan(tampilkanLoading: Boolean = true) {
         viewModelScope.launch {
-            _uiState.update {
-                it.copy(memuat = true, pesanError = null)
+            if (tampilkanLoading) {
+                _uiState.update {
+                    it.copy(memuat = true, pesanError = null)
+                }
             }
 
             when (val hasil = repositoryAI.getRuleBasedConversations()) {
                 is Hasil.Sukses -> {
                     _uiState.update {
                         it.copy(
-                            memuat = false,
+                            memuat = if (tampilkanLoading) false else it.memuat,
                             daftarPercakapan = hasil.data
+                        )
+                    }
+                }
+
+                is Hasil.Gagal -> {
+                    _uiState.update {
+                        it.copy(
+                            memuat = if (tampilkanLoading) false else it.memuat,
+                            pesanError = if (tampilkanLoading) hasil.message else it.pesanError
+                        )
+                    }
+                }
+
+                is Hasil.Loading -> Unit
+            }
+        }
+    }
+
+    fun pilihPercakapan(id: Int) {
+        viewModelScope.launch {
+            _uiState.update {
+                it.copy(
+                    memuat = true,
+                    percakapanAktifId = id,
+                    detailPercakapan = null,
+                    hasilChat = null,
+                    daftarPesan = emptyList(),
+                    pesanError = null
+                )
+            }
+
+            when (val hasil = repositoryAI.getRuleBasedConversationDetail(id)) {
+                is Hasil.Sukses -> {
+                    val pesanUi = hasil.data.messages.mapIndexed { index, pesan ->
+                        PesanChatRuleBasedUi(
+                            key = "hist_${id}_$index",
+                            content = pesan.content,
+                            isUser = pesan.isUser
+                        )
+                    }
+
+                    _uiState.update {
+                        it.copy(
+                            memuat = false,
+                            detailPercakapan = hasil.data,
+                            daftarPesan = pesanUi
                         )
                     }
                 }
@@ -76,43 +133,13 @@ class RuleBasedAIViewModel(
         }
     }
 
-    fun pilihPercakapan(id: Int) {
-        viewModelScope.launch {
-            _uiState.update {
-                it.copy(
-                    percakapanAktifId = id,
-                    hasilChat = null,
-                    pesanError = null
-                )
-            }
-
-            when (val hasil = repositoryAI.getRuleBasedConversationDetail(id)) {
-                is Hasil.Sukses -> {
-                    _uiState.update {
-                        it.copy(
-                            memuat = false,
-                            detailPercakapan = hasil.data
-                        )
-                    }
-                }
-
-                is Hasil.Gagal -> {
-                    _uiState.update {
-                        it.copy(pesanError = hasil.message)
-                    }
-                }
-
-                is Hasil.Loading -> Unit
-            }
-        }
-    }
-
     fun percakapanBaru() {
         _uiState.update {
             it.copy(
                 percakapanAktifId = null,
                 detailPercakapan = null,
                 hasilChat = null,
+                daftarPesan = emptyList(),
                 inputPesan = "",
                 pesanError = null
             )
@@ -152,15 +179,41 @@ class RuleBasedAIViewModel(
                         ?.toInt()
                         ?: state.percakapanAktifId
 
+                    val teksUser = hasil.data.userMessage?.content
+                        ?.takeIf { it.isNotBlank() }
+                        ?: pesan
+
+                    val pesanTambahan = buildList {
+                        add(
+                            PesanChatRuleBasedUi(
+                                key = "u_${++urutanPesan}",
+                                content = teksUser,
+                                isUser = true
+                            )
+                        )
+                        hasil.data.assistantMessage?.content
+                            ?.takeIf { it.isNotBlank() }
+                            ?.let { isiAi ->
+                                add(
+                                    PesanChatRuleBasedUi(
+                                        key = "a_${++urutanPesan}",
+                                        content = isiAi,
+                                        isUser = false
+                                    )
+                                )
+                            }
+                    }
+
                     _uiState.update {
                         it.copy(
                             mengirim = false,
                             percakapanAktifId = idBaru,
-                            hasilChat = hasil.data
+                            hasilChat = hasil.data,
+                            daftarPesan = it.daftarPesan + pesanTambahan
                         )
                     }
 
-                    muatPercakapan()
+                    muatPercakapan(tampilkanLoading = false)
                 }
 
                 is Hasil.Gagal -> {

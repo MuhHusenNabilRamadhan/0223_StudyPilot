@@ -20,6 +20,8 @@ data class EditMateriUiState(
     val namaFile: String = "",
     val sedangMemuat: Boolean = false,
     val sedangMenyimpan: Boolean = false,
+    val sedangMenghapus: Boolean = false,
+    val terhapus: Boolean = false,
     val pesanError: String? = null,
     val pesanSukses: String? = null
 )
@@ -75,11 +77,17 @@ class EditMateriViewModel(
     }
 
     fun ubahJudul(judul: String) {
-        _uiState.update { it.copy(judul = judul) }
+        _uiState.update {
+            it.copy(judul = judul, pesanError = null)
+        }
     }
 
     fun simpanPerubahan() {
         val state = _uiState.value
+
+        if (materiId == 0 || state.sedangMenyimpan || state.sedangMenghapus || state.sedangMemuat) {
+            return
+        }
 
         if (state.judul.isBlank()) {
             _uiState.update {
@@ -121,9 +129,45 @@ class EditMateriViewModel(
         }
     }
 
+    fun hapusMateri() {
+        val state = _uiState.value
+
+        if (materiId == 0 || state.sedangMenghapus || state.sedangMenyimpan || state.sedangMemuat) {
+            return
+        }
+
+        viewModelScope.launch {
+            _uiState.update {
+                it.copy(sedangMenghapus = true, pesanError = null)
+            }
+
+            when (val hasil = repositoryMateri.deleteMaterial(materiId)) {
+                is Hasil.Sukses -> {
+                    _uiState.update {
+                        it.copy(
+                            sedangMenghapus = false,
+                            terhapus = true
+                        )
+                    }
+                }
+
+                is Hasil.Gagal -> {
+                    _uiState.update {
+                        it.copy(
+                            sedangMenghapus = false,
+                            pesanError = hasil.message
+                        )
+                    }
+                }
+
+                Hasil.Loading -> Unit
+            }
+        }
+    }
+
     fun hapusPesan() {
         _uiState.update {
-            it.copy(pesanError = null, pesanSukses = null)
+            it.copy(pesanError = null, pesanSukses = null, terhapus = false)
         }
     }
 }

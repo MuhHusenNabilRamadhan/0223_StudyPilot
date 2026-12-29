@@ -345,7 +345,11 @@ class EntryMateriViewModel(
             val hasil: Hasil<Materi> = when (mode) {
                 ModeUnggahMateri.DOKUMEN -> {
                     val parts = if (dokumen != null) {
-                        FileUploadHelper.urisToMultipartParts(appContext, listOf(dokumen))
+                        FileUploadHelper.urisToMultipartParts(
+                            context = appContext,
+                            files = listOf(dokumen),
+                            partName = "file"
+                        )
                     } else {
                         emptyList()
                     }
@@ -363,7 +367,11 @@ class EntryMateriViewModel(
                 }
 
                 ModeUnggahMateri.GAMBAR -> {
-                    val parts = FileUploadHelper.urisToMultipartParts(appContext, daftarGambar)
+                    val parts = FileUploadHelper.urisToMultipartParts(
+                        context = appContext,
+                        files = daftarGambar,
+                        partName = "gambar[]"
+                    )
 
                     if (parts.isEmpty()) {
                         Hasil.Gagal("Gagal membaca berkas gambar yang dipilih.")

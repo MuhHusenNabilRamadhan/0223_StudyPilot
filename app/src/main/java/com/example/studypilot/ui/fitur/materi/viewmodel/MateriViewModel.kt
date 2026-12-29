@@ -1,4 +1,3 @@
-
 package com.example.studypilot.ui.fitur.materi.viewmodel
 
 import androidx.lifecycle.ViewModel
@@ -42,6 +41,8 @@ data class MateriUiState(
     val sedangMemuat: Boolean = false,
     val sedangRefresh: Boolean = false,
     val sedangMenghapusMateri: Int? = null,
+    val sedangMenghapusTopik: Int? = null,
+    val sedangMenghapusMataKuliah: Int? = null,
     val kataKunci: String = "",
     val pesanError: String? = null,
     val pesanSukses: String? = null
@@ -61,6 +62,8 @@ class MateriViewModel(
     private var jobMuatData: Job? = null
     private var jobPencarian: Job? = null
     private var jobHapusMateri: Job? = null
+    private var jobHapusTopik: Job? = null
+    private var jobHapusMataKuliah: Job? = null
 
     private var nomorPencarian = 0
 
@@ -398,9 +401,173 @@ class MateriViewModel(
         semuaMataKuliah = _uiState.value.daftarMataKuliah
     }
 
+    fun hapusMataKuliah(id: Int) {
+        if (jobHapusMataKuliah?.isActive == true) return
+        if (
+            _uiState.value.sedangMenghapusMataKuliah != null ||
+            _uiState.value.sedangMenghapusTopik != null ||
+            _uiState.value.sedangMenghapusMateri != null
+        ) return
+
+        jobHapusMataKuliah = viewModelScope.launch {
+            _uiState.update {
+                it.copy(
+                    sedangMenghapusMataKuliah = id,
+                    pesanError = null,
+                    pesanSukses = null
+                )
+            }
+
+            try {
+                when (val hasil = repositoryMataKuliah.deleteCourse(id)) {
+                    is Hasil.Sukses -> {
+                        semuaMataKuliah = semuaMataKuliah.filterNot {
+                            it.mataKuliah.id == id
+                        }
+
+                        _uiState.update {
+                            it.copy(
+                                sedangMenghapusMataKuliah = null,
+                                daftarMataKuliah = it.daftarMataKuliah.filterNot { mk ->
+                                    mk.mataKuliah.id == id
+                                },
+                                pesanSukses = "Mata kuliah berhasil dihapus",
+                                pesanError = null
+                            )
+                        }
+
+                        muatData()
+                    }
+
+                    is Hasil.Gagal -> {
+                        _uiState.update {
+                            it.copy(
+                                sedangMenghapusMataKuliah = null,
+                                pesanError = hasil.message
+                            )
+                        }
+                    }
+
+                    Hasil.Loading -> {
+                        _uiState.update {
+                            it.copy(
+                                sedangMenghapusMataKuliah = null,
+                                pesanError = "Penghapusan mata kuliah belum selesai. Silakan coba kembali."
+                            )
+                        }
+                    }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _uiState.update {
+                    it.copy(
+                        sedangMenghapusMataKuliah = null,
+                        pesanError = e.message
+                            ?: "Gagal menghapus mata kuliah."
+                    )
+                }
+            } finally {
+                if (_uiState.value.sedangMenghapusMataKuliah == id) {
+                    _uiState.update {
+                        it.copy(sedangMenghapusMataKuliah = null)
+                    }
+                }
+            }
+        }
+    }
+
+    fun hapusTopik(id: Int) {
+        if (jobHapusTopik?.isActive == true) return
+        if (
+            _uiState.value.sedangMenghapusTopik != null ||
+            _uiState.value.sedangMenghapusMataKuliah != null ||
+            _uiState.value.sedangMenghapusMateri != null
+        ) return
+
+        jobHapusTopik = viewModelScope.launch {
+            _uiState.update {
+                it.copy(
+                    sedangMenghapusTopik = id,
+                    pesanError = null,
+                    pesanSukses = null
+                )
+            }
+
+            try {
+                when (val hasil = repositoryTopik.deleteTopic(id)) {
+                    is Hasil.Sukses -> {
+                        semuaMataKuliah = semuaMataKuliah.map { mk ->
+                            mk.copy(
+                                daftarTopik = mk.daftarTopik.filterNot { topik ->
+                                    topik.topik.id == id
+                                }
+                            )
+                        }
+
+                        _uiState.update {
+                            it.copy(
+                                sedangMenghapusTopik = null,
+                                daftarMataKuliah = it.daftarMataKuliah.map { mk ->
+                                    mk.copy(
+                                        daftarTopik = mk.daftarTopik.filterNot { topik ->
+                                            topik.topik.id == id
+                                        }
+                                    )
+                                },
+                                pesanSukses = "Topik berhasil dihapus",
+                                pesanError = null
+                            )
+                        }
+
+                        muatData()
+                    }
+
+                    is Hasil.Gagal -> {
+                        _uiState.update {
+                            it.copy(
+                                sedangMenghapusTopik = null,
+                                pesanError = hasil.message
+                            )
+                        }
+                    }
+
+                    Hasil.Loading -> {
+                        _uiState.update {
+                            it.copy(
+                                sedangMenghapusTopik = null,
+                                pesanError = "Penghapusan topik belum selesai. Silakan coba kembali."
+                            )
+                        }
+                    }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _uiState.update {
+                    it.copy(
+                        sedangMenghapusTopik = null,
+                        pesanError = e.message
+                            ?: "Gagal menghapus topik."
+                    )
+                }
+            } finally {
+                if (_uiState.value.sedangMenghapusTopik == id) {
+                    _uiState.update {
+                        it.copy(sedangMenghapusTopik = null)
+                    }
+                }
+            }
+        }
+    }
+
     fun hapusMateri(id: Int) {
         if (jobHapusMateri?.isActive == true) return
-        if (_uiState.value.sedangMenghapusMateri != null) return
+        if (
+            _uiState.value.sedangMenghapusMateri != null ||
+            _uiState.value.sedangMenghapusTopik != null ||
+            _uiState.value.sedangMenghapusMataKuliah != null
+        ) return
 
         jobHapusMateri = viewModelScope.launch {
             _uiState.update {

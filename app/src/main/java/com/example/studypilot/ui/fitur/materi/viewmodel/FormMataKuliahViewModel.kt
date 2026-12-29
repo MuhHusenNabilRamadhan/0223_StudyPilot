@@ -1,4 +1,3 @@
-
 package com.example.studypilot.ui.fitur.materi.viewmodel
 
 import androidx.lifecycle.SavedStateHandle
@@ -17,13 +16,15 @@ import kotlinx.coroutines.launch
 data class FormMataKuliahUiState(
     val memuat: Boolean = false,
     val menyimpan: Boolean = false,
+    val sedangMenghapus: Boolean = false,
     val id: Int? = null,
     val kodeMk: String = "",
     val namaMk: String = "",
     val deskripsi: String = "",
     val galat: Map<String, String> = emptyMap(),
     val pesanGalat: String? = null,
-    val selesai: Boolean = false
+    val selesai: Boolean = false,
+    val terhapus: Boolean = false
 )
 
 class FormMataKuliahViewModel(
@@ -134,7 +135,7 @@ class FormMataKuliahViewModel(
     fun simpan() {
         val state = _uiState.value
 
-        if (state.menyimpan || state.memuat || state.selesai) return
+        if (state.menyimpan || state.sedangMenghapus || state.memuat || state.selesai || state.terhapus) return
 
         val nama = state.namaMk.trim()
         val kode = state.kodeMk.trim()
@@ -228,6 +229,64 @@ class FormMataKuliahViewModel(
                         menyimpan = false,
                         pesanGalat = e.message
                             ?: "Terjadi kesalahan saat menyimpan mata kuliah."
+                    )
+                }
+            }
+        }
+    }
+
+    fun hapus() {
+        val id = mataKuliahId ?: return
+        val state = _uiState.value
+
+        if (state.sedangMenghapus || state.menyimpan || state.memuat || state.selesai || state.terhapus) return
+
+        _uiState.update {
+            it.copy(
+                sedangMenghapus = true,
+                pesanGalat = null
+            )
+        }
+
+        viewModelScope.launch {
+            try {
+                when (val hasil = repository.deleteCourse(id)) {
+                    is Hasil.Sukses -> {
+                        _uiState.update {
+                            it.copy(
+                                sedangMenghapus = false,
+                                terhapus = true,
+                                pesanGalat = null
+                            )
+                        }
+                    }
+
+                    is Hasil.Gagal -> {
+                        _uiState.update {
+                            it.copy(
+                                sedangMenghapus = false,
+                                pesanGalat = hasil.message
+                            )
+                        }
+                    }
+
+                    Hasil.Loading -> {
+                        _uiState.update {
+                            it.copy(
+                                sedangMenghapus = false,
+                                pesanGalat = "Penghapusan mata kuliah belum berhasil diselesaikan. Silakan coba lagi."
+                            )
+                        }
+                    }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _uiState.update {
+                    it.copy(
+                        sedangMenghapus = false,
+                        pesanGalat = e.message
+                            ?: "Terjadi kesalahan saat menghapus mata kuliah."
                     )
                 }
             }
