@@ -49,8 +49,8 @@
 - **Perbaikan Fitur AI:** Menyempurnakan layanan Rule-Based AI dan Contextual AI agar dapat memproses permintaan serta menyimpan riwayat percakapan dengan baik.
 - **Pengujian dan Validasi:** Melakukan pengujian fungsional serta pemeriksaan kode untuk mengidentifikasi dan memperbaiki kesalahan pada backend.
 
-**Repository Backend:**  
-https://github.com/MuhHusenNabilRamadhan/0223_API_StudyPilot
+[**Repository Backend:**  
+https://github.com/MuhHusenNabilRamadhan/0223_API_StudyPilot](https://github.com/MuhHusenNabilRamadhan/0223_API_StudyPilot.git)
 
 ### Progress Week 16
 
