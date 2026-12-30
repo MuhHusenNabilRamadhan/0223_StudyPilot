@@ -31,7 +31,7 @@ data class MateriRequest(
     @SerialName("topik_id") val topikId: Int,
     @SerialName("judul_materi") val judulMateri: String,
     val deskripsi: String? = null,
-    @SerialName("isi_teks") val isiTeks: String? = null
+    @SerialName("teks") val isiTeks: String? = null
 )
 
 @Serializable
@@ -46,7 +46,7 @@ data class MaterialFileDto(
 data class MaterialTextCreateRequest(
     @SerialName("topik_id") val topikId: Int,
     @SerialName("judul_materi") val judulMateri: String,
-    @SerialName("isi_teks") val isiTeks: String
+    @SerialName("teks") val isiTeks: String
 )
 
 @Serializable
