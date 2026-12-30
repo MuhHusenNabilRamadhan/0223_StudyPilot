@@ -49,6 +49,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
@@ -56,7 +58,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
+import com.example.studypilot.R
 import com.example.studypilot.ui.theme.BorderLightBlue
 import com.example.studypilot.ui.theme.ErrorRed
 import com.example.studypilot.ui.theme.MediumBlueSecondary
@@ -115,28 +117,31 @@ fun PrimaryButton(
         enabled = enabled && !isLoading,
         modifier = modifier
             .fillMaxWidth()
-            .height(50.dp)
+            .height(dimensionResource(R.dimen.button_primary_height))
             .semantics { contentDescription = text },
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(dimensionResource(R.dimen.button_radius_14)),
         colors = ButtonDefaults.buttonColors(
             containerColor = NavyPrimary,
             contentColor = PureWhite,
             disabledContainerColor = BorderLightBlue,
             disabledContentColor = TextSecondaryGray
         ),
-        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 12.dp)
+        contentPadding = PaddingValues(
+            horizontal = dimensionResource(R.dimen.button_padding_horizontal_12),
+            vertical = dimensionResource(R.dimen.button_padding_vertical_12)
+        )
     ) {
         if (isLoading) {
             CircularProgressIndicator(
-                modifier = Modifier.size(20.dp),
+                modifier = Modifier.size(dimensionResource(R.dimen.button_loading_size_20)),
                 color = PureWhite,
-                strokeWidth = 2.dp
+                strokeWidth = dimensionResource(R.dimen.button_loading_stroke_2)
             )
         } else {
             Icon(
                 imageVector = resolvedIcon,
                 contentDescription = text,
-                modifier = Modifier.size(22.dp)
+                modifier = Modifier.size(dimensionResource(R.dimen.button_icon_22))
             )
         }
     }
@@ -157,20 +162,26 @@ fun SecondaryButton(
         enabled = enabled,
         modifier = modifier
             .fillMaxWidth()
-            .height(48.dp)
+            .height(dimensionResource(R.dimen.button_secondary_height))
             .semantics { contentDescription = text },
-        shape = RoundedCornerShape(14.dp),
-        border = BorderStroke(1.dp, if (enabled) MediumBlueSecondary else BorderLightBlue),
+        shape = RoundedCornerShape(dimensionResource(R.dimen.button_radius_14)),
+        border = BorderStroke(
+            dimensionResource(R.dimen.button_border_thin),
+            if (enabled) MediumBlueSecondary else BorderLightBlue
+        ),
         colors = ButtonDefaults.outlinedButtonColors(
             contentColor = NavyPrimary,
             disabledContentColor = TextMutedGray
         ),
-        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp)
+        contentPadding = PaddingValues(
+            horizontal = dimensionResource(R.dimen.button_padding_horizontal_12),
+            vertical = dimensionResource(R.dimen.button_padding_vertical_10)
+        )
     ) {
         Icon(
             imageVector = resolvedIcon,
             contentDescription = text,
-            modifier = Modifier.size(20.dp)
+            modifier = Modifier.size(dimensionResource(R.dimen.button_icon_20))
         )
     }
 }
@@ -218,7 +229,11 @@ fun CustomTextField(
                 IconButton(onClick = { passwordVisible = !passwordVisible }) {
                     Icon(
                         imageVector = if (passwordVisible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                        contentDescription = if (passwordVisible) "Sembunyikan password" else "Tampilkan password",
+                        contentDescription = if (passwordVisible) {
+                            stringResource(R.string.field_hide_password)
+                        } else {
+                            stringResource(R.string.field_show_password)
+                        },
                         tint = TextSecondaryGray
                     )
                 }
@@ -244,7 +259,7 @@ fun CustomTextField(
             onSearch = { onImeAction?.invoke() },
             onSend = { onImeAction?.invoke() }
         ),
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(dimensionResource(R.dimen.field_radius_14)),
         colors = OutlinedTextFieldDefaults.colors(
             focusedBorderColor = NavyPrimary,
             unfocusedBorderColor = BorderLightBlue,
@@ -273,7 +288,7 @@ fun SearchBar(
         leadingIcon = {
             Icon(
                 imageVector = Icons.Default.Search,
-                contentDescription = "Cari",
+                contentDescription = stringResource(R.string.search_label),
                 tint = MediumBlueSecondary
             )
         },
@@ -282,7 +297,7 @@ fun SearchBar(
                 IconButton(onClick = { onQueryChange("") }) {
                     Icon(
                         imageVector = Icons.Default.Close,
-                        contentDescription = "Hapus pencarian",
+                        contentDescription = stringResource(R.string.search_clear),
                         tint = TextSecondaryGray
                     )
                 }
@@ -291,7 +306,7 @@ fun SearchBar(
         singleLine = true,
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
         keyboardActions = KeyboardActions(onSearch = { onSearch?.invoke() }),
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(dimensionResource(R.dimen.search_bar_radius_16)),
         colors = OutlinedTextFieldDefaults.colors(
             focusedBorderColor = MediumBlueSecondary,
             unfocusedBorderColor = BorderLightBlue,
@@ -335,7 +350,7 @@ fun StudyPilotTopBar(
                 IconButton(onClick = onBackClick) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = "Kembali",
+                        contentDescription = stringResource(R.string.action_back),
                         tint = NavyPrimary
                     )
                 }
