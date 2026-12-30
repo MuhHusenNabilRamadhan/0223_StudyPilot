@@ -38,9 +38,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
+import com.example.studypilot.R
 import com.example.studypilot.data.modeldata.ChatMessageDto
 import com.example.studypilot.data.modeldata.CourseDto
 import com.example.studypilot.data.modeldata.MaterialDto
@@ -66,23 +68,28 @@ fun CourseCard(
     modifier: Modifier = Modifier,
     progressPercentage: Float? = null
 ) {
+    val labelEdit = stringResource(R.string.button_edit)
+    val labelDelete = stringResource(R.string.button_delete)
+
     Card(
         onClick = onClick,
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(dimensionResource(R.dimen.card_radius_16)),
         colors = CardDefaults.cardColors(containerColor = PureWhite),
-        border = BorderStroke(1.dp, BorderLightBlue),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        border = BorderStroke(dimensionResource(R.dimen.card_border_thin), BorderLightBlue),
+        elevation = CardDefaults.cardElevation(
+            defaultElevation = dimensionResource(R.dimen.card_elevation_2)
+        )
     ) {
-        Column(modifier = Modifier.padding(16.dp)) {
+        Column(modifier = Modifier.padding(dimensionResource(R.dimen.card_padding_16))) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Box(
                     modifier = Modifier
-                        .size(44.dp)
-                        .clip(RoundedCornerShape(12.dp))
+                        .size(dimensionResource(R.dimen.card_icon_box_44))
+                        .clip(RoundedCornerShape(dimensionResource(R.dimen.card_radius_12)))
                         .background(SurfaceLightBlue),
                     contentAlignment = Alignment.Center
                 ) {
@@ -92,7 +99,7 @@ fun CourseCard(
                         tint = NavyPrimary
                     )
                 }
-                Spacer(modifier = Modifier.width(12.dp))
+                Spacer(modifier = Modifier.width(dimensionResource(R.dimen.card_spacing_12)))
                 Column(modifier = Modifier.weight(1f)) {
                     if (!course.kodeMk.isNullOrBlank()) {
                         Text(
@@ -110,15 +117,15 @@ fun CourseCard(
                     )
                 }
                 IconButton(onClick = onEdit) {
-                    Icon(Icons.Default.Edit, contentDescription = "Ubah", tint = MediumBlueSecondary)
+                    Icon(Icons.Default.Edit, contentDescription = labelEdit, tint = MediumBlueSecondary)
                 }
                 IconButton(onClick = onDelete) {
-                    Icon(Icons.Default.Delete, contentDescription = "Hapus", tint = ErrorRed)
+                    Icon(Icons.Default.Delete, contentDescription = labelDelete, tint = ErrorRed)
                 }
             }
 
             if (!course.deskripsi.isNullOrBlank()) {
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(dimensionResource(R.dimen.card_spacing_8)))
                 Text(
                     text = course.deskripsi,
                     style = MaterialTheme.typography.bodyMedium,
@@ -128,20 +135,23 @@ fun CourseCard(
                 )
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.card_spacing_12)))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "${course.jumlahTopik} Topik",
+                    text = stringResource(R.string.card_course_topic_count, course.jumlahTopik),
                     style = MaterialTheme.typography.bodySmall,
                     color = TextSecondaryGray
                 )
                 if (progressPercentage != null) {
                     Text(
-                        text = "${progressPercentage.toInt()}%",
+                        text = stringResource(
+                            R.string.card_percent_format,
+                            progressPercentage.toInt()
+                        ),
                         style = MaterialTheme.typography.labelMedium,
                         color = NavyPrimary,
                         fontWeight = FontWeight.Bold
@@ -150,13 +160,13 @@ fun CourseCard(
             }
 
             if (progressPercentage != null) {
-                Spacer(modifier = Modifier.height(6.dp))
+                Spacer(modifier = Modifier.height(dimensionResource(R.dimen.card_spacing_6)))
                 LinearProgressIndicator(
                     progress = { (progressPercentage / 100f).coerceIn(0f, 1f) },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(6.dp)
-                        .clip(RoundedCornerShape(4.dp)),
+                        .height(dimensionResource(R.dimen.card_progress_height_6))
+                        .clip(RoundedCornerShape(dimensionResource(R.dimen.card_radius_4))),
                     color = MediumBlueSecondary,
                     trackColor = SurfaceLightBlue,
                     strokeCap = StrokeCap.Round
@@ -175,39 +185,48 @@ fun TopicCard(
     modifier: Modifier = Modifier,
     masteryCategory: String? = null
 ) {
+    val labelEdit = stringResource(R.string.button_edit)
+    val labelDelete = stringResource(R.string.button_delete)
+
     Card(
         onClick = onClick,
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(dimensionResource(R.dimen.card_radius_16)),
         colors = CardDefaults.cardColors(containerColor = PureWhite),
-        border = BorderStroke(1.dp, BorderLightBlue),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        border = BorderStroke(dimensionResource(R.dimen.card_border_thin), BorderLightBlue),
+        elevation = CardDefaults.cardElevation(
+            defaultElevation = dimensionResource(R.dimen.card_elevation_2)
+        )
     ) {
-        Column(modifier = Modifier.padding(16.dp)) {
+        Column(modifier = Modifier.padding(dimensionResource(R.dimen.card_padding_16))) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Box(
                     modifier = Modifier
-                        .size(40.dp)
+                        .size(dimensionResource(R.dimen.card_icon_box_40))
                         .clip(CircleShape)
                         .background(NavyPrimary),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "${topic.pertemuanKe ?: "-"}",
+                        text = topic.pertemuanKe?.toString()
+                            ?: stringResource(R.string.card_topic_meeting_placeholder),
                         style = MaterialTheme.typography.titleSmall,
                         color = PureWhite,
                         fontWeight = FontWeight.Bold
                     )
                 }
-                Spacer(modifier = Modifier.width(12.dp))
+                Spacer(modifier = Modifier.width(dimensionResource(R.dimen.card_spacing_12)))
                 Column(modifier = Modifier.weight(1f)) {
                     val subjudul = when {
-                        topic.pertemuanKe != null -> "Pertemuan ${topic.pertemuanKe}"
+                        topic.pertemuanKe != null -> stringResource(
+                            R.string.card_topic_meeting_number,
+                            topic.pertemuanKe
+                        )
                         !topic.mataKuliahNama.isNullOrBlank() -> topic.mataKuliahNama
-                        else -> "Topik Pembelajaran"
+                        else -> stringResource(R.string.card_topic_default_subtitle)
                     }
                     Text(
                         text = subjudul,
@@ -223,15 +242,15 @@ fun TopicCard(
                     )
                 }
                 IconButton(onClick = onEdit) {
-                    Icon(Icons.Default.Edit, contentDescription = "Ubah", tint = MediumBlueSecondary)
+                    Icon(Icons.Default.Edit, contentDescription = labelEdit, tint = MediumBlueSecondary)
                 }
                 IconButton(onClick = onDelete) {
-                    Icon(Icons.Default.Delete, contentDescription = "Hapus", tint = ErrorRed)
+                    Icon(Icons.Default.Delete, contentDescription = labelDelete, tint = ErrorRed)
                 }
             }
 
             if (!topic.deskripsi.isNullOrBlank()) {
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(dimensionResource(R.dimen.card_spacing_8)))
                 Text(
                     text = topic.deskripsi,
                     style = MaterialTheme.typography.bodyMedium,
@@ -241,14 +260,14 @@ fun TopicCard(
                 )
             }
 
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.card_spacing_10)))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "${topic.jumlahMateri} Materi",
+                    text = stringResource(R.string.card_topic_material_count, topic.jumlahMateri),
                     style = MaterialTheme.typography.bodySmall,
                     color = TextSecondaryGray
                 )
@@ -268,6 +287,8 @@ fun MaterialCard(
     onDelete: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val labelEdit = stringResource(R.string.button_edit)
+    val labelDelete = stringResource(R.string.button_delete)
     val jenis = material.jenisFile.orEmpty().lowercase()
     val icon = when {
         jenis.contains("pdf") -> Icons.Default.PictureAsPdf
@@ -279,26 +300,28 @@ fun MaterialCard(
     Card(
         onClick = onClick,
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(dimensionResource(R.dimen.card_radius_16)),
         colors = CardDefaults.cardColors(containerColor = PureWhite),
-        border = BorderStroke(1.dp, BorderLightBlue),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        border = BorderStroke(dimensionResource(R.dimen.card_border_thin), BorderLightBlue),
+        elevation = CardDefaults.cardElevation(
+            defaultElevation = dimensionResource(R.dimen.card_elevation_2)
+        )
     ) {
-        Column(modifier = Modifier.padding(16.dp)) {
+        Column(modifier = Modifier.padding(dimensionResource(R.dimen.card_padding_16))) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Box(
                     modifier = Modifier
-                        .size(44.dp)
-                        .clip(RoundedCornerShape(12.dp))
+                        .size(dimensionResource(R.dimen.card_icon_box_44))
+                        .clip(RoundedCornerShape(dimensionResource(R.dimen.card_radius_12)))
                         .background(SurfaceLightBlue),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(imageVector = icon, contentDescription = null, tint = NavyPrimary)
                 }
-                Spacer(modifier = Modifier.width(12.dp))
+                Spacer(modifier = Modifier.width(dimensionResource(R.dimen.card_spacing_12)))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = material.judulMateri,
@@ -310,12 +333,15 @@ fun MaterialCard(
                     val namaFile = material.lokasiFile
                         ?.substringAfterLast('/')
                         ?.takeIf { it.isNotBlank() }
-                        ?: "Input Teks Langsung"
-                    val subtitle = buildString {
-                        append(namaFile)
-                        if (!material.jenisFile.isNullOrBlank()) {
-                            append(" • ${material.jenisFile.uppercase()}")
-                        }
+                        ?: stringResource(R.string.card_material_direct_text)
+                    val subtitle = if (!material.jenisFile.isNullOrBlank()) {
+                        stringResource(
+                            R.string.card_material_subtitle_format,
+                            namaFile,
+                            material.jenisFile.uppercase()
+                        )
+                    } else {
+                        namaFile
                     }
                     Text(
                         text = subtitle,
@@ -326,14 +352,14 @@ fun MaterialCard(
                     )
                 }
                 IconButton(onClick = onEdit) {
-                    Icon(Icons.Default.Edit, contentDescription = "Ubah", tint = MediumBlueSecondary)
+                    Icon(Icons.Default.Edit, contentDescription = labelEdit, tint = MediumBlueSecondary)
                 }
                 IconButton(onClick = onDelete) {
-                    Icon(Icons.Default.Delete, contentDescription = "Hapus", tint = ErrorRed)
+                    Icon(Icons.Default.Delete, contentDescription = labelDelete, tint = ErrorRed)
                 }
             }
 
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.card_spacing_10)))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -341,7 +367,7 @@ fun MaterialCard(
             ) {
                 ProcessingStatusBadge(status = material.statusPemrosesan.name)
                 if (!material.catatanPemrosesan.isNullOrBlank()) {
-                    Spacer(modifier = Modifier.width(8.dp))
+                    Spacer(modifier = Modifier.width(dimensionResource(R.dimen.card_spacing_8)))
                     Text(
                         text = material.catatanPemrosesan,
                         style = MaterialTheme.typography.bodySmall,
@@ -366,12 +392,14 @@ fun ProgressCard(
 ) {
     Card(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(dimensionResource(R.dimen.card_radius_16)),
         colors = CardDefaults.cardColors(containerColor = PureWhite),
-        border = BorderStroke(1.dp, BorderLightBlue),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        border = BorderStroke(dimensionResource(R.dimen.card_border_thin), BorderLightBlue),
+        elevation = CardDefaults.cardElevation(
+            defaultElevation = dimensionResource(R.dimen.card_elevation_2)
+        )
     ) {
-        Column(modifier = Modifier.padding(16.dp)) {
+        Column(modifier = Modifier.padding(dimensionResource(R.dimen.card_padding_16))) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -393,29 +421,32 @@ fun ProgressCard(
                     MasteryBadge(category = badgeText)
                 }
             }
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.card_spacing_12)))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    text = "Progres Penguasaan",
+                    text = stringResource(R.string.card_progress_label),
                     style = MaterialTheme.typography.labelMedium,
                     color = TextSecondaryGray
                 )
                 Text(
-                    text = "${progressPercentage.toInt()}%",
+                    text = stringResource(
+                        R.string.card_percent_format,
+                        progressPercentage.toInt()
+                    ),
                     style = MaterialTheme.typography.labelLarge,
                     color = NavyPrimary
                 )
             }
-            Spacer(modifier = Modifier.height(6.dp))
+            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.card_spacing_6)))
             LinearProgressIndicator(
                 progress = { (progressPercentage / 100f).coerceIn(0f, 1f) },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(8.dp)
-                    .clip(RoundedCornerShape(6.dp)),
+                    .height(dimensionResource(R.dimen.card_progress_height_8))
+                    .clip(RoundedCornerShape(dimensionResource(R.dimen.card_radius_6))),
                 color = NavyPrimary,
                 trackColor = SurfaceLightBlue,
                 strokeCap = StrokeCap.Round
@@ -433,16 +464,18 @@ fun RecommendationCard(
     Card(
         onClick = onActionClick,
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(dimensionResource(R.dimen.card_radius_16)),
         colors = CardDefaults.cardColors(containerColor = SurfaceLightBlue),
-        border = BorderStroke(1.dp, BorderLightBlue),
-        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
+        border = BorderStroke(dimensionResource(R.dimen.card_border_thin), BorderLightBlue),
+        elevation = CardDefaults.cardElevation(
+            defaultElevation = dimensionResource(R.dimen.card_elevation_1)
+        )
     ) {
-        Column(modifier = Modifier.padding(16.dp)) {
+        Column(modifier = Modifier.padding(dimensionResource(R.dimen.card_padding_16))) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
                     modifier = Modifier
-                        .size(36.dp)
+                        .size(dimensionResource(R.dimen.card_icon_box_36))
                         .clip(CircleShape)
                         .background(SurfaceTintBlue),
                     contentAlignment = Alignment.Center
@@ -451,11 +484,11 @@ fun RecommendationCard(
                         imageVector = Icons.Default.Lightbulb,
                         contentDescription = null,
                         tint = NavyPrimary,
-                        modifier = Modifier.size(20.dp)
+                        modifier = Modifier.size(dimensionResource(R.dimen.card_icon_20))
                     )
                 }
 
-                Spacer(modifier = Modifier.width(10.dp))
+                Spacer(modifier = Modifier.width(dimensionResource(R.dimen.card_spacing_10)))
 
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
@@ -468,9 +501,10 @@ fun RecommendationCard(
                         ?.takeIf { it.isNotBlank() }
                         ?.let { difficulty ->
                             Text(
-                                text = "Tingkat disarankan: ${
+                                text = stringResource(
+                                    R.string.card_recommendation_difficulty,
                                     difficulty.replaceFirstChar { it.uppercase() }
-                                }",
+                                ),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MediumBlueSecondary
                             )
@@ -478,7 +512,7 @@ fun RecommendationCard(
                 }
             }
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.card_spacing_8)))
 
             Text(
                 text = recommendation.description,
@@ -490,7 +524,7 @@ fun RecommendationCard(
             val reason = recommendation.reason
 
             if (!reason.isNullOrBlank()) {
-                Spacer(modifier = Modifier.height(6.dp))
+                Spacer(modifier = Modifier.height(dimensionResource(R.dimen.card_spacing_6)))
 
                 Text(
                     text = reason,
@@ -508,41 +542,49 @@ fun ChatBubble(
     modifier: Modifier = Modifier
 ) {
     val isUser = message.isUser
+    val radius16 = dimensionResource(R.dimen.card_radius_16)
+    val radius4 = dimensionResource(R.dimen.card_radius_4)
+
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(vertical = 4.dp),
+            .padding(vertical = dimensionResource(R.dimen.card_padding_4)),
         horizontalArrangement = if (isUser) Arrangement.End else Arrangement.Start
     ) {
         Surface(
-            modifier = Modifier.widthIn(max = 300.dp),
+            modifier = Modifier.widthIn(
+                max = dimensionResource(R.dimen.card_chat_max_width)
+            ),
             shape = RoundedCornerShape(
-                topStart = 16.dp,
-                topEnd = 16.dp,
-                bottomStart = if (isUser) 16.dp else 4.dp,
-                bottomEnd = if (isUser) 4.dp else 16.dp
+                topStart = radius16,
+                topEnd = radius16,
+                bottomStart = if (isUser) radius16 else radius4,
+                bottomEnd = if (isUser) radius4 else radius16
             ),
             color = if (isUser) NavyPrimary else PureWhite,
-            border = if (isUser) null else BorderStroke(1.dp, BorderLightBlue),
-            tonalElevation = 1.dp
+            border = if (isUser) null else BorderStroke(
+                dimensionResource(R.dimen.card_border_thin),
+                BorderLightBlue
+            ),
+            tonalElevation = dimensionResource(R.dimen.card_elevation_1)
         ) {
-            Column(modifier = Modifier.padding(12.dp)) {
+            Column(modifier = Modifier.padding(dimensionResource(R.dimen.card_padding_12))) {
                 if (!isUser) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
                             imageVector = Icons.Default.AutoAwesome,
                             contentDescription = null,
                             tint = MediumBlueSecondary,
-                            modifier = Modifier.size(14.dp)
+                            modifier = Modifier.size(dimensionResource(R.dimen.card_icon_14))
                         )
-                        Spacer(modifier = Modifier.width(4.dp))
+                        Spacer(modifier = Modifier.width(dimensionResource(R.dimen.card_spacing_4)))
                         Text(
-                            text = "StudyPilot AI",
+                            text = stringResource(R.string.card_chat_ai_name),
                             style = MaterialTheme.typography.labelSmall,
                             color = MediumBlueSecondary
                         )
                     }
-                    Spacer(modifier = Modifier.height(4.dp))
+                    Spacer(modifier = Modifier.height(dimensionResource(R.dimen.card_spacing_4)))
                 }
                 Text(
                     text = message.content,
@@ -550,9 +592,9 @@ fun ChatBubble(
                     color = if (isUser) PureWhite else TextDarkNavy
                 )
                 if (!isUser && message.foundInMaterial == false) {
-                    Spacer(modifier = Modifier.height(6.dp))
+                    Spacer(modifier = Modifier.height(dimensionResource(R.dimen.card_spacing_6)))
                     Text(
-                        text = "Catatan: Informasi tidak ditemukan secara eksplisit pada materi terpilih.",
+                        text = stringResource(R.string.card_chat_not_found_note),
                         style = MaterialTheme.typography.labelSmall,
                         color = TextMutedGray
                     )
