@@ -8,33 +8,38 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.studypilot.R
 
 @Composable
 fun HeaderStudyPilot(
     judul: String,
     modifier: Modifier = Modifier,
     subjudul: String? = null,
-    eyebrow: String = "STUDYPILOT",
+    eyebrow: String = stringResource(R.string.detail_materi_eyebrow),
     onBack: (() -> Unit)? = null,
     backEnabled: Boolean = true,
-    backContentDescription: String = "Kembali",
+    backContentDescription: String = stringResource(R.string.action_back),
     leading: (@Composable () -> Unit)? = null,
     actions: @Composable RowScope.() -> Unit = {}
 ) {
     Surface(
         modifier = modifier.fillMaxWidth(),
         color = MaterialTheme.colorScheme.surface,
-        shadowElevation = 2.dp
+        shadowElevation = dimensionResource(R.dimen.header_elevation_2)
     ) {
         Column {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                    .padding(
+                        horizontal = dimensionResource(R.dimen.header_padding_horizontal),
+                        vertical = dimensionResource(R.dimen.header_padding_vertical)
+                    ),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 when {
@@ -42,8 +47,12 @@ fun HeaderStudyPilot(
                         FilledTonalIconButton(
                             onClick = onBack,
                             enabled = backEnabled,
-                            modifier = Modifier.size(42.dp),
-                            shape = RoundedCornerShape(12.dp)
+                            modifier = Modifier.size(
+                                dimensionResource(R.dimen.header_back_size)
+                            ),
+                            shape = RoundedCornerShape(
+                                dimensionResource(R.dimen.header_back_radius)
+                            )
                         ) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
@@ -51,20 +60,30 @@ fun HeaderStudyPilot(
                                 tint = MaterialTheme.colorScheme.primary
                             )
                         }
-                        Spacer(modifier = Modifier.width(12.dp))
+                        Spacer(
+                            modifier = Modifier.width(
+                                dimensionResource(R.dimen.header_spacing_12)
+                            )
+                        )
                     }
 
                     leading != null -> {
                         leading()
-                        Spacer(modifier = Modifier.width(12.dp))
+                        Spacer(
+                            modifier = Modifier.width(
+                                dimensionResource(R.dimen.header_spacing_12)
+                            )
+                        )
                     }
                 }
 
                 Column(
                     modifier = Modifier
                         .weight(1f)
-                        .padding(end = 6.dp),
-                    verticalArrangement = Arrangement.spacedBy(1.dp)
+                        .padding(end = dimensionResource(R.dimen.header_padding_end_6)),
+                    verticalArrangement = Arrangement.spacedBy(
+                        dimensionResource(R.dimen.header_spacing_1)
+                    )
                 ) {
                     if (eyebrow.isNotBlank()) {
                         Text(
@@ -72,7 +91,9 @@ fun HeaderStudyPilot(
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.secondary,
                             fontWeight = FontWeight.Bold,
-                            letterSpacing = 1.2.sp,
+                            letterSpacing = dimensionResource(
+                                R.dimen.header_eyebrow_letter_spacing
+                            ).value.sp,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
@@ -100,7 +121,9 @@ fun HeaderStudyPilot(
 
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(
+                        dimensionResource(R.dimen.header_spacing_4)
+                    ),
                     content = actions
                 )
             }
