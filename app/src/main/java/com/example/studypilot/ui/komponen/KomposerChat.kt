@@ -24,8 +24,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.unit.dp
+import com.example.studypilot.R
 import com.example.studypilot.ui.theme.BorderLightBlue
 import com.example.studypilot.ui.theme.NavyPrimary
 import com.example.studypilot.ui.theme.PureWhite
@@ -44,13 +46,19 @@ fun ChatMessageComposer(
     Surface(
         modifier = modifier.fillMaxWidth(),
         color = PureWhite,
-        border = BorderStroke(1.dp, BorderLightBlue),
-        tonalElevation = 2.dp
+        border = BorderStroke(
+            dimensionResource(R.dimen.chat_composer_border_thin),
+            BorderLightBlue
+        ),
+        tonalElevation = dimensionResource(R.dimen.chat_composer_elevation_2)
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 8.dp),
+                .padding(
+                    horizontal = dimensionResource(R.dimen.chat_composer_padding_horizontal),
+                    vertical = dimensionResource(R.dimen.chat_composer_padding_vertical)
+                ),
             verticalAlignment = Alignment.CenterVertically
         ) {
             OutlinedTextField(
@@ -64,7 +72,9 @@ fun ChatMessageComposer(
                 keyboardActions = KeyboardActions(onSend = {
                     if (value.isNotBlank() && !isSending) onSend()
                 }),
-                shape = RoundedCornerShape(16.dp),
+                shape = RoundedCornerShape(
+                    dimensionResource(R.dimen.chat_composer_input_radius)
+                ),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = NavyPrimary,
                     unfocusedBorderColor = BorderLightBlue,
@@ -72,7 +82,11 @@ fun ChatMessageComposer(
                     unfocusedContainerColor = SurfaceLightBlue
                 )
             )
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(
+                modifier = Modifier.width(
+                    dimensionResource(R.dimen.chat_composer_spacing_8)
+                )
+            )
             FilledIconButton(
                 onClick = onSend,
                 enabled = value.isNotBlank() && !isSending,
@@ -81,18 +95,22 @@ fun ChatMessageComposer(
                     containerColor = NavyPrimary,
                     contentColor = PureWhite
                 ),
-                modifier = Modifier.size(48.dp)
+                modifier = Modifier.size(
+                    dimensionResource(R.dimen.chat_composer_button_size)
+                )
             ) {
                 if (isSending) {
                     CircularProgressIndicator(
-                        modifier = Modifier.size(20.dp),
+                        modifier = Modifier.size(
+                            dimensionResource(R.dimen.chat_composer_loading_size)
+                        ),
                         color = PureWhite,
-                        strokeWidth = 2.dp
+                        strokeWidth = dimensionResource(R.dimen.chat_composer_loading_stroke)
                     )
                 } else {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.Send,
-                        contentDescription = "Kirim"
+                        contentDescription = stringResource(R.string.chat_composer_send)
                     )
                 }
             }
