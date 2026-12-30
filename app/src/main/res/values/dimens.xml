@@ -1,202 +1,641 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- AI Shared & Contextual AI -->
+    <dimen name="ai_padding_16">16dp</dimen>
+    <dimen name="ai_padding_14">14dp</dimen>
+    <dimen name="ai_padding_12">12dp</dimen>
+    <dimen name="ai_padding_10">10dp</dimen>
+    <dimen name="ai_padding_8">8dp</dimen>
+    <dimen name="ai_padding_6">6dp</dimen>
+    <dimen name="ai_padding_5">5dp</dimen>
+    <dimen name="ai_padding_4">4dp</dimen>
+    <dimen name="ai_padding_15">15dp</dimen>
+    <dimen name="ai_padding_11">11dp</dimen>
+    <dimen name="ai_padding_9">9dp</dimen>
+    <dimen name="ai_radius_18">18dp</dimen>
+    <dimen name="ai_radius_16">16dp</dimen>
+    <dimen name="ai_radius_14">14dp</dimen>
+    <dimen name="ai_radius_12">12dp</dimen>
+    <dimen name="ai_radius_10">10dp</dimen>
+    <dimen name="ai_radius_8">8dp</dimen>
+    <dimen name="ai_radius_5">5dp</dimen>
+    <dimen name="ai_radius_4">4dp</dimen>
+    <dimen name="ai_border_width">1dp</dimen>
+    <dimen name="ai_elevation_4">4dp</dimen>
+    <dimen name="ai_elevation_1">1dp</dimen>
+    <dimen name="ai_elevation_0">0dp</dimen>
+    <dimen name="ai_progress_size">20dp</dimen>
+    <dimen name="ai_progress_small">18dp</dimen>
+    <dimen name="ai_progress_stroke">2dp</dimen>
+    <dimen name="ai_send_button_size">54dp</dimen>
 
-    <!-- LOGIN SCREEN -->
-    <dimen name="login_screen_horizontal">24dp</dimen>
-    <dimen name="login_screen_vertical">20dp</dimen>
-    <dimen name="login_top_spacing">12dp</dimen>
-    <dimen name="login_bottom_spacing">8dp</dimen>
+    <!-- Rule Based AI -->
+    <dimen name="rule_ai_horizontal_20">20dp</dimen>
+    <dimen name="rule_ai_horizontal_18">18dp</dimen>
+    <dimen name="rule_ai_horizontal_28">28dp</dimen>
+    <dimen name="rule_ai_vertical_22">22dp</dimen>
+    <dimen name="rule_ai_history_max_height">112dp</dimen>
+    <dimen name="rule_ai_send_button_size">52dp</dimen>
+    <dimen name="rule_ai_bubble_max_width">300dp</dimen>
 
-    <!-- BRAND -->
-    <dimen name="login_brand_radius">50dp</dimen>
-    <dimen name="login_brand_horizontal">20dp</dimen>
-    <dimen name="login_brand_vertical">10dp</dimen>
-    <dimen name="login_brand_spacing">10dp</dimen>
+    <!-- Onboarding -->
+    <dimen name="onboarding_screen_horizontal">24dp</dimen>
+    <dimen name="onboarding_screen_vertical">28dp</dimen>
+    <dimen name="onboarding_top_spacing">12dp</dimen>
+    <dimen name="onboarding_logo_size">92dp</dimen>
+    <dimen name="onboarding_logo_emoji_size">49sp</dimen>
+    <dimen name="onboarding_spacing_20">20dp</dimen>
+    <dimen name="onboarding_spacing_28">28dp</dimen>
+    <dimen name="onboarding_spacing_14">14dp</dimen>
+    <dimen name="onboarding_spacing_12">12dp</dimen>
+    <dimen name="onboarding_spacing_10">10dp</dimen>
+    <dimen name="onboarding_spacing_8">8dp</dimen>
+    <dimen name="onboarding_spacing_4">4dp</dimen>
+    <dimen name="onboarding_badge_radius">50dp</dimen>
+    <dimen name="onboarding_badge_horizontal">14dp</dimen>
+    <dimen name="onboarding_badge_vertical">8dp</dimen>
+    <dimen name="onboarding_card_radius">18dp</dimen>
+    <dimen name="onboarding_card_elevation">2dp</dimen>
+    <dimen name="onboarding_card_padding">16dp</dimen>
+    <dimen name="onboarding_icon_box_size">48dp</dimen>
+    <dimen name="onboarding_icon_box_radius">13dp</dimen>
+    <dimen name="onboarding_button_height">54dp</dimen>
+    <dimen name="onboarding_button_radius">14dp</dimen>
 
-    <!-- HEADER -->
-    <dimen name="login_header_spacing">24dp</dimen>
+    <!-- Splash -->
+    <dimen name="splash_screen_horizontal">28dp</dimen>
+    <dimen name="splash_screen_vertical">36dp</dimen>
+    <dimen name="splash_ornament_top">230dp</dimen>
+    <dimen name="splash_ornament_top_x">110dp</dimen>
+    <dimen name="splash_ornament_top_y">-75dp</dimen>
+    <dimen name="splash_ornament_bottom">190dp</dimen>
+    <dimen name="splash_ornament_bottom_x">-100dp</dimen>
+    <dimen name="splash_ornament_bottom_y">70dp</dimen>
+    <dimen name="splash_logo_outer">116dp</dimen>
+    <dimen name="splash_logo_inner">88dp</dimen>
+    <dimen name="splash_logo_radius">26dp</dimen>
+    <dimen name="splash_logo_elevation">12dp</dimen>
+    <dimen name="splash_sparkle_size">30dp</dimen>
+    <dimen name="splash_sparkle_elevation">4dp</dimen>
+    <dimen name="splash_spacing_28">28dp</dimen>
+    <dimen name="splash_spacing_12">12dp</dimen>
+    <dimen name="splash_spacing_18">18dp</dimen>
+    <dimen name="splash_spacing_16">16dp</dimen>
+    <dimen name="splash_spacing_30">30dp</dimen>
+    <dimen name="splash_pill_radius">50dp</dimen>
+    <dimen name="splash_pill_horizontal">18dp</dimen>
+    <dimen name="splash_pill_vertical">9dp</dimen>
+    <dimen name="splash_loader_size">48dp</dimen>
+    <dimen name="splash_loader_stroke">4dp</dimen>
+    <dimen name="splash_loader_dot">10dp</dimen>
+    <dimen name="auth_footer_link_spacing">8dp</dimen>
+    <dimen name="auth_eye_icon_size">24dp</dimen>
+    <!-- Dashboard Tambahan -->
+    <dimen name="dashboard_logo_size">42dp</dimen>
+    <dimen name="dashboard_logo_radius">12dp</dimen>
+    <dimen name="dashboard_error_card_padding">12dp</dimen>
+    <dimen name="dashboard_title_small_spacing">2dp</dimen>
+    <dimen name="dashboard_badge_radius">50dp</dimen>
+    <dimen name="dashboard_badge_horizontal">10dp</dimen>
+    <dimen name="dashboard_badge_vertical">5dp</dimen>
+    <dimen name="dashboard_block_radius">14dp</dimen>
+    <dimen name="dashboard_block_padding">14dp</dimen>
+    <dimen name="dashboard_block_spacing">12dp</dimen>
+    <dimen name="dashboard_block_icon_size">38dp</dimen>
+    <dimen name="dashboard_block_icon_radius">10dp</dimen>
+    <dimen name="dashboard_arrow_small">16dp</dimen>
+    <dimen name="dashboard_stat_divider_width">1dp</dimen>
+    <dimen name="dashboard_item_row_spacing">8dp</dimen>
+    <dimen name="dashboard_topic_title_spacing">3dp</dimen>
+    <!-- Hasil Evaluasi -->
+    <dimen name="hasil_screen_padding">20dp</dimen>
+    <dimen name="hasil_section_spacing">18dp</dimen>
+    <dimen name="hasil_card_padding_24">24dp</dimen>
+    <dimen name="hasil_card_padding_20">20dp</dimen>
+    <dimen name="hasil_card_padding_18">18dp</dimen>
+    <dimen name="hasil_card_padding_16">16dp</dimen>
+    <dimen name="hasil_card_radius_22">22dp</dimen>
+    <dimen name="hasil_card_radius_20">20dp</dimen>
+    <dimen name="hasil_card_radius_18">18dp</dimen>
+    <dimen name="hasil_card_radius_16">16dp</dimen>
+    <dimen name="hasil_card_radius_14">14dp</dimen>
+    <dimen name="hasil_card_radius_12">12dp</dimen>
+    <dimen name="hasil_elevation_2">2dp</dimen>
+    <dimen name="hasil_elevation_1">1dp</dimen>
+    <dimen name="hasil_spacing_16">16dp</dimen>
+    <dimen name="hasil_spacing_14">14dp</dimen>
+    <dimen name="hasil_spacing_12">12dp</dimen>
+    <dimen name="hasil_spacing_10">10dp</dimen>
+    <dimen name="hasil_spacing_8">8dp</dimen>
+    <dimen name="hasil_spacing_4">4dp</dimen>
+    <dimen name="hasil_badge_horizontal">14dp</dimen>
+    <dimen name="hasil_badge_vertical">10dp</dimen>
+    <dimen name="hasil_progress_height">9dp</dimen>
+    <dimen name="hasil_button_height">54dp</dimen>
+    <!-- Mulai Latihan -->
+    <dimen name="mulai_screen_horizontal">20dp</dimen>
+    <dimen name="mulai_screen_vertical">24dp</dimen>
+    <dimen name="mulai_section_spacing">22dp</dimen>
+    <dimen name="mulai_spacing_16">16dp</dimen>
+    <dimen name="mulai_spacing_14">14dp</dimen>
+    <dimen name="mulai_spacing_12">12dp</dimen>
+    <dimen name="mulai_spacing_8">8dp</dimen>
+    <dimen name="mulai_spacing_3">3dp</dimen>
+    <dimen name="mulai_pill_radius">50dp</dimen>
+    <dimen name="mulai_card_radius_20">20dp</dimen>
+    <dimen name="mulai_card_radius_16">16dp</dimen>
+    <dimen name="mulai_card_radius_14">14dp</dimen>
+    <dimen name="mulai_card_radius_12">12dp</dimen>
+    <dimen name="mulai_card_radius_10">10dp</dimen>
+    <dimen name="mulai_card_radius_8">8dp</dimen>
+    <dimen name="mulai_card_padding_20">20dp</dimen>
+    <dimen name="mulai_card_padding_16">16dp</dimen>
+    <dimen name="mulai_badge_horizontal_12">12dp</dimen>
+    <dimen name="mulai_badge_horizontal_10">10dp</dimen>
+    <dimen name="mulai_badge_vertical_8">8dp</dimen>
+    <dimen name="mulai_badge_vertical_6">6dp</dimen>
+    <dimen name="mulai_badge_vertical_5">5dp</dimen>
+    <dimen name="mulai_border_width">1dp</dimen>
+    <dimen name="mulai_button_height">50dp</dimen>
+    <!-- Practice -->
+    <dimen name="practice_screen_horizontal">20dp</dimen>
+    <dimen name="practice_screen_vertical">22dp</dimen>
+    <dimen name="practice_section_spacing">20dp</dimen>
+    <dimen name="practice_spacing_18">18dp</dimen>
+    <dimen name="practice_spacing_16">16dp</dimen>
+    <dimen name="practice_spacing_14">14dp</dimen>
+    <dimen name="practice_spacing_13">13dp</dimen>
+    <dimen name="practice_spacing_12">12dp</dimen>
+    <dimen name="practice_spacing_10">10dp</dimen>
+    <dimen name="practice_spacing_9">9dp</dimen>
+    <dimen name="practice_spacing_8">8dp</dimen>
+    <dimen name="practice_spacing_5">5dp</dimen>
+    <dimen name="practice_spacing_4">4dp</dimen>
+    <dimen name="practice_card_padding_24">24dp</dimen>
+    <dimen name="practice_card_padding_22">22dp</dimen>
+    <dimen name="practice_card_padding_20">20dp</dimen>
+    <dimen name="practice_card_padding_18">18dp</dimen>
+    <dimen name="practice_card_padding_16">16dp</dimen>
+    <dimen name="practice_card_padding_15">15dp</dimen>
+    <dimen name="practice_card_padding_14">14dp</dimen>
+    <dimen name="practice_radius_22">22dp</dimen>
+    <dimen name="practice_radius_20">20dp</dimen>
+    <dimen name="practice_radius_18">18dp</dimen>
+    <dimen name="practice_radius_16">16dp</dimen>
+    <dimen name="practice_radius_15">15dp</dimen>
+    <dimen name="practice_radius_14">14dp</dimen>
+    <dimen name="practice_radius_12">12dp</dimen>
+    <dimen name="practice_radius_10">10dp</dimen>
+    <dimen name="practice_radius_9">9dp</dimen>
+    <dimen name="practice_radius_8">8dp</dimen>
+    <dimen name="practice_badge_horizontal_12">12dp</dimen>
+    <dimen name="practice_badge_horizontal_10">10dp</dimen>
+    <dimen name="practice_badge_vertical_7">7dp</dimen>
+    <dimen name="practice_badge_vertical_5">5dp</dimen>
+    <dimen name="practice_border_thin">1dp</dimen>
+    <dimen name="practice_border_selected">1.8dp</dimen>
+    <dimen name="practice_elevation_1">1dp</dimen>
+    <dimen name="practice_progress_height">8dp</dimen>
+    <dimen name="practice_option_key_size">36dp</dimen>
+    <dimen name="practice_button_height_54">54dp</dimen>
+    <dimen name="practice_button_height_52">52dp</dimen>
+    <dimen name="practice_loading_size">21dp</dimen>
+    <dimen name="practice_loading_stroke">2dp</dimen>
+    <!-- Quiz -->
+    <dimen name="quiz_padding_24">24dp</dimen>
+    <dimen name="quiz_padding_22">22dp</dimen>
+    <dimen name="quiz_padding_20">20dp</dimen>
+    <dimen name="quiz_padding_18">18dp</dimen>
+    <dimen name="quiz_padding_16">16dp</dimen>
+    <dimen name="quiz_padding_15">15dp</dimen>
+    <dimen name="quiz_padding_14">14dp</dimen>
+    <dimen name="quiz_padding_12">12dp</dimen>
+    <dimen name="quiz_padding_11">11dp</dimen>
+    <dimen name="quiz_padding_7">7dp</dimen>
+    <dimen name="quiz_padding_6">6dp</dimen>
+    <dimen name="quiz_spacing_18">18dp</dimen>
+    <dimen name="quiz_spacing_16">16dp</dimen>
+    <dimen name="quiz_spacing_14">14dp</dimen>
+    <dimen name="quiz_spacing_12">12dp</dimen>
+    <dimen name="quiz_spacing_10">10dp</dimen>
+    <dimen name="quiz_spacing_8">8dp</dimen>
+    <dimen name="quiz_spacing_6">6dp</dimen>
+    <dimen name="quiz_radius_24">24dp</dimen>
+    <dimen name="quiz_radius_20">20dp</dimen>
+    <dimen name="quiz_radius_16">16dp</dimen>
+    <dimen name="quiz_radius_14">14dp</dimen>
+    <dimen name="quiz_radius_12">12dp</dimen>
+    <dimen name="quiz_radius_8">8dp</dimen>
+    <dimen name="quiz_border_thin">1dp</dimen>
+    <dimen name="quiz_border_selected">2dp</dimen>
+    <dimen name="quiz_progress_height">7dp</dimen>
+    <dimen name="quiz_nav_item_size">42dp</dimen>
+    <dimen name="quiz_option_key_size">36dp</dimen>
+    <dimen name="quiz_bottom_elevation">8dp</dimen>
+    <dimen name="quiz_button_height_52">52dp</dimen>
+    <dimen name="quiz_button_height_48">48dp</dimen>
+    <dimen name="quiz_loading_size">20dp</dimen>
+    <dimen name="quiz_loading_stroke">2dp</dimen>
+    <dimen name="quiz_finished_icon_size">76dp</dimen>
+    <!-- Profil -->
+    <dimen name="profil_screen_horizontal">20dp</dimen>
+    <dimen name="profil_screen_vertical">22dp</dimen>
+    <dimen name="profil_section_spacing">20dp</dimen>
+    <dimen name="profil_card_padding_20">20dp</dimen>
+    <dimen name="profil_card_padding_18">18dp</dimen>
+    <dimen name="profil_card_padding_14">14dp</dimen>
+    <dimen name="profil_spacing_16">16dp</dimen>
+    <dimen name="profil_spacing_14">14dp</dimen>
+    <dimen name="profil_spacing_8">8dp</dimen>
+    <dimen name="profil_spacing_7">7dp</dimen>
+    <dimen name="profil_spacing_5">5dp</dimen>
+    <dimen name="profil_radius_24">24dp</dimen>
+    <dimen name="profil_radius_22">22dp</dimen>
+    <dimen name="profil_radius_16">16dp</dimen>
+    <dimen name="profil_radius_14">14dp</dimen>
+    <dimen name="profil_border_thin">1dp</dimen>
+    <dimen name="profil_avatar_size">68dp</dimen>
+    <dimen name="profil_button_height">54dp</dimen>
+    <dimen name="profil_loading_size">21dp</dimen>
+    <dimen name="profil_loading_stroke">2dp</dimen>
+    <!-- Riwayat -->
+    <dimen name="riwayat_screen_horizontal">20dp</dimen>
+    <dimen name="riwayat_filter_vertical">14dp</dimen>
+    <dimen name="riwayat_list_vertical">8dp</dimen>
+    <dimen name="riwayat_section_top">8dp</dimen>
+    <dimen name="riwayat_padding_24">24dp</dimen>
+    <dimen name="riwayat_padding_18">18dp</dimen>
+    <dimen name="riwayat_padding_16">16dp</dimen>
+    <dimen name="riwayat_spacing_14">14dp</dimen>
+    <dimen name="riwayat_spacing_10">10dp</dimen>
+    <dimen name="riwayat_spacing_9">9dp</dimen>
+    <dimen name="riwayat_spacing_8">8dp</dimen>
+    <dimen name="riwayat_radius_20">20dp</dimen>
+    <dimen name="riwayat_radius_18">18dp</dimen>
+    <dimen name="riwayat_radius_16">16dp</dimen>
+    <dimen name="riwayat_radius_12">12dp</dimen>
+    <dimen name="riwayat_radius_8">8dp</dimen>
+    <dimen name="riwayat_elevation_2">2dp</dimen>
+    <dimen name="riwayat_elevation_1">1dp</dimen>
+    <dimen name="riwayat_badge_horizontal_10">10dp</dimen>
+    <dimen name="riwayat_badge_horizontal_9">9dp</dimen>
+    <dimen name="riwayat_badge_vertical_5">5dp</dimen>
+    <dimen name="riwayat_badge_vertical_4">4dp</dimen>
+    <!-- Daftar Mata Kuliah (tambahan) -->
+    <dimen name="course_list_padding_24">24dp</dimen>
+    <dimen name="course_list_padding_14">14dp</dimen>
+    <dimen name="course_list_padding_12">12dp</dimen>
+    <dimen name="course_list_padding_10">10dp</dimen>
+    <dimen name="course_list_padding_8">8dp</dimen>
+    <dimen name="course_list_padding_7">7dp</dimen>
+    <dimen name="course_list_padding_4">4dp</dimen>
+    <dimen name="course_list_padding_2">2dp</dimen>
+    <dimen name="course_list_spacing_14">14dp</dimen>
+    <dimen name="course_list_spacing_12">12dp</dimen>
+    <dimen name="course_list_spacing_4">4dp</dimen>
+    <dimen name="course_list_radius_50">50dp</dimen>
+    <dimen name="course_list_radius_22">22dp</dimen>
+    <dimen name="course_list_radius_12">12dp</dimen>
+    <dimen name="course_list_empty_icon_size">76dp</dimen>
+    <dimen name="course_list_card_icon_size">46dp</dimen>
+    <dimen name="course_list_border_thin">1dp</dimen>
+    <dimen name="course_list_elevation_1">1dp</dimen>
+    <dimen name="course_list_loading_size">18dp</dimen>
+    <dimen name="course_list_loading_stroke">2dp</dimen>
+    <!-- Detail Materi -->
+    <dimen name="detail_materi_screen_horizontal">20dp</dimen>
+    <dimen name="detail_materi_screen_vertical">18dp</dimen>
+    <dimen name="detail_materi_section_spacing">18dp</dimen>
+    <dimen name="detail_materi_padding_24">24dp</dimen>
+    <dimen name="detail_materi_padding_18">18dp</dimen>
+    <dimen name="detail_materi_padding_14">14dp</dimen>
+    <dimen name="detail_materi_padding_12">12dp</dimen>
+    <dimen name="detail_materi_padding_10">10dp</dimen>
+    <dimen name="detail_materi_spacing_14">14dp</dimen>
+    <dimen name="detail_materi_spacing_12">12dp</dimen>
+    <dimen name="detail_materi_spacing_10">10dp</dimen>
+    <dimen name="detail_materi_spacing_5">5dp</dimen>
+    <dimen name="detail_materi_spacing_3">3dp</dimen>
+    <dimen name="detail_materi_radius_22">22dp</dimen>
+    <dimen name="detail_materi_radius_18">18dp</dimen>
+    <dimen name="detail_materi_radius_14">14dp</dimen>
+    <dimen name="detail_materi_radius_12">12dp</dimen>
+    <dimen name="detail_materi_border_thin">1dp</dimen>
+    <dimen name="detail_materi_elevation_2">2dp</dimen>
+    <dimen name="detail_materi_button_height">50dp</dimen>
+    <dimen name="detail_materi_loading_size_22">22dp</dimen>
+    <dimen name="detail_materi_loading_size_19">19dp</dimen>
+    <dimen name="detail_materi_loading_stroke">2dp</dimen>
+    <!-- Edit Materi -->
+    <dimen name="edit_materi_screen_horizontal">20dp</dimen>
+    <dimen name="edit_materi_screen_vertical">22dp</dimen>
+    <dimen name="edit_materi_section_spacing">22dp</dimen>
+    <dimen name="edit_materi_padding_18">18dp</dimen>
+    <dimen name="edit_materi_padding_16">16dp</dimen>
+    <dimen name="edit_materi_padding_14">14dp</dimen>
+    <dimen name="edit_materi_padding_12">12dp</dimen>
+    <dimen name="edit_materi_padding_11">11dp</dimen>
+    <dimen name="edit_materi_padding_10">10dp</dimen>
+    <dimen name="edit_materi_padding_8">8dp</dimen>
+    <dimen name="edit_materi_padding_6">6dp</dimen>
+    <dimen name="edit_materi_spacing_14">14dp</dimen>
+    <dimen name="edit_materi_spacing_12">12dp</dimen>
+    <dimen name="edit_materi_spacing_10">10dp</dimen>
+    <dimen name="edit_materi_spacing_8">8dp</dimen>
+    <dimen name="edit_materi_spacing_4">4dp</dimen>
+    <dimen name="edit_materi_radius_50">50dp</dimen>
+    <dimen name="edit_materi_radius_18">18dp</dimen>
+    <dimen name="edit_materi_radius_14">14dp</dimen>
+    <dimen name="edit_materi_radius_12">12dp</dimen>
+    <dimen name="edit_materi_radius_11">11dp</dimen>
+    <dimen name="edit_materi_border_thin">1dp</dimen>
+    <dimen name="edit_materi_button_height">56dp</dimen>
+    <dimen name="edit_materi_loading_size">21dp</dimen>
+    <dimen name="edit_materi_loading_stroke">2dp</dimen>
+    <!-- Entry Materi -->
+    <dimen name="entry_materi_screen_horizontal">20dp</dimen>
+    <dimen name="entry_materi_screen_vertical">22dp</dimen>
+    <dimen name="entry_materi_section_spacing">22dp</dimen>
+    <dimen name="entry_materi_padding_24">24dp</dimen>
+    <dimen name="entry_materi_padding_20">20dp</dimen>
+    <dimen name="entry_materi_padding_18">18dp</dimen>
+    <dimen name="entry_materi_padding_16">16dp</dimen>
+    <dimen name="entry_materi_padding_14">14dp</dimen>
+    <dimen name="entry_materi_padding_12">12dp</dimen>
+    <dimen name="entry_materi_padding_11">11dp</dimen>
+    <dimen name="entry_materi_padding_8">8dp</dimen>
+    <dimen name="entry_materi_padding_6">6dp</dimen>
+    <dimen name="entry_materi_spacing_14">14dp</dimen>
+    <dimen name="entry_materi_spacing_12">12dp</dimen>
+    <dimen name="entry_materi_spacing_10">10dp</dimen>
+    <dimen name="entry_materi_spacing_8">8dp</dimen>
+    <dimen name="entry_materi_spacing_4">4dp</dimen>
+    <dimen name="entry_materi_radius_50">50dp</dimen>
+    <dimen name="entry_materi_radius_20">20dp</dimen>
+    <dimen name="entry_materi_radius_18">18dp</dimen>
+    <dimen name="entry_materi_radius_14">14dp</dimen>
+    <dimen name="entry_materi_radius_12">12dp</dimen>
+    <dimen name="entry_materi_radius_11">11dp</dimen>
+    <dimen name="entry_materi_radius_10">10dp</dimen>
+    <dimen name="entry_materi_border_thin">1dp</dimen>
+    <dimen name="entry_materi_button_height">56dp</dimen>
+    <dimen name="entry_materi_loading_size">21dp</dimen>
+    <dimen name="entry_materi_loading_stroke">2dp</dimen>
+
+    <!-- Form Mata Kuliah -->
+    <dimen name="course_form_spacing_18">18dp</dimen>
+    <dimen name="course_form_spacing_12">12dp</dimen>
+    <dimen name="course_form_spacing_8">8dp</dimen>
+    <dimen name="course_form_spacing_7">7dp</dimen>
+    <dimen name="course_form_spacing_6">6dp</dimen>
+    <dimen name="course_form_padding_12">12dp</dimen>
+    <dimen name="course_form_radius_14">14dp</dimen>
+    <dimen name="course_form_radius_12">12dp</dimen>
+    <dimen name="course_form_border_thin">1dp</dimen>
+    <dimen name="course_form_elevation_1">1dp</dimen>
+    <dimen name="course_form_loading_size">20dp</dimen>
+    <dimen name="course_form_loading_stroke">2dp</dimen>
+
+    <!-- Form Topik -->
+    <dimen name="topic_form_spacing_18">18dp</dimen>
+    <dimen name="topic_form_spacing_12">12dp</dimen>
+    <dimen name="topic_form_spacing_8">8dp</dimen>
+    <dimen name="topic_form_spacing_7">7dp</dimen>
+    <dimen name="topic_form_spacing_6">6dp</dimen>
+    <dimen name="topic_form_padding_12">12dp</dimen>
+    <dimen name="topic_form_radius_14">14dp</dimen>
+    <dimen name="topic_form_radius_12">12dp</dimen>
+    <dimen name="topic_form_border_thin">1dp</dimen>
+    <dimen name="topic_form_elevation_1">1dp</dimen>
+    <dimen name="topic_form_loading_size">20dp</dimen>
+    <dimen name="topic_form_loading_stroke">2dp</dimen>
+
+    <!-- Materi Screen -->
+    <dimen name="material_screen_horizontal">20dp</dimen>
+    <dimen name="material_padding_24">24dp</dimen>
+    <dimen name="material_padding_20">20dp</dimen>
+    <dimen name="material_padding_18">18dp</dimen>
+    <dimen name="material_padding_15">15dp</dimen>
+    <dimen name="material_padding_13">13dp</dimen>
+    <dimen name="material_padding_12">12dp</dimen>
+    <dimen name="material_padding_11">11dp</dimen>
+    <dimen name="material_padding_10">10dp</dimen>
+    <dimen name="material_padding_9">9dp</dimen>
+    <dimen name="material_padding_8">8dp</dimen>
+    <dimen name="material_padding_7">7dp</dimen>
+    <dimen name="material_padding_6">6dp</dimen>
+    <dimen name="material_padding_5">5dp</dimen>
+    <dimen name="material_padding_4">4dp</dimen>
+    <dimen name="material_padding_2">2dp</dimen>
+    <dimen name="material_spacing_14">14dp</dimen>
+    <dimen name="material_spacing_13">13dp</dimen>
+    <dimen name="material_spacing_10">10dp</dimen>
+    <dimen name="material_spacing_8">8dp</dimen>
+    <dimen name="material_spacing_6">6dp</dimen>
+    <dimen name="material_spacing_3">3dp</dimen>
+    <dimen name="material_radius_50">50dp</dimen>
+    <dimen name="material_radius_22">22dp</dimen>
+    <dimen name="material_radius_18">18dp</dimen>
+    <dimen name="material_radius_15">15dp</dimen>
+    <dimen name="material_radius_13">13dp</dimen>
+    <dimen name="material_radius_12">12dp</dimen>
+    <dimen name="material_radius_10">10dp</dimen>
+    <dimen name="material_border_thin">1dp</dimen>
+    <dimen name="material_elevation_2">2dp</dimen>
+    <dimen name="material_button_height">48dp</dimen>
+    <dimen name="material_empty_icon_size">68dp</dimen>
+    <dimen name="material_course_icon_size">46dp</dimen>
+    <dimen name="material_item_icon_size">38dp</dimen>
+    <dimen name="material_topic_dot_size">9dp</dimen>
+    <dimen name="material_loading_stroke_3">3dp</dimen>
+    <dimen name="material_loading_size_17">17dp</dimen>
+    <dimen name="material_loading_stroke_2">2dp</dimen>
+
+    <!-- Header StudyPilot -->
+    <dimen name="header_elevation_2">2dp</dimen>
+    <dimen name="header_padding_horizontal">16dp</dimen>
+    <dimen name="header_padding_vertical">12dp</dimen>
+    <dimen name="header_back_size">42dp</dimen>
+    <dimen name="header_back_radius">12dp</dimen>
+    <dimen name="header_spacing_12">12dp</dimen>
+    <dimen name="header_padding_end_6">6dp</dimen>
+    <dimen name="header_spacing_1">1dp</dimen>
+    <dimen name="header_spacing_4">4dp</dimen>
+    <dimen name="header_eyebrow_letter_spacing">1.2sp</dimen>
+
+    <!-- Kartu Belajar -->
+    <dimen name="card_radius_16">16dp</dimen>
+    <dimen name="card_radius_12">12dp</dimen>
+    <dimen name="card_radius_6">6dp</dimen>
+    <dimen name="card_radius_4">4dp</dimen>
+    <dimen name="card_border_thin">1dp</dimen>
+    <dimen name="card_elevation_2">2dp</dimen>
+    <dimen name="card_elevation_1">1dp</dimen>
+    <dimen name="card_padding_16">16dp</dimen>
+    <dimen name="card_padding_12">12dp</dimen>
+    <dimen name="card_padding_4">4dp</dimen>
+    <dimen name="card_icon_box_44">44dp</dimen>
+    <dimen name="card_icon_box_40">40dp</dimen>
+    <dimen name="card_icon_box_36">36dp</dimen>
+    <dimen name="card_icon_20">20dp</dimen>
+    <dimen name="card_icon_14">14dp</dimen>
+    <dimen name="card_spacing_12">12dp</dimen>
+    <dimen name="card_spacing_10">10dp</dimen>
+    <dimen name="card_spacing_8">8dp</dimen>
+    <dimen name="card_spacing_6">6dp</dimen>
+    <dimen name="card_spacing_4">4dp</dimen>
+    <dimen name="card_progress_height_8">8dp</dimen>
+    <dimen name="card_progress_height_6">6dp</dimen>
+    <dimen name="card_chat_max_width">300dp</dimen>
+
+    <!-- Status Komponen -->
+    <dimen name="status_padding_28">28dp</dimen>
+    <dimen name="status_padding_24">24dp</dimen>
+    <dimen name="status_padding_8">8dp</dimen>
+    <dimen name="status_padding_4">4dp</dimen>
+    <dimen name="status_spacing_18">18dp</dimen>
+    <dimen name="status_spacing_14">14dp</dimen>
+    <dimen name="status_spacing_6">6dp</dimen>
+    <dimen name="status_loading_stroke_3">3dp</dimen>
+    <dimen name="status_icon_box_64">64dp</dimen>
+    <dimen name="status_icon_32">32dp</dimen>
+    <dimen name="status_button_width_72">72dp</dimen>
+    <dimen name="status_radius_18">18dp</dimen>
+    <dimen name="status_radius_8">8dp</dimen>
+
+    <!-- Chat Message Composer -->
+    <dimen name="chat_composer_border_thin">1dp</dimen>
+    <dimen name="chat_composer_elevation_2">2dp</dimen>
+    <dimen name="chat_composer_padding_horizontal">12dp</dimen>
+    <dimen name="chat_composer_padding_vertical">8dp</dimen>
+    <dimen name="chat_composer_input_radius">16dp</dimen>
+    <dimen name="chat_composer_spacing_8">8dp</dimen>
+    <dimen name="chat_composer_button_size">48dp</dimen>
+    <dimen name="chat_composer_loading_size">20dp</dimen>
+    <dimen name="chat_composer_loading_stroke">2dp</dimen>
+
+    <!-- Komponen Utama -->
+    <dimen name="button_primary_height">50dp</dimen>
+    <dimen name="button_secondary_height">48dp</dimen>
+    <dimen name="button_radius_14">14dp</dimen>
+    <dimen name="button_border_thin">1dp</dimen>
+    <dimen name="button_padding_horizontal_12">12dp</dimen>
+    <dimen name="button_padding_vertical_12">12dp</dimen>
+    <dimen name="button_padding_vertical_10">10dp</dimen>
+    <dimen name="button_loading_size_20">20dp</dimen>
+    <dimen name="button_loading_stroke_2">2dp</dimen>
+    <dimen name="button_icon_22">22dp</dimen>
+    <dimen name="button_icon_20">20dp</dimen>
+    <dimen name="field_radius_14">14dp</dimen>
+    <dimen name="search_bar_radius_16">16dp</dimen>
+    <!-- Login -->
+    <dimen name="login_screen_horizontal">20dp</dimen>
+    <dimen name="login_screen_vertical">24dp</dimen>
+    <dimen name="login_top_spacing">24dp</dimen>
+    <dimen name="login_brand_radius">14dp</dimen>
+    <dimen name="login_brand_horizontal">14dp</dimen>
+    <dimen name="login_brand_vertical">8dp</dimen>
+    <dimen name="login_brand_spacing">8dp</dimen>
+    <dimen name="login_header_spacing">20dp</dimen>
     <dimen name="login_subtitle_spacing">8dp</dimen>
-    <dimen name="login_card_spacing">28dp</dimen>
-
-    <!-- LOGIN CARD -->
-    <dimen name="login_card_radius">24dp</dimen>
-    <dimen name="login_card_padding">20dp</dimen>
+    <dimen name="login_card_spacing">24dp</dimen>
+    <dimen name="login_card_radius">20dp</dimen>
     <dimen name="login_card_elevation">2dp</dimen>
-
-    <!-- FORM -->
-    <dimen name="login_field_spacing">8dp</dimen>
+    <dimen name="login_card_padding">20dp</dimen>
+    <dimen name="login_field_spacing">14dp</dimen>
     <dimen name="login_input_radius">14dp</dimen>
-
-    <!-- ERROR -->
     <dimen name="login_error_radius">12dp</dimen>
     <dimen name="login_error_padding">12dp</dimen>
-    <dimen name="login_error_spacing">4dp</dimen>
-
-    <!-- BUTTON -->
-    <dimen name="login_button_spacing">12dp</dimen>
-    <dimen name="login_button_height">54dp</dimen>
+    <dimen name="login_error_spacing">6dp</dimen>
+    <dimen name="login_button_spacing">20dp</dimen>
+    <dimen name="login_button_height">52dp</dimen>
     <dimen name="login_button_radius">14dp</dimen>
     <dimen name="login_loading_size">20dp</dimen>
     <dimen name="login_loading_stroke">2dp</dimen>
+    <dimen name="login_footer_spacing">20dp</dimen>
+    <dimen name="login_bottom_spacing">24dp</dimen>
 
-    <!-- FOOTER -->
-    <dimen name="login_footer_spacing">16dp</dimen>
-
-    <!-- Registrasi -->
-    <dimen name="register_screen_horizontal">24dp</dimen>
+    <!-- Register -->
+    <dimen name="register_screen_horizontal">20dp</dimen>
     <dimen name="register_screen_vertical">20dp</dimen>
     <dimen name="register_back_size">42dp</dimen>
-    <dimen name="register_back_radius">14dp</dimen>
+    <dimen name="register_back_radius">12dp</dimen>
     <dimen name="register_badge_radius">50dp</dimen>
     <dimen name="register_badge_horizontal">12dp</dimen>
-    <dimen name="register_badge_vertical">8dp</dimen>
-    <dimen name="register_badge_spacing">6dp</dimen>
-    <dimen name="register_header_spacing">24dp</dimen>
+    <dimen name="register_badge_vertical">6dp</dimen>
+    <dimen name="register_badge_spacing">8dp</dimen>
+    <dimen name="register_header_spacing">18dp</dimen>
     <dimen name="register_subtitle_spacing">8dp</dimen>
-    <dimen name="register_info_spacing">20dp</dimen>
-    <dimen name="register_info_radius">18dp</dimen>
+    <dimen name="register_info_spacing">16dp</dimen>
+    <dimen name="register_info_radius">16dp</dimen>
     <dimen name="register_info_padding">14dp</dimen>
-    <dimen name="register_info_icon_size">48dp</dimen>
+    <dimen name="register_info_icon_size">40dp</dimen>
     <dimen name="register_info_icon_radius">12dp</dimen>
     <dimen name="register_info_text_spacing">4dp</dimen>
-    <dimen name="register_form_spacing">24dp</dimen>
-    <dimen name="register_card_radius">22dp</dimen>
-    <dimen name="register_card_padding">18dp</dimen>
+    <dimen name="register_form_spacing">18dp</dimen>
+    <dimen name="register_card_radius">20dp</dimen>
     <dimen name="register_card_elevation">2dp</dimen>
-    <dimen name="register_field_spacing">10dp</dimen>
+    <dimen name="register_card_padding">20dp</dimen>
+    <dimen name="register_field_spacing">14dp</dimen>
     <dimen name="register_form_title_spacing">4dp</dimen>
     <dimen name="register_input_radius">14dp</dimen>
     <dimen name="register_message_radius">12dp</dimen>
     <dimen name="register_message_padding">12dp</dimen>
-    <dimen name="register_button_spacing">8dp</dimen>
-    <dimen name="register_button_height">54dp</dimen>
+    <dimen name="register_button_spacing">18dp</dimen>
+    <dimen name="register_button_height">52dp</dimen>
     <dimen name="register_button_radius">14dp</dimen>
     <dimen name="register_loading_size">20dp</dimen>
     <dimen name="register_loading_stroke">2dp</dimen>
-    <dimen name="register_footer_spacing">16dp</dimen>
-    <dimen name="register_bottom_spacing">8dp</dimen>
-    <!-- DASHBOARD SCREEN -->
+    <dimen name="register_footer_spacing">18dp</dimen>
+    <dimen name="register_bottom_spacing">24dp</dimen>
+
+    <!-- Dashboard -->
     <dimen name="dashboard_screen_horizontal">20dp</dimen>
-    <dimen name="dashboard_screen_vertical">18dp</dimen>
-    <dimen name="dashboard_section_spacing">22dp</dimen>
-    <dimen name="dashboard_bottom_spacing">12dp</dimen>
-
-    <!-- HEADER -->
-    <dimen name="dashboard_header_vertical">12dp</dimen>
-    <dimen name="dashboard_header_elevation">2dp</dimen>
-    <dimen name="dashboard_logo_size">42dp</dimen>
-    <dimen name="dashboard_logo_radius">13dp</dimen>
-    <dimen name="dashboard_logo_spacing">10dp</dimen>
-    <dimen name="dashboard_header_action_spacing">2dp</dimen>
-
-    <!-- PROGRESS CARD -->
-    <dimen name="dashboard_progress_radius">22dp</dimen>
-    <dimen name="dashboard_progress_padding">20dp</dimen>
-    <dimen name="dashboard_progress_bar_height">9dp</dimen>
-    <dimen name="dashboard_stat_spacing">16dp</dimen>
-    <dimen name="dashboard_stat_divider_height">36dp</dimen>
-
-    <!-- QUICK ACCESS -->
-    <dimen name="dashboard_title_spacing">6dp</dimen>
-    <dimen name="dashboard_quick_card_spacing">8dp</dimen>
-    <dimen name="dashboard_quick_card_height">126dp</dimen>
-    <dimen name="dashboard_quick_card_radius">16dp</dimen>
-    <dimen name="dashboard_quick_card_padding">10dp</dimen>
-    <dimen name="dashboard_quick_icon_size">42dp</dimen>
-    <dimen name="dashboard_quick_icon_radius">12dp</dimen>
-    <dimen name="dashboard_quick_text_spacing">10dp</dimen>
-
-    <!-- CONTENT CARDS -->
-    <dimen name="dashboard_content_card_radius">18dp</dimen>
-    <dimen name="dashboard_content_card_padding">16dp</dimen>
+    <dimen name="dashboard_screen_vertical">20dp</dimen>
+    <dimen name="dashboard_section_spacing">20dp</dimen>
+    <dimen name="dashboard_bottom_spacing">28dp</dimen>
+    <dimen name="dashboard_progress_radius">18dp</dimen>
     <dimen name="dashboard_card_elevation">2dp</dimen>
-    <dimen name="dashboard_card_content_spacing">10dp</dimen>
-    <dimen name="dashboard_content_icon_size">42dp</dimen>
+    <dimen name="dashboard_progress_padding">18dp</dimen>
+    <dimen name="dashboard_card_content_spacing">12dp</dimen>
+    <dimen name="dashboard_stat_spacing">12dp</dimen>
+    <dimen name="dashboard_stat_divider_height">36dp</dimen>
+    <dimen name="dashboard_title_spacing">10dp</dimen>
+    <dimen name="dashboard_quick_card_spacing">12dp</dimen>
+    <dimen name="dashboard_quick_card_height">112dp</dimen>
+    <dimen name="dashboard_quick_card_radius">16dp</dimen>
+    <dimen name="dashboard_quick_card_padding">14dp</dimen>
+    <dimen name="dashboard_quick_icon_size">40dp</dimen>
+    <dimen name="dashboard_quick_icon_radius">12dp</dimen>
+    <dimen name="dashboard_quick_text_spacing">6dp</dimen>
+    <dimen name="dashboard_content_card_radius">16dp</dimen>
+    <dimen name="dashboard_content_card_padding">16dp</dimen>
+    <dimen name="dashboard_content_icon_size">44dp</dimen>
     <dimen name="dashboard_content_icon_radius">12dp</dimen>
+    <dimen name="dashboard_topic_padding">14dp</dimen>
+    <dimen name="dashboard_topic_progress_height">6dp</dimen>
+    <dimen name="dashboard_loading_spacing">12dp</dimen>
+    <dimen name="dashboard_error_padding">20dp</dimen>
 
-    <!-- TOPIC MASTERY -->
-    <dimen name="dashboard_topic_padding">16dp</dimen>
-    <dimen name="dashboard_topic_progress_height">7dp</dimen>
-
-    <!-- LOADING AND ERROR -->
-    <dimen name="dashboard_loading_spacing">14dp</dimen>
-    <dimen name="dashboard_error_padding">24dp</dimen>
-
-    <!-- SMALL SPACING -->
-    <dimen name="dashboard_micro_spacing">4dp</dimen>
-    <dimen name="dashboard_small_spacing">8dp</dimen>
-    <dimen name="dashboard_divider_width">1dp</dimen>
-
-    <!-- MANAJEMEN MATERI -->
-    <dimen name="material_screen_horizontal">20dp</dimen>
-    <dimen name="material_header_vertical">14dp</dimen>
-    <dimen name="material_search_radius">14dp</dimen>
-    <dimen name="material_course_card_radius">18dp</dimen>
-    <dimen name="material_topic_card_radius">14dp</dimen>
-    <dimen name="material_item_card_radius">12dp</dimen>
-    <dimen name="material_card_padding">15dp</dimen>
-    <dimen name="material_section_spacing">14dp</dimen>
-    <dimen name="material_item_spacing">8dp</dimen>
-    <dimen name="material_icon_radius">12dp</dimen>
-    <dimen name="material_status_padding">6dp</dimen>
-    <!-- MANAJEMEN MATERI - HEADER DAN PENCARIAN -->
-    <dimen name="material_header_horizontal">20dp</dimen>
-    <dimen name="material_header_elevation">2dp</dimen>
-    <dimen name="material_header_title_spacing">3dp</dimen>
-    <dimen name="material_search_horizontal">20dp</dimen>
-    <dimen name="material_search_vertical">14dp</dimen>
-    <dimen name="material_search_height">54dp</dimen>
-
-    <!-- MANAJEMEN MATERI - AKSI -->
-    <dimen name="material_action_horizontal">20dp</dimen>
-    <dimen name="material_action_spacing">10dp</dimen>
-    <dimen name="material_action_height">46dp</dimen>
-    <dimen name="material_action_radius">13dp</dimen>
-
-    <!-- MANAJEMEN MATERI - FORMAT FILE -->
-    <dimen name="material_format_horizontal">20dp</dimen>
-    <dimen name="material_format_vertical">12dp</dimen>
-    <dimen name="material_format_radius">12dp</dimen>
-
-    <!-- MANAJEMEN MATERI - DAFTAR -->
-    <dimen name="material_list_top_spacing">10dp</dimen>
-    <dimen name="material_list_bottom_spacing">24dp</dimen>
-    <dimen name="material_course_padding">16dp</dimen>
-    <dimen name="material_topic_padding">12dp</dimen>
-    <dimen name="material_item_padding">11dp</dimen>
-    <dimen name="material_card_border">1dp</dimen>
-    <dimen name="material_icon_size">42dp</dimen>
-    <dimen name="material_item_icon_size">36dp</dimen>
-    <dimen name="material_message_radius">12dp</dimen>
-    <dimen name="material_message_padding">12dp</dimen>
-    <dimen name="material_dialog_radius">22dp</dimen>
-
+    <!-- Daftar Mata Kuliah -->
     <dimen name="course_list_horizontal">20dp</dimen>
-    <dimen name="course_list_header_vertical">16dp</dimen>
-    <dimen name="course_list_content_vertical">20dp</dimen>
-    <dimen name="course_list_card_spacing">14dp</dimen>
-    <dimen name="course_list_card_radius">20dp</dimen>
+    <dimen name="course_list_content_vertical">16dp</dimen>
+    <dimen name="course_list_card_spacing">12dp</dimen>
+    <dimen name="course_list_card_radius">16dp</dimen>
     <dimen name="course_list_card_padding">16dp</dimen>
 
-    <dimen name="topic_form_horizontal">20dp</dimen>
-    <dimen name="topic_form_header_vertical">16dp</dimen>
-    <dimen name="topic_form_content_vertical">22dp</dimen>
-    <dimen name="topic_form_section_spacing">20dp</dimen>
-    <dimen name="topic_form_card_radius">20dp</dimen>
-    <dimen name="topic_form_card_padding">18dp</dimen>
-    <dimen name="topic_form_button_height">54dp</dimen>
-
+    <!-- Form Mata Kuliah -->
     <dimen name="course_form_horizontal">20dp</dimen>
-    <dimen name="course_form_header_vertical">16dp</dimen>
-    <dimen name="course_form_content_vertical">22dp</dimen>
-    <dimen name="course_form_section_spacing">20dp</dimen>
-    <dimen name="course_form_card_radius">20dp</dimen>
-    <dimen name="course_form_card_padding">18dp</dimen>
-    <dimen name="course_form_button_height">54dp</dimen>
+    <dimen name="course_form_content_vertical">20dp</dimen>
+    <dimen name="course_form_section_spacing">18dp</dimen>
+    <dimen name="course_form_card_radius">16dp</dimen>
+    <dimen name="course_form_card_padding">16dp</dimen>
+    <dimen name="course_form_button_height">50dp</dimen>
 
-
-
-
-
-
+    <!-- Form Topik -->
+    <dimen name="topic_form_horizontal">20dp</dimen>
+    <dimen name="topic_form_content_vertical">20dp</dimen>
+    <dimen name="topic_form_section_spacing">18dp</dimen>
+    <dimen name="topic_form_card_radius">16dp</dimen>
+    <dimen name="topic_form_card_padding">16dp</dimen>
+    <dimen name="topic_form_button_height">50dp</dimen>
 </resources>
