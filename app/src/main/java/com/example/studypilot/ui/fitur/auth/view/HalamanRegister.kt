@@ -45,6 +45,7 @@ fun RegisterScreen(
 
     val registerButtonLabel = stringResource(R.string.register_button)
     val loginLinkLabel = stringResource(R.string.register_login_link)
+    val backLabel = stringResource(R.string.action_back)
 
     LaunchedEffect(state.berhasil) {
         if (state.berhasil) {
@@ -81,7 +82,7 @@ fun RegisterScreen(
             ) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "Kembali",
+                    contentDescription = backLabel,
                     tint = NavyPrimary
                 )
             }
@@ -516,7 +517,11 @@ fun RegisterScreen(
                 color = TextSecondaryGray
             )
 
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(
+                modifier = Modifier.width(
+                    dimensionResource(R.dimen.auth_footer_link_spacing)
+                )
+            )
 
             FilledTonalIconButton(
                 onClick = onNavigateToLogin,
@@ -533,8 +538,8 @@ fun RegisterScreen(
 }
 
 /**
-- Ikon mata untuk menampilkan atau menyembunyikan password.
-- Tidak membutuhkan dependency material-icons-extended.
+ * Ikon mata untuk menampilkan atau menyembunyikan password.
+ * Tidak membutuhkan dependency material-icons-extended.
  */
 @Composable
 private fun IkonMataPassword(
@@ -543,7 +548,9 @@ private fun IkonMataPassword(
     val warna = LocalContentColor.current
 
     Canvas(
-        modifier = Modifier.size(24.dp)
+        modifier = Modifier.size(
+            dimensionResource(R.dimen.auth_eye_icon_size)
+        )
     ) {
         val lebar = size.width
         val tinggi = size.height

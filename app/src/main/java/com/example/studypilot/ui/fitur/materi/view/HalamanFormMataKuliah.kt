@@ -24,7 +24,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.studypilot.R
 import com.example.studypilot.ui.fitur.materi.viewmodel.FormMataKuliahViewModel
@@ -49,6 +48,8 @@ fun FormMataKuliahScreen(
 
     val labelBack = stringResource(R.string.button_back)
     val labelClose = stringResource(R.string.course_form_close)
+    val labelCancel = stringResource(R.string.course_list_cancel)
+    val labelDelete = stringResource(R.string.course_list_delete)
     val labelSave = if (state.id == null) {
         stringResource(R.string.course_form_save)
     } else {
@@ -83,25 +84,30 @@ fun FormMataKuliahScreen(
             },
             title = {
                 Text(
-                    text = "Hapus Mata Kuliah?",
+                    text = stringResource(R.string.course_list_delete_title),
                     fontWeight = FontWeight.Bold
                 )
             },
             text = {
-                val namaMk = state.namaMk.trim().ifBlank { "mata kuliah ini" }
+                val namaMk = state.namaMk.trim().ifBlank {
+                    stringResource(R.string.course_form_fallback_name)
+                }
                 Text(
-                    text = "Apakah kamu yakin ingin menghapus \"$namaMk\"? Semua topik, materi, dan berkas terkait akan ikut terhapus permanen."
+                    text = stringResource(
+                        R.string.course_list_delete_message,
+                        namaMk
+                    )
                 )
             },
             dismissButton = {
                 OutlinedIconButton(
                     onClick = { tampilkanDialogHapus = false },
                     enabled = !state.sedangMenghapus,
-                    modifier = Modifier.semantics { contentDescription = "Batal" }
+                    modifier = Modifier.semantics { contentDescription = labelCancel }
                 ) {
                     Icon(
                         imageVector = Icons.Default.Close,
-                        contentDescription = "Batal"
+                        contentDescription = labelCancel
                     )
                 }
             },
@@ -113,7 +119,7 @@ fun FormMataKuliahScreen(
                     },
                     enabled = !state.sedangMenghapus,
                     modifier = Modifier.semantics {
-                        contentDescription = "Hapus Mata Kuliah"
+                        contentDescription = labelDelete
                     },
                     colors = IconButtonDefaults.filledIconButtonColors(
                         containerColor = MaterialTheme.colorScheme.error,
@@ -122,7 +128,7 @@ fun FormMataKuliahScreen(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Delete,
-                        contentDescription = "Hapus Mata Kuliah"
+                        contentDescription = labelDelete
                     )
                 }
             }
@@ -149,7 +155,9 @@ fun FormMataKuliahScreen(
             ) {
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                    verticalArrangement = Arrangement.spacedBy(
+                        dimensionResource(R.dimen.course_form_spacing_12)
+                    )
                 ) {
                     CircularProgressIndicator()
 
@@ -175,7 +183,9 @@ fun FormMataKuliahScreen(
             ) {
                 // Pengantar form
                 Column(
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                    verticalArrangement = Arrangement.spacedBy(
+                        dimensionResource(R.dimen.course_form_spacing_6)
+                    )
                 ) {
                     Text(
                         text = stringResource(R.string.course_form_heading),
@@ -199,20 +209,24 @@ fun FormMataKuliahScreen(
                     ),
                     color = MaterialTheme.colorScheme.surface,
                     border = BorderStroke(
-                        1.dp,
+                        dimensionResource(R.dimen.course_form_border_thin),
                         MaterialTheme.colorScheme.outlineVariant
                     ),
-                    shadowElevation = 1.dp
+                    shadowElevation = dimensionResource(R.dimen.course_form_elevation_1)
                 ) {
                     Column(
                         modifier = Modifier.padding(
                             dimensionResource(R.dimen.course_form_card_padding)
                         ),
-                        verticalArrangement = Arrangement.spacedBy(18.dp)
+                        verticalArrangement = Arrangement.spacedBy(
+                            dimensionResource(R.dimen.course_form_spacing_18)
+                        )
                     ) {
                         // Kode Mata Kuliah
                         Column(
-                            verticalArrangement = Arrangement.spacedBy(7.dp)
+                            verticalArrangement = Arrangement.spacedBy(
+                                dimensionResource(R.dimen.course_form_spacing_7)
+                            )
                         ) {
                             Text(
                                 text = stringResource(R.string.course_form_code_label),
@@ -237,7 +251,9 @@ fun FormMataKuliahScreen(
                                 },
                                 singleLine = true,
                                 enabled = !sedangSibuk,
-                                shape = RoundedCornerShape(14.dp)
+                                shape = RoundedCornerShape(
+                                    dimensionResource(R.dimen.course_form_radius_14)
+                                )
                             )
                         }
 
@@ -247,7 +263,9 @@ fun FormMataKuliahScreen(
 
                         // Nama Mata Kuliah
                         Column(
-                            verticalArrangement = Arrangement.spacedBy(7.dp)
+                            verticalArrangement = Arrangement.spacedBy(
+                                dimensionResource(R.dimen.course_form_spacing_7)
+                            )
                         ) {
                             Text(
                                 text = stringResource(R.string.course_form_name_label),
@@ -272,13 +290,17 @@ fun FormMataKuliahScreen(
                                 },
                                 singleLine = true,
                                 enabled = !sedangSibuk,
-                                shape = RoundedCornerShape(14.dp)
+                                shape = RoundedCornerShape(
+                                    dimensionResource(R.dimen.course_form_radius_14)
+                                )
                             )
                         }
 
                         // Deskripsi
                         Column(
-                            verticalArrangement = Arrangement.spacedBy(7.dp)
+                            verticalArrangement = Arrangement.spacedBy(
+                                dimensionResource(R.dimen.course_form_spacing_7)
+                            )
                         ) {
                             Text(
                                 text = stringResource(R.string.course_form_description_label),
@@ -304,7 +326,9 @@ fun FormMataKuliahScreen(
                                 minLines = 3,
                                 maxLines = 5,
                                 enabled = !sedangSibuk,
-                                shape = RoundedCornerShape(14.dp)
+                                shape = RoundedCornerShape(
+                                    dimensionResource(R.dimen.course_form_radius_14)
+                                )
                             )
                         }
 
@@ -312,12 +336,18 @@ fun FormMataKuliahScreen(
                         state.pesanGalat?.let { pesan ->
                             Surface(
                                 color = MaterialTheme.colorScheme.errorContainer,
-                                shape = RoundedCornerShape(12.dp),
+                                shape = RoundedCornerShape(
+                                    dimensionResource(R.dimen.course_form_radius_12)
+                                ),
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Row(
-                                    modifier = Modifier.padding(12.dp),
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    modifier = Modifier.padding(
+                                        dimensionResource(R.dimen.course_form_padding_12)
+                                    ),
+                                    horizontalArrangement = Arrangement.spacedBy(
+                                        dimensionResource(R.dimen.course_form_spacing_8)
+                                    ),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Text(
@@ -350,12 +380,16 @@ fun FormMataKuliahScreen(
                                 )
                                 .semantics { contentDescription = labelSave },
                             enabled = !sedangSibuk,
-                            shape = RoundedCornerShape(14.dp)
+                            shape = RoundedCornerShape(
+                                dimensionResource(R.dimen.course_form_radius_14)
+                            )
                         ) {
                             if (state.menyimpan) {
                                 CircularProgressIndicator(
-                                    modifier = Modifier.size(20.dp),
-                                    strokeWidth = 2.dp,
+                                    modifier = Modifier.size(
+                                        dimensionResource(R.dimen.course_form_loading_size)
+                                    ),
+                                    strokeWidth = dimensionResource(R.dimen.course_form_loading_stroke),
                                     color = MaterialTheme.colorScheme.onPrimary
                                 )
                             } else {
@@ -376,12 +410,14 @@ fun FormMataKuliahScreen(
                                         dimensionResource(R.dimen.course_form_button_height)
                                     )
                                     .semantics {
-                                        contentDescription = "Hapus Mata Kuliah"
+                                        contentDescription = labelDelete
                                     },
                                 enabled = !sedangSibuk,
-                                shape = RoundedCornerShape(14.dp),
+                                shape = RoundedCornerShape(
+                                    dimensionResource(R.dimen.course_form_radius_14)
+                                ),
                                 border = BorderStroke(
-                                    1.dp,
+                                    dimensionResource(R.dimen.course_form_border_thin),
                                     if (!sedangSibuk) {
                                         MaterialTheme.colorScheme.error
                                     } else {
@@ -394,14 +430,16 @@ fun FormMataKuliahScreen(
                             ) {
                                 if (state.sedangMenghapus) {
                                     CircularProgressIndicator(
-                                        modifier = Modifier.size(20.dp),
-                                        strokeWidth = 2.dp,
+                                        modifier = Modifier.size(
+                                            dimensionResource(R.dimen.course_form_loading_size)
+                                        ),
+                                        strokeWidth = dimensionResource(R.dimen.course_form_loading_stroke),
                                         color = MaterialTheme.colorScheme.error
                                     )
                                 } else {
                                     Icon(
                                         imageVector = Icons.Default.Delete,
-                                        contentDescription = "Hapus Mata Kuliah"
+                                        contentDescription = labelDelete
                                     )
                                 }
                             }

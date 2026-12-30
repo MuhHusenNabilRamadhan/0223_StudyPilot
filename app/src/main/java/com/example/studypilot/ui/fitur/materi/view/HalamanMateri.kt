@@ -15,19 +15,18 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -92,7 +91,9 @@ fun MateriScreen(
             onDismissRequest = {
                 if (state.sedangMenghapusMateri == null) materiAkanDihapus = null
             },
-            shape = RoundedCornerShape(22.dp),
+            shape = RoundedCornerShape(
+                dimensionResource(R.dimen.material_radius_22)
+            ),
             containerColor = MaterialTheme.colorScheme.surface,
             title = {
                 Text(
@@ -141,18 +142,20 @@ fun MateriScreen(
     mataKuliahAkanDihapus?.let { (idMk, namaMk) ->
         AlertDialog(
             onDismissRequest = { mataKuliahAkanDihapus = null },
-            shape = RoundedCornerShape(22.dp),
+            shape = RoundedCornerShape(
+                dimensionResource(R.dimen.material_radius_22)
+            ),
             containerColor = MaterialTheme.colorScheme.surface,
             title = {
                 Text(
-                    text = "Hapus Mata Kuliah?",
+                    text = stringResource(R.string.course_list_delete_title),
                     fontWeight = FontWeight.Bold,
                     color = warnaTeks
                 )
             },
             text = {
                 Text(
-                    text = "Mata kuliah \"$namaMk\" beserta topik dan materinya akan dihapus. Lanjutkan?",
+                    text = stringResource(R.string.material_delete_course_message, namaMk),
                     color = warnaTeksSekunder
                 )
             },
@@ -186,18 +189,20 @@ fun MateriScreen(
     topikAkanDihapus?.let { (idTopik, namaTopik) ->
         AlertDialog(
             onDismissRequest = { topikAkanDihapus = null },
-            shape = RoundedCornerShape(22.dp),
+            shape = RoundedCornerShape(
+                dimensionResource(R.dimen.material_radius_22)
+            ),
             containerColor = MaterialTheme.colorScheme.surface,
             title = {
                 Text(
-                    text = "Hapus Topik?",
+                    text = stringResource(R.string.material_delete_topic_title),
                     fontWeight = FontWeight.Bold,
                     color = warnaTeks
                 )
             },
             text = {
                 Text(
-                    text = "Topik \"$namaTopik\" beserta materinya akan dihapus. Lanjutkan?",
+                    text = stringResource(R.string.material_delete_topic_message, namaTopik),
                     color = warnaTeksSekunder
                 )
             },
@@ -243,13 +248,13 @@ fun MateriScreen(
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth()
-                .padding(horizontal = 20.dp)
+                .padding(horizontal = dimensionResource(R.dimen.material_screen_horizontal))
         ) {
             if (state.sedangRefresh) {
                 LinearProgressIndicator(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = 8.dp),
+                        .padding(top = dimensionResource(R.dimen.material_padding_8)),
                     color = warnaSekunder,
                     trackColor = MaterialTheme.colorScheme.surfaceVariant
                 )
@@ -260,7 +265,7 @@ fun MateriScreen(
                 onValueChange = viewModel::ubahPencarian,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 18.dp),
+                    .padding(top = dimensionResource(R.dimen.material_padding_18)),
                 placeholder = {
                     Text(
                         text = stringResource(R.string.material_search_all),
@@ -286,7 +291,9 @@ fun MateriScreen(
                     }
                 },
                 singleLine = true,
-                shape = RoundedCornerShape(15.dp),
+                shape = RoundedCornerShape(
+                    dimensionResource(R.dimen.material_radius_15)
+                ),
                 colors = OutlinedTextFieldDefaults.colors(
                     unfocusedContainerColor = MaterialTheme.colorScheme.surface,
                     focusedContainerColor = MaterialTheme.colorScheme.surface,
@@ -299,9 +306,11 @@ fun MateriScreen(
                 onClick = onTambahMataKuliah,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 12.dp)
-                    .height(48.dp),
-                shape = RoundedCornerShape(13.dp),
+                    .padding(top = dimensionResource(R.dimen.material_padding_12))
+                    .height(dimensionResource(R.dimen.material_button_height)),
+                shape = RoundedCornerShape(
+                    dimensionResource(R.dimen.material_radius_13)
+                ),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = warnaUtama,
                     contentColor = MaterialTheme.colorScheme.onPrimary
@@ -331,9 +340,14 @@ fun MateriScreen(
                     ) {
                         Column(
                             horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(14.dp)
+                            verticalArrangement = Arrangement.spacedBy(
+                                dimensionResource(R.dimen.material_spacing_14)
+                            )
                         ) {
-                            CircularProgressIndicator(color = warnaSekunder, strokeWidth = 3.dp)
+                            CircularProgressIndicator(
+                                color = warnaSekunder,
+                                strokeWidth = dimensionResource(R.dimen.material_loading_stroke_3)
+                            )
                             Text(
                                 text = stringResource(R.string.material_loading_list),
                                 color = warnaTeksSekunder,
@@ -351,21 +365,25 @@ fun MateriScreen(
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxWidth()
-                            .padding(vertical = 20.dp),
+                            .padding(vertical = dimensionResource(R.dimen.material_padding_20)),
                         contentAlignment = Alignment.Center
                     ) {
                         Column(
                             horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(14.dp)
+                            verticalArrangement = Arrangement.spacedBy(
+                                dimensionResource(R.dimen.material_spacing_14)
+                            )
                         ) {
                             Surface(
                                 color = MaterialTheme.colorScheme.secondaryContainer,
                                 shape = CircleShape,
-                                modifier = Modifier.size(68.dp)
+                                modifier = Modifier.size(
+                                    dimensionResource(R.dimen.material_empty_icon_size)
+                                )
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
                                     Text(
-                                        text = "▦",
+                                        text = stringResource(R.string.material_course_icon),
                                         style = MaterialTheme.typography.headlineLarge,
                                         color = warnaSekunder
                                     )
@@ -387,7 +405,9 @@ fun MateriScreen(
                                     if (sedangMencariKosong) viewModel.ubahPencarian("") else onTambahMataKuliah()
                                 },
                                 modifier = Modifier.semantics { contentDescription = labelAksiKosong },
-                                shape = RoundedCornerShape(12.dp)
+                                shape = RoundedCornerShape(
+                                    dimensionResource(R.dimen.material_radius_12)
+                                )
                             ) {
                                 Text(labelAksiKosong)
                             }
@@ -402,15 +422,22 @@ fun MateriScreen(
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxWidth()
-                            .padding(top = 18.dp),
-                        contentPadding = PaddingValues(bottom = 24.dp),
-                        verticalArrangement = Arrangement.spacedBy(13.dp)
+                            .padding(top = dimensionResource(R.dimen.material_padding_18)),
+                        contentPadding = PaddingValues(
+                            bottom = dimensionResource(R.dimen.material_padding_24)
+                        ),
+                        verticalArrangement = Arrangement.spacedBy(
+                            dimensionResource(R.dimen.material_spacing_13)
+                        )
                     ) {
                         item {
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(horizontal = 2.dp, vertical = 4.dp),
+                                    .padding(
+                                        horizontal = dimensionResource(R.dimen.material_padding_2),
+                                        vertical = dimensionResource(R.dimen.material_padding_4)
+                                    ),
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
@@ -423,7 +450,9 @@ fun MateriScreen(
 
                                 Surface(
                                     color = MaterialTheme.colorScheme.secondaryContainer,
-                                    shape = RoundedCornerShape(50.dp)
+                                    shape = RoundedCornerShape(
+                                        dimensionResource(R.dimen.material_radius_50)
+                                    )
                                 ) {
                                     Text(
                                         text = stringResource(
@@ -433,7 +462,10 @@ fun MateriScreen(
                                         style = MaterialTheme.typography.labelSmall,
                                         color = warnaSekunder,
                                         fontWeight = FontWeight.SemiBold,
-                                        modifier = Modifier.padding(horizontal = 11.dp, vertical = 6.dp)
+                                        modifier = Modifier.padding(
+                                            horizontal = dimensionResource(R.dimen.material_padding_11),
+                                            vertical = dimensionResource(R.dimen.material_padding_6)
+                                        )
                                     )
                                 }
                             }
@@ -485,13 +517,20 @@ private fun PesanMateri(
 
     Surface(
         color = warnaLatar,
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(
+            dimensionResource(R.dimen.material_radius_12)
+        ),
         modifier = Modifier
             .fillMaxWidth()
-            .padding(top = 8.dp)
+            .padding(top = dimensionResource(R.dimen.material_padding_8))
     ) {
         Row(
-            modifier = Modifier.padding(start = 12.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
+            modifier = Modifier.padding(
+                start = dimensionResource(R.dimen.material_padding_12),
+                end = dimensionResource(R.dimen.material_padding_4),
+                top = dimensionResource(R.dimen.material_padding_6),
+                bottom = dimensionResource(R.dimen.material_padding_6)
+            ),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
@@ -537,12 +576,17 @@ private fun KartuMataKuliahExpandable(
 
     Surface(
         color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f)),
-        shape = RoundedCornerShape(18.dp),
-        shadowElevation = 2.dp,
+        border = BorderStroke(
+            dimensionResource(R.dimen.material_border_thin),
+            MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f)
+        ),
+        shape = RoundedCornerShape(
+            dimensionResource(R.dimen.material_radius_18)
+        ),
+        shadowElevation = dimensionResource(R.dimen.material_elevation_2),
         modifier = Modifier.fillMaxWidth()
     ) {
-        Column(modifier = Modifier.padding(15.dp)) {
+        Column(modifier = Modifier.padding(dimensionResource(R.dimen.material_padding_15))) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -551,23 +595,29 @@ private fun KartuMataKuliahExpandable(
             ) {
                 Surface(
                     color = MaterialTheme.colorScheme.secondaryContainer,
-                    shape = RoundedCornerShape(13.dp),
-                    modifier = Modifier.size(46.dp)
+                    shape = RoundedCornerShape(
+                        dimensionResource(R.dimen.material_radius_13)
+                    ),
+                    modifier = Modifier.size(
+                        dimensionResource(R.dimen.material_course_icon_size)
+                    )
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Text(
-                            text = "▦",
+                            text = stringResource(R.string.material_course_icon),
                             color = MaterialTheme.colorScheme.secondary,
                             style = MaterialTheme.typography.titleLarge
                         )
                     }
                 }
 
-                Spacer(Modifier.width(12.dp))
+                Spacer(Modifier.width(dimensionResource(R.dimen.material_padding_12)))
 
                 Column(
                     modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(3.dp)
+                    verticalArrangement = Arrangement.spacedBy(
+                        dimensionResource(R.dimen.material_spacing_3)
+                    )
                 ) {
                     mk.kodeMk?.takeIf { it.isNotBlank() }?.let { kode ->
                         Text(
@@ -602,7 +652,7 @@ private fun KartuMataKuliahExpandable(
                     )
                 }
 
-                Spacer(Modifier.width(6.dp))
+                Spacer(Modifier.width(dimensionResource(R.dimen.material_padding_6)))
 
                 Icon(
                     imageVector = if (terbuka) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
@@ -613,7 +663,9 @@ private fun KartuMataKuliahExpandable(
 
             if (terbuka) {
                 HorizontalDivider(
-                    modifier = Modifier.padding(vertical = 13.dp),
+                    modifier = Modifier.padding(
+                        vertical = dimensionResource(R.dimen.material_padding_13)
+                    ),
                     color = MaterialTheme.colorScheme.outlineVariant
                 )
 
@@ -652,10 +704,16 @@ private fun KartuMataKuliahExpandable(
                         text = stringResource(R.string.material_topic_empty),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(vertical = 10.dp)
+                        modifier = Modifier.padding(
+                            vertical = dimensionResource(R.dimen.material_padding_10)
+                        )
                     )
                 } else {
-                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(
+                            dimensionResource(R.dimen.material_spacing_10)
+                        )
+                    ) {
                         barisMk.daftarTopik.forEach { barisTopik ->
                             KartuTopikExpandable(
                                 barisTopik = barisTopik,
@@ -700,11 +758,16 @@ private fun KartuTopikExpandable(
 
     Surface(
         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.48f),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.65f)),
-        shape = RoundedCornerShape(15.dp),
+        border = BorderStroke(
+            dimensionResource(R.dimen.material_border_thin),
+            MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.65f)
+        ),
+        shape = RoundedCornerShape(
+            dimensionResource(R.dimen.material_radius_15)
+        ),
         modifier = Modifier.fillMaxWidth()
     ) {
-        Column(modifier = Modifier.padding(13.dp)) {
+        Column(modifier = Modifier.padding(dimensionResource(R.dimen.material_padding_13))) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -714,14 +777,18 @@ private fun KartuTopikExpandable(
                 Surface(
                     color = MaterialTheme.colorScheme.secondary,
                     shape = CircleShape,
-                    modifier = Modifier.size(9.dp)
+                    modifier = Modifier.size(
+                        dimensionResource(R.dimen.material_topic_dot_size)
+                    )
                 ) {}
 
-                Spacer(Modifier.width(11.dp))
+                Spacer(Modifier.width(dimensionResource(R.dimen.material_padding_11)))
 
                 Column(
                     modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(3.dp)
+                    verticalArrangement = Arrangement.spacedBy(
+                        dimensionResource(R.dimen.material_spacing_3)
+                    )
                 ) {
                     topik.pertemuanKe?.let { pertemuan ->
                         Text(
@@ -750,7 +817,7 @@ private fun KartuTopikExpandable(
                     }
                 }
 
-                Spacer(Modifier.width(6.dp))
+                Spacer(Modifier.width(dimensionResource(R.dimen.material_padding_6)))
 
                 Icon(
                     imageVector = if (terbuka) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
@@ -763,7 +830,7 @@ private fun KartuTopikExpandable(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = 7.dp),
+                        .padding(top = dimensionResource(R.dimen.material_padding_7)),
                     horizontalArrangement = Arrangement.End
                 ) {
                     IconButton(onClick = onEditTopik) {
@@ -796,10 +863,16 @@ private fun KartuTopikExpandable(
                         text = stringResource(R.string.material_empty_in_topic),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(vertical = 8.dp)
+                        modifier = Modifier.padding(
+                            vertical = dimensionResource(R.dimen.material_padding_8)
+                        )
                     )
                 } else {
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(
+                            dimensionResource(R.dimen.material_spacing_8)
+                        )
+                    ) {
                         barisTopik.daftarMateri.forEach { barisMateri ->
                             ItemMateriRow(
                                 barisMateri = barisMateri,
@@ -838,15 +911,22 @@ private fun ItemMateriRow(
 
     Surface(
         color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)),
-        shape = RoundedCornerShape(13.dp),
+        border = BorderStroke(
+            dimensionResource(R.dimen.material_border_thin),
+            MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)
+        ),
+        shape = RoundedCornerShape(
+            dimensionResource(R.dimen.material_radius_13)
+        ),
         modifier = Modifier
             .fillMaxWidth()
             .clickable(enabled = !sedangMenghapus, onClick = onBukaDetail)
     ) {
         Column(
-            modifier = Modifier.padding(11.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp)
+            modifier = Modifier.padding(dimensionResource(R.dimen.material_padding_11)),
+            verticalArrangement = Arrangement.spacedBy(
+                dimensionResource(R.dimen.material_spacing_6)
+            )
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -854,23 +934,29 @@ private fun ItemMateriRow(
             ) {
                 Surface(
                     color = MaterialTheme.colorScheme.secondaryContainer,
-                    shape = RoundedCornerShape(10.dp),
-                    modifier = Modifier.size(38.dp)
+                    shape = RoundedCornerShape(
+                        dimensionResource(R.dimen.material_radius_10)
+                    ),
+                    modifier = Modifier.size(
+                        dimensionResource(R.dimen.material_item_icon_size)
+                    )
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Text(
-                            text = "▤",
+                            text = stringResource(R.string.course_list_card_icon),
                             color = MaterialTheme.colorScheme.secondary,
                             style = MaterialTheme.typography.titleMedium
                         )
                     }
                 }
 
-                Spacer(Modifier.width(10.dp))
+                Spacer(Modifier.width(dimensionResource(R.dimen.material_padding_10)))
 
                 Column(
                     modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(3.dp)
+                    verticalArrangement = Arrangement.spacedBy(
+                        dimensionResource(R.dimen.material_spacing_3)
+                    )
                 ) {
                     Text(
                         text = materi.judulMateri,
@@ -902,7 +988,9 @@ private fun ItemMateriRow(
                 )
             }
 
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+            HorizontalDivider(
+                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)
+            )
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -910,7 +998,9 @@ private fun ItemMateriRow(
             ) {
                 Column(
                     modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(3.dp)
+                    verticalArrangement = Arrangement.spacedBy(
+                        dimensionResource(R.dimen.material_spacing_3)
+                    )
                 ) {
                     Text(
                         text = stringResource(R.string.material_processing_status),
@@ -920,14 +1010,19 @@ private fun ItemMateriRow(
 
                     Surface(
                         color = MaterialTheme.colorScheme.secondaryContainer,
-                        shape = RoundedCornerShape(50.dp)
+                        shape = RoundedCornerShape(
+                            dimensionResource(R.dimen.material_radius_50)
+                        )
                     ) {
                         Text(
                             text = materi.statusPemrosesan.name,
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.secondary,
-                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp)
+                            modifier = Modifier.padding(
+                                horizontal = dimensionResource(R.dimen.material_padding_9),
+                                vertical = dimensionResource(R.dimen.material_padding_5)
+                            )
                         )
                     }
                 }
@@ -951,8 +1046,10 @@ private fun ItemMateriRow(
                 IconButton(onClick = onHapus, enabled = !adaPenghapusan) {
                     if (sedangMenghapus) {
                         CircularProgressIndicator(
-                            modifier = Modifier.size(17.dp),
-                            strokeWidth = 2.dp,
+                            modifier = Modifier.size(
+                                dimensionResource(R.dimen.material_loading_size_17)
+                            ),
+                            strokeWidth = dimensionResource(R.dimen.material_loading_stroke_2),
                             color = MaterialTheme.colorScheme.error
                         )
                     } else {

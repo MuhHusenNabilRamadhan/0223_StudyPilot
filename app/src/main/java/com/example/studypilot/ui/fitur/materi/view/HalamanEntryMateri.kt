@@ -22,11 +22,13 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.studypilot.R
 import com.example.studypilot.ui.fitur.materi.viewmodel.EntryMateriViewModel
 import com.example.studypilot.ui.fitur.materi.viewmodel.ModeUnggahMateri
 import com.example.studypilot.ui.komponen.HeaderStudyPilot
@@ -43,6 +45,11 @@ fun EntryMateriScreen(
     val context = LocalContext.current
 
     var dropdownTopikTerbuka by remember { mutableStateOf(false) }
+
+    val labelRetry = stringResource(R.string.button_retry)
+    val labelPickDoc = stringResource(R.string.entry_materi_doc_pick)
+    val labelAddImage = stringResource(R.string.entry_materi_image_add)
+    val labelUpload = stringResource(R.string.entry_materi_upload)
 
     val pemilihDokumen = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument()
@@ -76,11 +83,11 @@ fun EntryMateriScreen(
             .background(MaterialTheme.colorScheme.background)
     ) {
         HeaderStudyPilot(
-            judul = "Tambah Materi",
-            subjudul = "Tambahkan bahan pembelajaranmu",
+            judul = stringResource(R.string.entry_materi_title),
+            subjudul = stringResource(R.string.entry_materi_subtitle),
             onBack = onBack,
             backEnabled = !state.mengunggah,
-            backContentDescription = "Kembali"
+            backContentDescription = stringResource(R.string.action_back)
         )
 
         when {
@@ -91,13 +98,15 @@ fun EntryMateriScreen(
                 ) {
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(14.dp)
+                        verticalArrangement = Arrangement.spacedBy(
+                            dimensionResource(R.dimen.entry_materi_spacing_14)
+                        )
                     ) {
                         CircularProgressIndicator(
                             color = MaterialTheme.colorScheme.primary
                         )
                         Text(
-                            text = "Memuat daftar topik...",
+                            text = stringResource(R.string.entry_materi_loading_topics),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -109,25 +118,31 @@ fun EntryMateriScreen(
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(24.dp),
+                        .padding(dimensionResource(R.dimen.entry_materi_padding_24)),
                     contentAlignment = Alignment.Center
                 ) {
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(20.dp),
+                        shape = RoundedCornerShape(
+                            dimensionResource(R.dimen.entry_materi_radius_20)
+                        ),
                         color = MaterialTheme.colorScheme.surface,
                         border = BorderStroke(
-                            1.dp,
+                            dimensionResource(R.dimen.entry_materi_border_thin),
                             MaterialTheme.colorScheme.outlineVariant
                         )
                     ) {
                         Column(
-                            modifier = Modifier.padding(24.dp),
+                            modifier = Modifier.padding(
+                                dimensionResource(R.dimen.entry_materi_padding_24)
+                            ),
                             horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(14.dp)
+                            verticalArrangement = Arrangement.spacedBy(
+                                dimensionResource(R.dimen.entry_materi_spacing_14)
+                            )
                         ) {
                             Text(
-                                text = "Topik Belum Tersedia",
+                                text = stringResource(R.string.entry_materi_error_title),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -142,13 +157,15 @@ fun EntryMateriScreen(
                             Button(
                                 onClick = viewModel::muatTopik,
                                 modifier = Modifier.semantics {
-                                    contentDescription = "Coba Lagi"
+                                    contentDescription = labelRetry
                                 },
-                                shape = RoundedCornerShape(12.dp)
+                                shape = RoundedCornerShape(
+                                    dimensionResource(R.dimen.entry_materi_radius_12)
+                                )
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Refresh,
-                                    contentDescription = "Coba Lagi"
+                                    contentDescription = labelRetry
                                 )
                             }
                         }
@@ -160,23 +177,33 @@ fun EntryMateriScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
+                        .imePadding()
                         .verticalScroll(rememberScrollState())
-                        .padding(horizontal = 20.dp, vertical = 22.dp),
-                    verticalArrangement = Arrangement.spacedBy(22.dp)
+                        .padding(
+                            horizontal = dimensionResource(R.dimen.entry_materi_screen_horizontal),
+                            vertical = dimensionResource(R.dimen.entry_materi_screen_vertical)
+                        ),
+                    verticalArrangement = Arrangement.spacedBy(
+                        dimensionResource(R.dimen.entry_materi_section_spacing)
+                    )
                 ) {
                     // Pengantar
                     Column(
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                        verticalArrangement = Arrangement.spacedBy(
+                            dimensionResource(R.dimen.entry_materi_spacing_8)
+                        )
                     ) {
                         Surface(
                             color = MaterialTheme.colorScheme.secondaryContainer,
-                            shape = RoundedCornerShape(50.dp)
+                            shape = RoundedCornerShape(
+                                dimensionResource(R.dimen.entry_materi_radius_50)
+                            )
                         ) {
                             Text(
-                                text = "MANAJEMEN MATERI",
+                                text = stringResource(R.string.edit_materi_eyebrow),
                                 modifier = Modifier.padding(
-                                    horizontal = 12.dp,
-                                    vertical = 6.dp
+                                    horizontal = dimensionResource(R.dimen.entry_materi_padding_12),
+                                    vertical = dimensionResource(R.dimen.entry_materi_padding_6)
                                 ),
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold,
@@ -185,14 +212,14 @@ fun EntryMateriScreen(
                         }
 
                         Text(
-                            text = "Siapkan Materi Belajarmu",
+                            text = stringResource(R.string.entry_materi_heading),
                             style = MaterialTheme.typography.headlineSmall,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onBackground
                         )
 
                         Text(
-                            text = "Pilih topik tujuan, kemudian tambahkan materi menggunakan format yang tersedia.",
+                            text = stringResource(R.string.entry_materi_intro),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -200,12 +227,14 @@ fun EntryMateriScreen(
 
                     // 01 - Lokasi Materi
                     Column(
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                        verticalArrangement = Arrangement.spacedBy(
+                            dimensionResource(R.dimen.entry_materi_spacing_12)
+                        )
                     ) {
                         LabelBagianEntry(
-                            nomor = "01",
-                            judul = "Lokasi Materi",
-                            deskripsi = "Tentukan mata kuliah dan topik tujuan."
+                            nomor = stringResource(R.string.edit_materi_section_file_number),
+                            judul = stringResource(R.string.entry_materi_section_location_title),
+                            deskripsi = stringResource(R.string.entry_materi_section_location_desc)
                         )
 
                         val labelTopik = state.topikTerpilih?.let { topik ->
@@ -225,9 +254,9 @@ fun EntryMateriScreen(
                                 onValueChange = {},
                                 readOnly = true,
                                 modifier = Modifier.fillMaxWidth(),
-                                label = { Text("Topik / Pertemuan") },
+                                label = { Text(stringResource(R.string.entry_materi_topic_label)) },
                                 placeholder = {
-                                    Text("Pilih topik tujuan materi")
+                                    Text(stringResource(R.string.entry_materi_topic_placeholder))
                                 },
                                 isError = state.galat["topik"] != null,
                                 supportingText = {
@@ -250,7 +279,9 @@ fun EntryMateriScreen(
                                 },
                                 singleLine = true,
                                 enabled = !state.mengunggah && !state.topikTerkunci,
-                                shape = RoundedCornerShape(14.dp),
+                                shape = RoundedCornerShape(
+                                    dimensionResource(R.dimen.entry_materi_radius_14)
+                                ),
                                 colors = OutlinedTextFieldDefaults.colors(
                                     focusedBorderColor = MaterialTheme.colorScheme.primary,
                                     unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant
@@ -302,21 +333,23 @@ fun EntryMateriScreen(
 
                     // 02 - Informasi Materi
                     Column(
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                        verticalArrangement = Arrangement.spacedBy(
+                            dimensionResource(R.dimen.entry_materi_spacing_12)
+                        )
                     ) {
                         LabelBagianEntry(
-                            nomor = "02",
-                            judul = "Informasi Materi",
-                            deskripsi = "Berikan judul yang mudah dikenali."
+                            nomor = stringResource(R.string.edit_materi_section_info_number_alt),
+                            judul = stringResource(R.string.edit_materi_section_info_title),
+                            deskripsi = stringResource(R.string.entry_materi_section_info_desc)
                         )
 
                         OutlinedTextField(
                             value = state.judul,
                             onValueChange = viewModel::ubahJudul,
                             modifier = Modifier.fillMaxWidth(),
-                            label = { Text("Judul Materi") },
+                            label = { Text(stringResource(R.string.edit_materi_title_label)) },
                             placeholder = {
-                                Text("Contoh: Modul 1 - Pengenalan Kotlin")
+                                Text(stringResource(R.string.entry_materi_title_placeholder))
                             },
                             isError = state.galat["judul_materi"] != null,
                             supportingText = {
@@ -326,7 +359,9 @@ fun EntryMateriScreen(
                             },
                             singleLine = true,
                             enabled = !state.mengunggah,
-                            shape = RoundedCornerShape(14.dp),
+                            shape = RoundedCornerShape(
+                                dimensionResource(R.dimen.entry_materi_radius_14)
+                            ),
                             colors = OutlinedTextFieldDefaults.colors(
                                 focusedBorderColor = MaterialTheme.colorScheme.primary,
                                 unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant
@@ -336,17 +371,21 @@ fun EntryMateriScreen(
 
                     // 03 - Jenis Konten
                     Column(
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                        verticalArrangement = Arrangement.spacedBy(
+                            dimensionResource(R.dimen.entry_materi_spacing_12)
+                        )
                     ) {
                         LabelBagianEntry(
-                            nomor = "03",
-                            judul = "Jenis Konten Materi",
-                            deskripsi = "Pilih format materi yang akan ditambahkan."
+                            nomor = stringResource(R.string.entry_materi_section_type_number),
+                            judul = stringResource(R.string.entry_materi_section_type_title),
+                            deskripsi = stringResource(R.string.entry_materi_section_type_desc)
                         )
 
                         Row(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            horizontalArrangement = Arrangement.spacedBy(
+                                dimensionResource(R.dimen.entry_materi_spacing_8)
+                            )
                         ) {
                             ModeUnggahMateri.entries.forEach { mode ->
                                 FilterChip(
@@ -365,7 +404,9 @@ fun EntryMateriScreen(
                                             }
                                         )
                                     },
-                                    shape = RoundedCornerShape(12.dp),
+                                    shape = RoundedCornerShape(
+                                        dimensionResource(R.dimen.entry_materi_radius_12)
+                                    ),
                                     modifier = Modifier.weight(1f)
                                 )
                             }
@@ -374,12 +415,14 @@ fun EntryMateriScreen(
 
                     // 04 - Konten Materi
                     Column(
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                        verticalArrangement = Arrangement.spacedBy(
+                            dimensionResource(R.dimen.entry_materi_spacing_12)
+                        )
                     ) {
                         LabelBagianEntry(
-                            nomor = "04",
-                            judul = "Konten Materi",
-                            deskripsi = "Tambahkan dokumen, gambar, atau teks."
+                            nomor = stringResource(R.string.entry_materi_section_content_number),
+                            judul = stringResource(R.string.entry_materi_section_content_title),
+                            deskripsi = stringResource(R.string.entry_materi_section_content_desc)
                         )
 
                         when (state.mode) {
@@ -387,9 +430,11 @@ fun EntryMateriScreen(
                                 Surface(
                                     modifier = Modifier.fillMaxWidth(),
                                     color = MaterialTheme.colorScheme.surface,
-                                    shape = RoundedCornerShape(18.dp),
+                                    shape = RoundedCornerShape(
+                                        dimensionResource(R.dimen.entry_materi_radius_18)
+                                    ),
                                     border = BorderStroke(
-                                        1.dp,
+                                        dimensionResource(R.dimen.entry_materi_border_thin),
                                         if (state.galat["file"] != null) {
                                             MaterialTheme.colorScheme.error
                                         } else {
@@ -398,18 +443,22 @@ fun EntryMateriScreen(
                                     )
                                 ) {
                                     Column(
-                                        modifier = Modifier.padding(18.dp),
-                                        verticalArrangement = Arrangement.spacedBy(14.dp)
+                                        modifier = Modifier.padding(
+                                            dimensionResource(R.dimen.entry_materi_padding_18)
+                                        ),
+                                        verticalArrangement = Arrangement.spacedBy(
+                                            dimensionResource(R.dimen.entry_materi_spacing_14)
+                                        )
                                     ) {
                                         Text(
-                                            text = "Dokumen Pembelajaran",
+                                            text = stringResource(R.string.entry_materi_doc_title),
                                             style = MaterialTheme.typography.titleMedium,
                                             fontWeight = FontWeight.Bold,
                                             color = MaterialTheme.colorScheme.onSurface
                                         )
 
                                         Text(
-                                            text = "Format yang didukung: PDF, DOC, DOCX, PPT, PPTX, dan TXT.",
+                                            text = stringResource(R.string.entry_materi_doc_formats_desc),
                                             style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
@@ -417,27 +466,33 @@ fun EntryMateriScreen(
                                         if (state.dokumen == null) {
                                             Surface(
                                                 modifier = Modifier.fillMaxWidth(),
-                                                shape = RoundedCornerShape(14.dp),
+                                                shape = RoundedCornerShape(
+                                                    dimensionResource(R.dimen.entry_materi_radius_14)
+                                                ),
                                                 color = MaterialTheme.colorScheme.surfaceVariant,
                                                 border = BorderStroke(
-                                                    1.dp,
+                                                    dimensionResource(R.dimen.entry_materi_border_thin),
                                                     MaterialTheme.colorScheme.outlineVariant
                                                 )
                                             ) {
                                                 Column(
-                                                    modifier = Modifier.padding(20.dp),
+                                                    modifier = Modifier.padding(
+                                                        dimensionResource(R.dimen.entry_materi_padding_20)
+                                                    ),
                                                     horizontalAlignment = Alignment.CenterHorizontally,
-                                                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                                                    verticalArrangement = Arrangement.spacedBy(
+                                                        dimensionResource(R.dimen.entry_materi_spacing_10)
+                                                    )
                                                 ) {
                                                     Text(
-                                                        text = "PDF · DOCX · PPTX · TXT",
+                                                        text = stringResource(R.string.entry_materi_doc_badges),
                                                         style = MaterialTheme.typography.labelLarge,
                                                         fontWeight = FontWeight.Bold,
                                                         color = MaterialTheme.colorScheme.primary
                                                     )
 
                                                     Text(
-                                                        text = "Pilih dokumen dari perangkatmu",
+                                                        text = stringResource(R.string.entry_materi_doc_pick_hint),
                                                         style = MaterialTheme.typography.bodySmall,
                                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                                     )
@@ -452,13 +507,15 @@ fun EntryMateriScreen(
                                                         modifier = Modifier
                                                             .fillMaxWidth()
                                                             .semantics {
-                                                                contentDescription = "Pilih Dokumen"
+                                                                contentDescription = labelPickDoc
                                                             },
-                                                        shape = RoundedCornerShape(12.dp)
+                                                        shape = RoundedCornerShape(
+                                                            dimensionResource(R.dimen.entry_materi_radius_12)
+                                                        )
                                                     ) {
                                                         Icon(
                                                             imageVector = Icons.Default.UploadFile,
-                                                            contentDescription = "Pilih Dokumen"
+                                                            contentDescription = labelPickDoc
                                                         )
                                                     }
                                                 }
@@ -468,17 +525,23 @@ fun EntryMateriScreen(
 
                                             Surface(
                                                 color = MaterialTheme.colorScheme.secondaryContainer,
-                                                shape = RoundedCornerShape(14.dp)
+                                                shape = RoundedCornerShape(
+                                                    dimensionResource(R.dimen.entry_materi_radius_14)
+                                                )
                                             ) {
                                                 Row(
                                                     modifier = Modifier
                                                         .fillMaxWidth()
-                                                        .padding(14.dp),
+                                                        .padding(
+                                                            dimensionResource(R.dimen.entry_materi_padding_14)
+                                                        ),
                                                     verticalAlignment = Alignment.CenterVertically
                                                 ) {
                                                     Column(
                                                         modifier = Modifier.weight(1f),
-                                                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                                                        verticalArrangement = Arrangement.spacedBy(
+                                                            dimensionResource(R.dimen.entry_materi_spacing_4)
+                                                        )
                                                     ) {
                                                         Text(
                                                             text = dok.fileName,
@@ -499,7 +562,9 @@ fun EntryMateriScreen(
                                                     ) {
                                                         Icon(
                                                             imageVector = Icons.Default.Delete,
-                                                            contentDescription = "Hapus dokumen",
+                                                            contentDescription = stringResource(
+                                                                R.string.entry_materi_doc_delete
+                                                            ),
                                                             tint = MaterialTheme.colorScheme.error
                                                         )
                                                     }
@@ -522,9 +587,11 @@ fun EntryMateriScreen(
                                 Surface(
                                     modifier = Modifier.fillMaxWidth(),
                                     color = MaterialTheme.colorScheme.surface,
-                                    shape = RoundedCornerShape(18.dp),
+                                    shape = RoundedCornerShape(
+                                        dimensionResource(R.dimen.entry_materi_radius_18)
+                                    ),
                                     border = BorderStroke(
-                                        1.dp,
+                                        dimensionResource(R.dimen.entry_materi_border_thin),
                                         if (state.galat["gambar"] != null) {
                                             MaterialTheme.colorScheme.error
                                         } else {
@@ -533,18 +600,22 @@ fun EntryMateriScreen(
                                     )
                                 ) {
                                     Column(
-                                        modifier = Modifier.padding(18.dp),
-                                        verticalArrangement = Arrangement.spacedBy(14.dp)
+                                        modifier = Modifier.padding(
+                                            dimensionResource(R.dimen.entry_materi_padding_18)
+                                        ),
+                                        verticalArrangement = Arrangement.spacedBy(
+                                            dimensionResource(R.dimen.entry_materi_spacing_14)
+                                        )
                                     ) {
                                         Text(
-                                            text = "Gambar Materi",
+                                            text = stringResource(R.string.entry_materi_image_title),
                                             style = MaterialTheme.typography.titleMedium,
                                             fontWeight = FontWeight.Bold,
                                             color = MaterialTheme.colorScheme.onSurface
                                         )
 
                                         Text(
-                                            text = "Pilih gambar materi atau catatan pembelajaran dari perangkatmu.",
+                                            text = stringResource(R.string.entry_materi_image_desc),
                                             style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
@@ -559,25 +630,32 @@ fun EntryMateriScreen(
                                             modifier = Modifier
                                                 .fillMaxWidth()
                                                 .semantics {
-                                                    contentDescription = "Tambah Gambar"
+                                                    contentDescription = labelAddImage
                                                 },
-                                            shape = RoundedCornerShape(12.dp)
+                                            shape = RoundedCornerShape(
+                                                dimensionResource(R.dimen.entry_materi_radius_12)
+                                            )
                                         ) {
                                             Icon(
                                                 imageVector = Icons.Default.Add,
-                                                contentDescription = "Tambah Gambar"
+                                                contentDescription = labelAddImage
                                             )
                                         }
 
                                         Surface(
                                             color = MaterialTheme.colorScheme.secondaryContainer,
-                                            shape = RoundedCornerShape(10.dp)
+                                            shape = RoundedCornerShape(
+                                                dimensionResource(R.dimen.entry_materi_radius_10)
+                                            )
                                         ) {
                                             Text(
-                                                text = "${state.gambar.size} gambar dipilih",
+                                                text = stringResource(
+                                                    R.string.entry_materi_image_count,
+                                                    state.gambar.size
+                                                ),
                                                 modifier = Modifier.padding(
-                                                    horizontal = 12.dp,
-                                                    vertical = 8.dp
+                                                    horizontal = dimensionResource(R.dimen.entry_materi_padding_12),
+                                                    vertical = dimensionResource(R.dimen.entry_materi_padding_8)
                                                 ),
                                                 style = MaterialTheme.typography.labelMedium,
                                                 fontWeight = FontWeight.Bold,
@@ -588,17 +666,23 @@ fun EntryMateriScreen(
                                         state.gambar.forEach { item ->
                                             Surface(
                                                 color = MaterialTheme.colorScheme.surfaceVariant,
-                                                shape = RoundedCornerShape(12.dp)
+                                                shape = RoundedCornerShape(
+                                                    dimensionResource(R.dimen.entry_materi_radius_12)
+                                                )
                                             ) {
                                                 Row(
                                                     modifier = Modifier
                                                         .fillMaxWidth()
-                                                        .padding(12.dp),
+                                                        .padding(
+                                                            dimensionResource(R.dimen.entry_materi_padding_12)
+                                                        ),
                                                     verticalAlignment = Alignment.CenterVertically
                                                 ) {
                                                     Column(
                                                         modifier = Modifier.weight(1f),
-                                                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                                                        verticalArrangement = Arrangement.spacedBy(
+                                                            dimensionResource(R.dimen.entry_materi_spacing_4)
+                                                        )
                                                     ) {
                                                         Text(
                                                             text = item.fileName,
@@ -621,7 +705,9 @@ fun EntryMateriScreen(
                                                     ) {
                                                         Icon(
                                                             imageVector = Icons.Default.Delete,
-                                                            contentDescription = "Hapus gambar",
+                                                            contentDescription = stringResource(
+                                                                R.string.entry_materi_image_delete
+                                                            ),
                                                             tint = MaterialTheme.colorScheme.error
                                                         )
                                                     }
@@ -645,9 +731,9 @@ fun EntryMateriScreen(
                                     value = state.teks,
                                     onValueChange = viewModel::ubahTeks,
                                     modifier = Modifier.fillMaxWidth(),
-                                    label = { Text("Isi Teks Materi") },
+                                    label = { Text(stringResource(R.string.entry_materi_text_label)) },
                                     placeholder = {
-                                        Text("Tulis atau tempel catatan materi di sini...")
+                                        Text(stringResource(R.string.entry_materi_text_placeholder))
                                     },
                                     isError = state.galat["teks"] != null,
                                     supportingText = {
@@ -658,7 +744,9 @@ fun EntryMateriScreen(
                                     minLines = 7,
                                     maxLines = 12,
                                     enabled = !state.mengunggah,
-                                    shape = RoundedCornerShape(14.dp),
+                                    shape = RoundedCornerShape(
+                                        dimensionResource(R.dimen.entry_materi_radius_14)
+                                    ),
                                     colors = OutlinedTextFieldDefaults.colors(
                                         focusedBorderColor = MaterialTheme.colorScheme.primary,
                                         unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant
@@ -672,54 +760,68 @@ fun EntryMateriScreen(
                     state.pesanGalat?.let { pesan ->
                         Surface(
                             color = MaterialTheme.colorScheme.errorContainer,
-                            shape = RoundedCornerShape(14.dp),
+                            shape = RoundedCornerShape(
+                                dimensionResource(R.dimen.entry_materi_radius_14)
+                            ),
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Text(
                                 text = pesan,
                                 color = MaterialTheme.colorScheme.onErrorContainer,
                                 style = MaterialTheme.typography.bodyMedium,
-                                modifier = Modifier.padding(16.dp)
+                                modifier = Modifier.padding(
+                                    dimensionResource(R.dimen.entry_materi_padding_16)
+                                )
                             )
                         }
                     }
 
                     // Tombol Unggah (icon-only)
                     Column(
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                        verticalArrangement = Arrangement.spacedBy(
+                            dimensionResource(R.dimen.entry_materi_spacing_10)
+                        )
                     ) {
                         Button(
                             onClick = viewModel::unggah,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(56.dp)
-                                .semantics { contentDescription = "Unggah Materi" },
+                                .height(dimensionResource(R.dimen.entry_materi_button_height))
+                                .semantics { contentDescription = labelUpload },
                             enabled = !state.mengunggah && !state.memuatTopik,
-                            shape = RoundedCornerShape(14.dp)
+                            shape = RoundedCornerShape(
+                                dimensionResource(R.dimen.entry_materi_radius_14)
+                            )
                         ) {
                             if (state.mengunggah) {
                                 CircularProgressIndicator(
-                                    modifier = Modifier.size(21.dp),
-                                    strokeWidth = 2.dp,
+                                    modifier = Modifier.size(
+                                        dimensionResource(R.dimen.entry_materi_loading_size)
+                                    ),
+                                    strokeWidth = dimensionResource(R.dimen.entry_materi_loading_stroke),
                                     color = MaterialTheme.colorScheme.onPrimary
                                 )
                             } else {
                                 Icon(
                                     imageVector = Icons.Default.UploadFile,
-                                    contentDescription = "Unggah Materi"
+                                    contentDescription = labelUpload
                                 )
                             }
                         }
 
                         Text(
-                            text = "Pastikan topik dan konten materi sudah benar sebelum mengunggah.",
+                            text = stringResource(R.string.entry_materi_footer_note),
                             modifier = Modifier.fillMaxWidth(),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
 
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(
+                        modifier = Modifier.height(
+                            dimensionResource(R.dimen.entry_materi_padding_8)
+                        )
+                    )
                 }
             }
         }
@@ -735,17 +837,21 @@ private fun LabelBagianEntry(
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.Top,
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
+        horizontalArrangement = Arrangement.spacedBy(
+            dimensionResource(R.dimen.entry_materi_spacing_12)
+        )
     ) {
         Surface(
             color = MaterialTheme.colorScheme.primary,
-            shape = RoundedCornerShape(11.dp)
+            shape = RoundedCornerShape(
+                dimensionResource(R.dimen.entry_materi_radius_11)
+            )
         ) {
             Text(
                 text = nomor,
                 modifier = Modifier.padding(
-                    horizontal = 11.dp,
-                    vertical = 8.dp
+                    horizontal = dimensionResource(R.dimen.entry_materi_padding_11),
+                    vertical = dimensionResource(R.dimen.entry_materi_padding_8)
                 ),
                 color = MaterialTheme.colorScheme.onPrimary,
                 style = MaterialTheme.typography.labelMedium,
@@ -755,7 +861,9 @@ private fun LabelBagianEntry(
 
         Column(
             modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
+            verticalArrangement = Arrangement.spacedBy(
+                dimensionResource(R.dimen.entry_materi_spacing_4)
+            )
         ) {
             Text(
                 text = judul,

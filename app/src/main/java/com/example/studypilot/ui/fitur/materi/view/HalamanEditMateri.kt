@@ -19,11 +19,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.studypilot.R
 import com.example.studypilot.ui.fitur.materi.viewmodel.EditMateriViewModel
 import com.example.studypilot.ui.komponen.HeaderStudyPilot
 
@@ -37,6 +39,11 @@ fun EditMateriScreen(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     var tampilkanDialogHapus by remember { mutableStateOf(false) }
     val sedangSibuk = state.sedangMenyimpan || state.sedangMenghapus
+
+    val labelCancel = stringResource(R.string.course_list_cancel)
+    val labelDelete = stringResource(R.string.detail_materi_delete_button)
+    val labelSave = stringResource(R.string.profil_save_changes)
+    val labelClose = stringResource(R.string.course_list_close)
 
     LaunchedEffect(state.pesanSukses) {
         if (state.pesanSukses != null) {
@@ -68,25 +75,30 @@ fun EditMateriScreen(
             },
             title = {
                 Text(
-                    text = "Hapus Materi?",
+                    text = stringResource(R.string.detail_materi_delete_title),
                     fontWeight = FontWeight.Bold
                 )
             },
             text = {
-                val namaMateri = state.judul.trim().ifBlank { "materi ini" }
+                val namaMateri = state.judul.trim().ifBlank {
+                    stringResource(R.string.edit_materi_fallback_name)
+                }
                 Text(
-                    text = "Apakah kamu yakin ingin menghapus \"$namaMateri\"? Berkas dan data terkait akan dihapus permanen."
+                    text = stringResource(
+                        R.string.edit_materi_delete_message,
+                        namaMateri
+                    )
                 )
             },
             dismissButton = {
                 OutlinedIconButton(
                     onClick = { tampilkanDialogHapus = false },
                     enabled = !state.sedangMenghapus,
-                    modifier = Modifier.semantics { contentDescription = "Batal" }
+                    modifier = Modifier.semantics { contentDescription = labelCancel }
                 ) {
                     Icon(
                         imageVector = Icons.Default.Close,
-                        contentDescription = "Batal"
+                        contentDescription = labelCancel
                     )
                 }
             },
@@ -97,7 +109,7 @@ fun EditMateriScreen(
                         viewModel.hapusMateri()
                     },
                     enabled = !state.sedangMenghapus,
-                    modifier = Modifier.semantics { contentDescription = "Hapus Materi" },
+                    modifier = Modifier.semantics { contentDescription = labelDelete },
                     colors = IconButtonDefaults.filledIconButtonColors(
                         containerColor = MaterialTheme.colorScheme.error,
                         contentColor = MaterialTheme.colorScheme.onError
@@ -105,7 +117,7 @@ fun EditMateriScreen(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Delete,
-                        contentDescription = "Hapus Materi"
+                        contentDescription = labelDelete
                     )
                 }
             }
@@ -118,11 +130,11 @@ fun EditMateriScreen(
             .background(MaterialTheme.colorScheme.background)
     ) {
         HeaderStudyPilot(
-            judul = "Edit Materi",
-            subjudul = "Perbarui informasi materi pembelajaran",
+            judul = stringResource(R.string.edit_materi_title),
+            subjudul = stringResource(R.string.edit_materi_subtitle),
             onBack = onBack,
             backEnabled = !sedangSibuk,
-            backContentDescription = "Kembali"
+            backContentDescription = stringResource(R.string.action_back)
         )
 
         if (state.sedangMemuat) {
@@ -132,14 +144,16 @@ fun EditMateriScreen(
             ) {
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(14.dp)
+                    verticalArrangement = Arrangement.spacedBy(
+                        dimensionResource(R.dimen.edit_materi_spacing_14)
+                    )
                 ) {
                     CircularProgressIndicator(
                         color = MaterialTheme.colorScheme.primary
                     )
 
                     Text(
-                        text = "Memuat data materi...",
+                        text = stringResource(R.string.edit_materi_loading),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -150,22 +164,31 @@ fun EditMateriScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 20.dp, vertical = 22.dp),
-                verticalArrangement = Arrangement.spacedBy(22.dp)
+                    .padding(
+                        horizontal = dimensionResource(R.dimen.edit_materi_screen_horizontal),
+                        vertical = dimensionResource(R.dimen.edit_materi_screen_vertical)
+                    ),
+                verticalArrangement = Arrangement.spacedBy(
+                    dimensionResource(R.dimen.edit_materi_section_spacing)
+                )
             ) {
                 // Pengantar
                 Column(
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                    verticalArrangement = Arrangement.spacedBy(
+                        dimensionResource(R.dimen.edit_materi_spacing_8)
+                    )
                 ) {
                     Surface(
                         color = MaterialTheme.colorScheme.secondaryContainer,
-                        shape = RoundedCornerShape(50.dp)
+                        shape = RoundedCornerShape(
+                            dimensionResource(R.dimen.edit_materi_radius_50)
+                        )
                     ) {
                         Text(
-                            text = "MANAJEMEN MATERI",
+                            text = stringResource(R.string.edit_materi_eyebrow),
                             modifier = Modifier.padding(
-                                horizontal = 12.dp,
-                                vertical = 6.dp
+                                horizontal = dimensionResource(R.dimen.edit_materi_padding_12),
+                                vertical = dimensionResource(R.dimen.edit_materi_padding_6)
                             ),
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
@@ -174,14 +197,14 @@ fun EditMateriScreen(
                     }
 
                     Text(
-                        text = "Perbarui Materi",
+                        text = stringResource(R.string.edit_materi_heading),
                         style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onBackground
                     )
 
                     Text(
-                        text = "Ubah judul materi agar informasi pembelajaranmu tetap terorganisasi dengan baik.",
+                        text = stringResource(R.string.edit_materi_intro),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -190,37 +213,47 @@ fun EditMateriScreen(
                 // Informasi berkas
                 if (state.namaFile.isNotBlank()) {
                     Column(
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                        verticalArrangement = Arrangement.spacedBy(
+                            dimensionResource(R.dimen.edit_materi_spacing_12)
+                        )
                     ) {
                         LabelBagianEdit(
-                            nomor = "01",
-                            judul = "Berkas Materi",
-                            deskripsi = "Berkas yang saat ini terhubung dengan materi."
+                            nomor = stringResource(R.string.edit_materi_section_file_number),
+                            judul = stringResource(R.string.edit_materi_section_file_title),
+                            deskripsi = stringResource(R.string.edit_materi_section_file_desc)
                         )
 
                         Surface(
                             modifier = Modifier.fillMaxWidth(),
                             color = MaterialTheme.colorScheme.surface,
-                            shape = RoundedCornerShape(18.dp),
+                            shape = RoundedCornerShape(
+                                dimensionResource(R.dimen.edit_materi_radius_18)
+                            ),
                             border = BorderStroke(
-                                1.dp,
+                                dimensionResource(R.dimen.edit_materi_border_thin),
                                 MaterialTheme.colorScheme.outlineVariant
                             )
                         ) {
                             Row(
-                                modifier = Modifier.padding(16.dp),
+                                modifier = Modifier.padding(
+                                    dimensionResource(R.dimen.edit_materi_padding_16)
+                                ),
                                 verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                                horizontalArrangement = Arrangement.spacedBy(
+                                    dimensionResource(R.dimen.edit_materi_spacing_12)
+                                )
                             ) {
                                 Surface(
                                     color = MaterialTheme.colorScheme.secondaryContainer,
-                                    shape = RoundedCornerShape(12.dp)
+                                    shape = RoundedCornerShape(
+                                        dimensionResource(R.dimen.edit_materi_radius_12)
+                                    )
                                 ) {
                                     Text(
-                                        text = "FILE",
+                                        text = stringResource(R.string.edit_materi_file_badge),
                                         modifier = Modifier.padding(
-                                            horizontal = 12.dp,
-                                            vertical = 14.dp
+                                            horizontal = dimensionResource(R.dimen.edit_materi_padding_12),
+                                            vertical = dimensionResource(R.dimen.edit_materi_padding_14)
                                         ),
                                         style = MaterialTheme.typography.labelMedium,
                                         fontWeight = FontWeight.Bold,
@@ -230,10 +263,12 @@ fun EditMateriScreen(
 
                                 Column(
                                     modifier = Modifier.weight(1f),
-                                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                                    verticalArrangement = Arrangement.spacedBy(
+                                        dimensionResource(R.dimen.edit_materi_spacing_4)
+                                    )
                                 ) {
                                     Text(
-                                        text = "Berkas Terlampir",
+                                        text = stringResource(R.string.edit_materi_attached_file),
                                         style = MaterialTheme.typography.labelMedium,
                                         fontWeight = FontWeight.SemiBold,
                                         color = MaterialTheme.colorScheme.primary
@@ -253,29 +288,41 @@ fun EditMateriScreen(
 
                 // Form judul
                 Column(
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                    verticalArrangement = Arrangement.spacedBy(
+                        dimensionResource(R.dimen.edit_materi_spacing_12)
+                    )
                 ) {
                     LabelBagianEdit(
-                        nomor = if (state.namaFile.isNotBlank()) "02" else "01",
-                        judul = "Informasi Materi",
-                        deskripsi = "Perbarui judul materi pembelajaran."
+                        nomor = if (state.namaFile.isNotBlank()) {
+                            stringResource(R.string.edit_materi_section_info_number_alt)
+                        } else {
+                            stringResource(R.string.edit_materi_section_file_number)
+                        },
+                        judul = stringResource(R.string.edit_materi_section_info_title),
+                        deskripsi = stringResource(R.string.edit_materi_section_info_desc)
                     )
 
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
                         color = MaterialTheme.colorScheme.surface,
-                        shape = RoundedCornerShape(18.dp),
+                        shape = RoundedCornerShape(
+                            dimensionResource(R.dimen.edit_materi_radius_18)
+                        ),
                         border = BorderStroke(
-                            1.dp,
+                            dimensionResource(R.dimen.edit_materi_border_thin),
                             MaterialTheme.colorScheme.outlineVariant
                         )
                     ) {
                         Column(
-                            modifier = Modifier.padding(18.dp),
-                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                            modifier = Modifier.padding(
+                                dimensionResource(R.dimen.edit_materi_padding_18)
+                            ),
+                            verticalArrangement = Arrangement.spacedBy(
+                                dimensionResource(R.dimen.edit_materi_spacing_12)
+                            )
                         ) {
                             Text(
-                                text = "Judul Materi",
+                                text = stringResource(R.string.edit_materi_title_label),
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -286,11 +333,13 @@ fun EditMateriScreen(
                                 onValueChange = viewModel::ubahJudul,
                                 modifier = Modifier.fillMaxWidth(),
                                 placeholder = {
-                                    Text("Masukkan judul materi")
+                                    Text(stringResource(R.string.edit_materi_title_placeholder))
                                 },
                                 singleLine = true,
                                 enabled = !sedangSibuk,
-                                shape = RoundedCornerShape(14.dp),
+                                shape = RoundedCornerShape(
+                                    dimensionResource(R.dimen.edit_materi_radius_14)
+                                ),
                                 colors = OutlinedTextFieldDefaults.colors(
                                     focusedBorderColor = MaterialTheme.colorScheme.primary,
                                     unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant
@@ -298,7 +347,7 @@ fun EditMateriScreen(
                             )
 
                             Text(
-                                text = "Gunakan judul yang singkat dan mudah dikenali.",
+                                text = stringResource(R.string.edit_materi_title_helper),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -310,16 +359,20 @@ fun EditMateriScreen(
                 state.pesanError?.let { pesan ->
                     Surface(
                         color = MaterialTheme.colorScheme.errorContainer,
-                        shape = RoundedCornerShape(14.dp),
+                        shape = RoundedCornerShape(
+                            dimensionResource(R.dimen.edit_materi_radius_14)
+                        ),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Row(
                             modifier = Modifier.padding(
-                                horizontal = 14.dp,
-                                vertical = 10.dp
+                                horizontal = dimensionResource(R.dimen.edit_materi_padding_14),
+                                vertical = dimensionResource(R.dimen.edit_materi_padding_10)
                             ),
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            horizontalArrangement = Arrangement.spacedBy(
+                                dimensionResource(R.dimen.edit_materi_spacing_8)
+                            )
                         ) {
                             Text(
                                 text = pesan,
@@ -333,7 +386,7 @@ fun EditMateriScreen(
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Close,
-                                    contentDescription = "Tutup",
+                                    contentDescription = labelClose,
                                     tint = MaterialTheme.colorScheme.onErrorContainer
                                 )
                             }
@@ -343,27 +396,33 @@ fun EditMateriScreen(
 
                 // Tombol simpan & hapus (icon-only)
                 Column(
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                    verticalArrangement = Arrangement.spacedBy(
+                        dimensionResource(R.dimen.edit_materi_spacing_10)
+                    )
                 ) {
                     Button(
                         onClick = viewModel::simpanPerubahan,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(56.dp)
-                            .semantics { contentDescription = "Simpan Perubahan" },
+                            .height(dimensionResource(R.dimen.edit_materi_button_height))
+                            .semantics { contentDescription = labelSave },
                         enabled = !sedangSibuk,
-                        shape = RoundedCornerShape(14.dp)
+                        shape = RoundedCornerShape(
+                            dimensionResource(R.dimen.edit_materi_radius_14)
+                        )
                     ) {
                         if (state.sedangMenyimpan) {
                             CircularProgressIndicator(
-                                modifier = Modifier.size(21.dp),
-                                strokeWidth = 2.dp,
+                                modifier = Modifier.size(
+                                    dimensionResource(R.dimen.edit_materi_loading_size)
+                                ),
+                                strokeWidth = dimensionResource(R.dimen.edit_materi_loading_stroke),
                                 color = MaterialTheme.colorScheme.onPrimary
                             )
                         } else {
                             Icon(
                                 imageVector = Icons.Default.Save,
-                                contentDescription = "Simpan Perubahan"
+                                contentDescription = labelSave
                             )
                         }
                     }
@@ -372,12 +431,14 @@ fun EditMateriScreen(
                         onClick = { tampilkanDialogHapus = true },
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(56.dp)
-                            .semantics { contentDescription = "Hapus Materi" },
+                            .height(dimensionResource(R.dimen.edit_materi_button_height))
+                            .semantics { contentDescription = labelDelete },
                         enabled = !sedangSibuk,
-                        shape = RoundedCornerShape(14.dp),
+                        shape = RoundedCornerShape(
+                            dimensionResource(R.dimen.edit_materi_radius_14)
+                        ),
                         border = BorderStroke(
-                            1.dp,
+                            dimensionResource(R.dimen.edit_materi_border_thin),
                             if (!sedangSibuk) {
                                 MaterialTheme.colorScheme.error
                             } else {
@@ -390,27 +451,33 @@ fun EditMateriScreen(
                     ) {
                         if (state.sedangMenghapus) {
                             CircularProgressIndicator(
-                                modifier = Modifier.size(21.dp),
-                                strokeWidth = 2.dp,
+                                modifier = Modifier.size(
+                                    dimensionResource(R.dimen.edit_materi_loading_size)
+                                ),
+                                strokeWidth = dimensionResource(R.dimen.edit_materi_loading_stroke),
                                 color = MaterialTheme.colorScheme.error
                             )
                         } else {
                             Icon(
                                 imageVector = Icons.Default.Delete,
-                                contentDescription = "Hapus Materi"
+                                contentDescription = labelDelete
                             )
                         }
                     }
 
                     Text(
-                        text = "Pastikan judul materi sudah sesuai sebelum menyimpan. Gunakan tombol hapus jika materi ini tidak lagi diperlukan.",
+                        text = stringResource(R.string.edit_materi_footer_note),
                         modifier = Modifier.fillMaxWidth(),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
 
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(
+                    modifier = Modifier.height(
+                        dimensionResource(R.dimen.edit_materi_padding_8)
+                    )
+                )
             }
         }
     }
@@ -425,17 +492,21 @@ private fun LabelBagianEdit(
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.Top,
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
+        horizontalArrangement = Arrangement.spacedBy(
+            dimensionResource(R.dimen.edit_materi_spacing_12)
+        )
     ) {
         Surface(
             color = MaterialTheme.colorScheme.primary,
-            shape = RoundedCornerShape(11.dp)
+            shape = RoundedCornerShape(
+                dimensionResource(R.dimen.edit_materi_radius_11)
+            )
         ) {
             Text(
                 text = nomor,
                 modifier = Modifier.padding(
-                    horizontal = 11.dp,
-                    vertical = 8.dp
+                    horizontal = dimensionResource(R.dimen.edit_materi_padding_11),
+                    vertical = dimensionResource(R.dimen.edit_materi_padding_8)
                 ),
                 color = MaterialTheme.colorScheme.onPrimary,
                 style = MaterialTheme.typography.labelMedium,
@@ -445,7 +516,9 @@ private fun LabelBagianEdit(
 
         Column(
             modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
+            verticalArrangement = Arrangement.spacedBy(
+                dimensionResource(R.dimen.edit_materi_spacing_4)
+            )
         ) {
             Text(
                 text = judul,

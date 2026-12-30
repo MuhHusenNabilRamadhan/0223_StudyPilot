@@ -16,11 +16,13 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.studypilot.R
 import com.example.studypilot.data.modeldata.EvaluationDto
 import com.example.studypilot.data.modeldata.RecommendationDto
 import com.example.studypilot.ui.fitur.latihan.viewmodel.HasilViewModel
@@ -36,6 +38,8 @@ fun HasilScreen(
     onKembaliKeDashboard: () -> Unit = {}
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val retryLabel = stringResource(R.string.button_retry)
+    val homeLabel = stringResource(R.string.hasil_back_dashboard)
 
     LaunchedEffect(quizId, evaluationId) {
         if (state.evaluation == null && !state.isLoading) {
@@ -57,10 +61,10 @@ fun HasilScreen(
             .background(MaterialTheme.colorScheme.background)
     ) {
         HeaderStudyPilot(
-            judul = "Hasil Evaluasi",
-            subjudul = "Lihat pencapaian dan rekomendasi belajarmu",
+            judul = stringResource(R.string.hasil_title),
+            subjudul = stringResource(R.string.hasil_subtitle),
             onBack = onBack,
-            backContentDescription = "Kembali"
+            backContentDescription = stringResource(R.string.action_back)
         )
 
         when {
@@ -71,13 +75,15 @@ fun HasilScreen(
                 ) {
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(14.dp)
+                        verticalArrangement = Arrangement.spacedBy(
+                            dimensionResource(R.dimen.hasil_spacing_14)
+                        )
                     ) {
                         CircularProgressIndicator(
                             color = MaterialTheme.colorScheme.primary
                         )
                         Text(
-                            text = "Memuat hasil evaluasi...",
+                            text = stringResource(R.string.hasil_loading),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -89,22 +95,28 @@ fun HasilScreen(
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(24.dp),
+                        .padding(dimensionResource(R.dimen.hasil_card_padding_24)),
                     contentAlignment = Alignment.Center
                 ) {
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
                         color = MaterialTheme.colorScheme.surface,
-                        shape = RoundedCornerShape(20.dp),
-                        tonalElevation = 2.dp
+                        shape = RoundedCornerShape(
+                            dimensionResource(R.dimen.hasil_card_radius_20)
+                        ),
+                        tonalElevation = dimensionResource(R.dimen.hasil_elevation_2)
                     ) {
                         Column(
-                            modifier = Modifier.padding(24.dp),
+                            modifier = Modifier.padding(
+                                dimensionResource(R.dimen.hasil_card_padding_24)
+                            ),
                             horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(14.dp)
+                            verticalArrangement = Arrangement.spacedBy(
+                                dimensionResource(R.dimen.hasil_spacing_14)
+                            )
                         ) {
                             Text(
-                                text = "Hasil Belum Tersedia",
+                                text = stringResource(R.string.hasil_error_title),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -129,14 +141,16 @@ fun HasilScreen(
                                         }
                                     }
                                 },
-                                shape = RoundedCornerShape(12.dp),
+                                shape = RoundedCornerShape(
+                                    dimensionResource(R.dimen.hasil_card_radius_12)
+                                ),
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .semantics { contentDescription = "Coba Lagi" }
+                                    .semantics { contentDescription = retryLabel }
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Refresh,
-                                    contentDescription = "Coba Lagi"
+                                    contentDescription = retryLabel
                                 )
                             }
                         }
@@ -150,10 +164,12 @@ fun HasilScreen(
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(
-                        horizontal = 20.dp,
-                        vertical = 20.dp
+                        horizontal = dimensionResource(R.dimen.hasil_screen_padding),
+                        vertical = dimensionResource(R.dimen.hasil_screen_padding)
                     ),
-                    verticalArrangement = Arrangement.spacedBy(18.dp)
+                    verticalArrangement = Arrangement.spacedBy(
+                        dimensionResource(R.dimen.hasil_section_spacing)
+                    )
                 ) {
                     // Skor utama
                     item {
@@ -166,15 +182,21 @@ fun HasilScreen(
                             Surface(
                                 modifier = Modifier.fillMaxWidth(),
                                 color = MaterialTheme.colorScheme.surface,
-                                shape = RoundedCornerShape(18.dp),
-                                tonalElevation = 1.dp
+                                shape = RoundedCornerShape(
+                                    dimensionResource(R.dimen.hasil_card_radius_18)
+                                ),
+                                tonalElevation = dimensionResource(R.dimen.hasil_elevation_1)
                             ) {
                                 Column(
-                                    modifier = Modifier.padding(18.dp),
-                                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                                    modifier = Modifier.padding(
+                                        dimensionResource(R.dimen.hasil_card_padding_18)
+                                    ),
+                                    verticalArrangement = Arrangement.spacedBy(
+                                        dimensionResource(R.dimen.hasil_spacing_10)
+                                    )
                                 ) {
                                     Text(
-                                        text = "Analisis Kemampuan",
+                                        text = stringResource(R.string.hasil_analysis_title),
                                         style = MaterialTheme.typography.titleMedium,
                                         fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.onSurface
@@ -194,17 +216,19 @@ fun HasilScreen(
                     if (evaluasi.learningRecommendations.isNotEmpty()) {
                         item {
                             Column(
-                                verticalArrangement = Arrangement.spacedBy(4.dp)
+                                verticalArrangement = Arrangement.spacedBy(
+                                    dimensionResource(R.dimen.hasil_spacing_4)
+                                )
                             ) {
                                 Text(
-                                    text = "Rekomendasi Belajar",
+                                    text = stringResource(R.string.hasil_recommendation_title),
                                     style = MaterialTheme.typography.titleMedium,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.onBackground
                                 )
 
                                 Text(
-                                    text = "Langkah belajar yang dapat kamu lanjutkan.",
+                                    text = stringResource(R.string.hasil_recommendation_subtitle),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -226,23 +250,33 @@ fun HasilScreen(
 
                     // Tombol kembali ke dashboard (icon-only)
                     item {
-                        Spacer(modifier = Modifier.height(4.dp))
+                        Spacer(
+                            modifier = Modifier.height(
+                                dimensionResource(R.dimen.hasil_spacing_4)
+                            )
+                        )
 
                         Button(
                             onClick = onKembaliKeDashboard,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(54.dp)
-                                .semantics { contentDescription = "Kembali ke Dashboard" },
-                            shape = RoundedCornerShape(14.dp)
+                                .height(dimensionResource(R.dimen.hasil_button_height))
+                                .semantics { contentDescription = homeLabel },
+                            shape = RoundedCornerShape(
+                                dimensionResource(R.dimen.hasil_card_radius_14)
+                            )
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Home,
-                                contentDescription = "Kembali ke Dashboard"
+                                contentDescription = homeLabel
                             )
                         }
 
-                        Spacer(modifier = Modifier.height(12.dp))
+                        Spacer(
+                            modifier = Modifier.height(
+                                dimensionResource(R.dimen.hasil_spacing_12)
+                            )
+                        )
                     }
                 }
             }
@@ -251,16 +285,20 @@ fun HasilScreen(
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(24.dp),
+                        .padding(dimensionResource(R.dimen.hasil_card_padding_24)),
                     contentAlignment = Alignment.Center
                 ) {
                     Surface(
                         color = MaterialTheme.colorScheme.surface,
-                        shape = RoundedCornerShape(18.dp)
+                        shape = RoundedCornerShape(
+                            dimensionResource(R.dimen.hasil_card_radius_18)
+                        )
                     ) {
                         Text(
-                            text = "Data evaluasi tidak tersedia.",
-                            modifier = Modifier.padding(24.dp),
+                            text = stringResource(R.string.hasil_empty),
+                            modifier = Modifier.padding(
+                                dimensionResource(R.dimen.hasil_card_padding_24)
+                            ),
                             style = MaterialTheme.typography.bodyLarge,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -285,14 +323,20 @@ private fun KartuSkorEvaluasi(
     Surface(
         modifier = Modifier.fillMaxWidth(),
         color = MaterialTheme.colorScheme.primaryContainer,
-        shape = RoundedCornerShape(22.dp)
+        shape = RoundedCornerShape(
+            dimensionResource(R.dimen.hasil_card_radius_22)
+        )
     ) {
         Column(
-            modifier = Modifier.padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            modifier = Modifier.padding(
+                dimensionResource(R.dimen.hasil_card_padding_20)
+            ),
+            verticalArrangement = Arrangement.spacedBy(
+                dimensionResource(R.dimen.hasil_spacing_16)
+            )
         ) {
             Text(
-                text = "RINGKASAN HASIL",
+                text = stringResource(R.string.hasil_summary_label),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onPrimaryContainer
@@ -311,10 +355,12 @@ private fun KartuSkorEvaluasi(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column(
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                    verticalArrangement = Arrangement.spacedBy(
+                        dimensionResource(R.dimen.hasil_spacing_4)
+                    )
                 ) {
                     Text(
-                        text = "Skor Akhir",
+                        text = stringResource(R.string.hasil_final_score),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onPrimaryContainer
                     )
@@ -329,13 +375,15 @@ private fun KartuSkorEvaluasi(
 
                 Surface(
                     color = MaterialTheme.colorScheme.primary,
-                    shape = RoundedCornerShape(12.dp)
+                    shape = RoundedCornerShape(
+                        dimensionResource(R.dimen.hasil_card_radius_12)
+                    )
                 ) {
                     Text(
                         text = evaluasi.masteryCategory,
                         modifier = Modifier.padding(
-                            horizontal = 14.dp,
-                            vertical = 10.dp
+                            horizontal = dimensionResource(R.dimen.hasil_badge_horizontal),
+                            vertical = dimensionResource(R.dimen.hasil_badge_vertical)
                         ),
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.Bold,
@@ -345,14 +393,16 @@ private fun KartuSkorEvaluasi(
             }
 
             Column(
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                verticalArrangement = Arrangement.spacedBy(
+                    dimensionResource(R.dimen.hasil_spacing_8)
+                )
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Text(
-                        text = "Progres Penguasaan",
+                        text = stringResource(R.string.hasil_mastery_progress),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onPrimaryContainer
                     )
@@ -369,7 +419,7 @@ private fun KartuSkorEvaluasi(
                     progress = { persentase },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(9.dp),
+                        .height(dimensionResource(R.dimen.hasil_progress_height)),
                     color = MaterialTheme.colorScheme.primary,
                     trackColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.6f)
                 )
@@ -386,17 +436,17 @@ private fun KartuSkorEvaluasi(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 InformasiSkor(
-                    label = "Benar",
+                    label = stringResource(R.string.hasil_correct),
                     value = evaluasi.correctCount.toString()
                 )
 
                 InformasiSkor(
-                    label = "Salah",
+                    label = stringResource(R.string.hasil_wrong),
                     value = evaluasi.wrongCount.toString()
                 )
 
                 InformasiSkor(
-                    label = "Level",
+                    label = stringResource(R.string.hasil_level),
                     value = evaluasi.difficulty
                 )
             }
@@ -404,7 +454,7 @@ private fun KartuSkorEvaluasi(
             evaluasi.nextRecommendedDifficulty?.let { saranLevel ->
                 if (saranLevel.isNotBlank()) {
                     Text(
-                        text = "Saran level berikutnya: $saranLevel",
+                        text = stringResource(R.string.hasil_next_level, saranLevel),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Medium,
                         color = MaterialTheme.colorScheme.onPrimaryContainer
@@ -431,7 +481,9 @@ private fun InformasiSkor(
     value: String
 ) {
     Column(
-        verticalArrangement = Arrangement.spacedBy(4.dp)
+        verticalArrangement = Arrangement.spacedBy(
+            dimensionResource(R.dimen.hasil_spacing_4)
+        )
     ) {
         Text(
             text = label,
@@ -460,12 +512,18 @@ private fun ItemRekomendasiEvaluasi(
             .fillMaxWidth()
             .clickable(onClick = onKlik),
         color = MaterialTheme.colorScheme.surface,
-        shape = RoundedCornerShape(16.dp),
-        tonalElevation = 1.dp
+        shape = RoundedCornerShape(
+            dimensionResource(R.dimen.hasil_card_radius_16)
+        ),
+        tonalElevation = dimensionResource(R.dimen.hasil_elevation_1)
     ) {
         Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            modifier = Modifier.padding(
+                dimensionResource(R.dimen.hasil_card_padding_16)
+            ),
+            verticalArrangement = Arrangement.spacedBy(
+                dimensionResource(R.dimen.hasil_spacing_8)
+            )
         ) {
             Text(
                 text = rekomendasi.title,
@@ -485,7 +543,7 @@ private fun ItemRekomendasiEvaluasi(
             rekomendasi.reason?.let { alasan ->
                 if (alasan.isNotBlank()) {
                     Text(
-                        text = "Alasan: $alasan",
+                        text = stringResource(R.string.hasil_reason, alasan),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.primary
                     )
@@ -499,7 +557,7 @@ private fun ItemRekomendasiEvaluasi(
             ) {
                 Text(
                     text = rekomendasi.suggestedDifficulty?.let {
-                        "Saran level: $it"
+                        stringResource(R.string.hasil_suggested_level, it)
                     } ?: "",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -508,7 +566,7 @@ private fun ItemRekomendasiEvaluasi(
                 IconButton(onClick = onKlik) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                        contentDescription = "Lanjut",
+                        contentDescription = stringResource(R.string.hasil_next),
                         tint = MaterialTheme.colorScheme.primary
                     )
                 }

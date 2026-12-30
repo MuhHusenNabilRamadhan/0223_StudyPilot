@@ -33,7 +33,6 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -92,14 +91,14 @@ fun DashboardScreen(
             },
             title = {
                 Text(
-                    text = "Konfirmasi Logout",
+                    text = stringResource(R.string.dashboard_logout_title),
                     color = NavyPrimary,
                     fontWeight = FontWeight.Bold
                 )
             },
             text = {
                 Text(
-                    text = "Apakah Anda yakin ingin keluar dari akun StudyPilot?",
+                    text = stringResource(R.string.dashboard_logout_message),
                     color = TextSecondaryGray
                 )
             },
@@ -109,7 +108,7 @@ fun DashboardScreen(
                 ) {
                     Icon(
                         imageVector = Icons.Outlined.Close,
-                        contentDescription = "Batal",
+                        contentDescription = stringResource(R.string.dashboard_logout_cancel),
                         tint = TextSecondaryGray
                     )
                 }
@@ -127,7 +126,7 @@ fun DashboardScreen(
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.Logout,
-                        contentDescription = "Keluar"
+                        contentDescription = stringResource(R.string.dashboard_logout_confirm)
                     )
                 }
             }
@@ -146,15 +145,17 @@ fun DashboardScreen(
             leading = {
                 Box(
                     modifier = Modifier
-                        .size(42.dp)
+                        .size(dimensionResource(R.dimen.dashboard_logo_size))
                         .background(
                             color = NavyPrimary,
-                            shape = RoundedCornerShape(12.dp)
+                            shape = RoundedCornerShape(
+                                dimensionResource(R.dimen.dashboard_logo_radius)
+                            )
                         ),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "S",
+                        text = stringResource(R.string.dashboard_logo_initial),
                         color = PureWhite,
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold
@@ -165,7 +166,7 @@ fun DashboardScreen(
                 IconButton(onClick = { tampilkanDialogLogout = true }) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.Logout,
-                        contentDescription = "Keluar akun",
+                        contentDescription = stringResource(R.string.dashboard_logout_cd),
                         tint = NavyPrimary
                     )
                 }
@@ -190,17 +191,11 @@ fun DashboardScreen(
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(
-                        horizontal = dimensionResource(
-                            R.dimen.dashboard_screen_horizontal
-                        ),
-                        vertical = dimensionResource(
-                            R.dimen.dashboard_screen_vertical
-                        )
+                        horizontal = dimensionResource(R.dimen.dashboard_screen_horizontal),
+                        vertical = dimensionResource(R.dimen.dashboard_screen_vertical)
                     ),
                     verticalArrangement = Arrangement.spacedBy(
-                        dimensionResource(
-                            R.dimen.dashboard_section_spacing
-                        )
+                        dimensionResource(R.dimen.dashboard_section_spacing)
                     )
                 ) {
                     if (currentState.sedangRefresh) {
@@ -222,7 +217,9 @@ fun DashboardScreen(
                             ) {
                                 Text(
                                     text = pesan,
-                                    modifier = Modifier.padding(12.dp),
+                                    modifier = Modifier.padding(
+                                        dimensionResource(R.dimen.dashboard_error_card_padding)
+                                    ),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onErrorContainer
                                 )
@@ -284,12 +281,8 @@ fun DashboardScreen(
                     if (data.recommendations.isNotEmpty()) {
                         item {
                             JudulBagian(
-                                judul = stringResource(
-                                    R.string.dashboard_recommendation
-                                ),
-                                keterangan = stringResource(
-                                    R.string.dashboard_ui_recommendation_description
-                                )
+                                judul = stringResource(R.string.dashboard_recommendation),
+                                keterangan = stringResource(R.string.dashboard_ui_recommendation_description)
                             )
                         }
 
@@ -306,12 +299,8 @@ fun DashboardScreen(
                     if (data.topicMasterySummary.isNotEmpty()) {
                         item {
                             JudulBagian(
-                                judul = stringResource(
-                                    R.string.dashboard_mastery
-                                ),
-                                keterangan = stringResource(
-                                    R.string.dashboard_ui_mastery_description
-                                )
+                                judul = stringResource(R.string.dashboard_mastery),
+                                keterangan = stringResource(R.string.dashboard_ui_mastery_description)
                             )
                         }
 
@@ -323,9 +312,7 @@ fun DashboardScreen(
                     item {
                         Spacer(
                             modifier = Modifier.height(
-                                dimensionResource(
-                                    R.dimen.dashboard_bottom_spacing
-                                )
+                                dimensionResource(R.dimen.dashboard_bottom_spacing)
                             )
                         )
                     }
@@ -356,17 +343,13 @@ private fun KartuRingkasanBelajar(
             containerColor = NavyPrimary
         ),
         elevation = CardDefaults.cardElevation(
-            defaultElevation = dimensionResource(
-                R.dimen.dashboard_card_elevation
-            )
+            defaultElevation = dimensionResource(R.dimen.dashboard_card_elevation)
         )
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(
-                    dimensionResource(R.dimen.dashboard_progress_padding)
-                ),
+                .padding(dimensionResource(R.dimen.dashboard_progress_padding)),
             verticalArrangement = Arrangement.spacedBy(
                 dimensionResource(R.dimen.dashboard_card_content_spacing)
             )
@@ -378,17 +361,19 @@ private fun KartuRingkasanBelajar(
             ) {
                 Column(
                     modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                    verticalArrangement = Arrangement.spacedBy(
+                        dimensionResource(R.dimen.dashboard_title_small_spacing)
+                    )
                 ) {
                     Text(
-                        text = "Evaluasi & Rekomendasi",
+                        text = stringResource(R.string.dashboard_summary_title),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = PureWhite
                     )
 
                     Text(
-                        text = "Ringkasan hasil belajar terbaru kamu",
+                        text = stringResource(R.string.dashboard_summary_subtitle),
                         style = MaterialTheme.typography.bodySmall,
                         color = PureWhite.copy(alpha = 0.75f)
                     )
@@ -396,13 +381,15 @@ private fun KartuRingkasanBelajar(
 
                 Surface(
                     color = PureWhite.copy(alpha = 0.14f),
-                    shape = RoundedCornerShape(50.dp)
+                    shape = RoundedCornerShape(
+                        dimensionResource(R.dimen.dashboard_badge_radius)
+                    )
                 ) {
                     Text(
-                        text = "${persentase.toInt()}% progres",
+                        text = stringResource(R.string.dashboard_progress_badge, persentase.toInt()),
                         modifier = Modifier.padding(
-                            horizontal = 10.dp,
-                            vertical = 5.dp
+                            horizontal = dimensionResource(R.dimen.dashboard_badge_horizontal),
+                            vertical = dimensionResource(R.dimen.dashboard_badge_vertical)
                         ),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.SemiBold,
@@ -414,7 +401,7 @@ private fun KartuRingkasanBelajar(
             // Blok Evaluasi Terakhir
             val evaluasiModifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(14.dp))
+                .clip(RoundedCornerShape(dimensionResource(R.dimen.dashboard_block_radius)))
                 .background(PureWhite.copy(alpha = 0.10f))
                 .then(
                     if (evaluasiTerakhir != null) {
@@ -425,19 +412,23 @@ private fun KartuRingkasanBelajar(
                         Modifier
                     }
                 )
-                .padding(14.dp)
+                .padding(dimensionResource(R.dimen.dashboard_block_padding))
 
             Row(
                 modifier = evaluasiModifier,
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                horizontalArrangement = Arrangement.spacedBy(
+                    dimensionResource(R.dimen.dashboard_block_spacing)
+                )
             ) {
                 Box(
                     modifier = Modifier
-                        .size(38.dp)
+                        .size(dimensionResource(R.dimen.dashboard_block_icon_size))
                         .background(
                             color = PureWhite.copy(alpha = 0.16f),
-                            shape = RoundedCornerShape(10.dp)
+                            shape = RoundedCornerShape(
+                                dimensionResource(R.dimen.dashboard_block_icon_radius)
+                            )
                         ),
                     contentAlignment = Alignment.Center
                 ) {
@@ -450,7 +441,9 @@ private fun KartuRingkasanBelajar(
 
                 Column(
                     modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                    verticalArrangement = Arrangement.spacedBy(
+                        dimensionResource(R.dimen.dashboard_title_small_spacing)
+                    )
                 ) {
                     Text(
                         text = stringResource(R.string.dashboard_ui_latest_evaluation),
@@ -478,14 +471,14 @@ private fun KartuRingkasanBelajar(
                         )
                     } else {
                         Text(
-                            text = "Belum ada evaluasi",
+                            text = stringResource(R.string.dashboard_no_evaluation_title),
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.SemiBold,
                             color = PureWhite
                         )
 
                         Text(
-                            text = "Kerjakan latihan atau quiz untuk melihat skor.",
+                            text = stringResource(R.string.dashboard_no_evaluation_subtitle),
                             style = MaterialTheme.typography.labelSmall,
                             color = PureWhite.copy(alpha = 0.75f),
                             maxLines = 2,
@@ -504,11 +497,11 @@ private fun KartuRingkasanBelajar(
                         )
                         Icon(
                             imageVector = Icons.AutoMirrored.Outlined.ArrowForward,
-                            contentDescription = stringResource(
-                                R.string.dashboard_ui_view_result
-                            ),
+                            contentDescription = stringResource(R.string.dashboard_ui_view_result),
                             tint = PureWhite.copy(alpha = 0.85f),
-                            modifier = Modifier.size(16.dp)
+                            modifier = Modifier.size(
+                                dimensionResource(R.dimen.dashboard_arrow_small)
+                            )
                         )
                     }
                 }
@@ -517,7 +510,7 @@ private fun KartuRingkasanBelajar(
             // Blok Rekomendasi Utama
             val rekomendasiModifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(14.dp))
+                .clip(RoundedCornerShape(dimensionResource(R.dimen.dashboard_block_radius)))
                 .background(PureWhite.copy(alpha = 0.10f))
                 .then(
                     if (rekomendasiUtama != null) {
@@ -528,19 +521,23 @@ private fun KartuRingkasanBelajar(
                         Modifier
                     }
                 )
-                .padding(14.dp)
+                .padding(dimensionResource(R.dimen.dashboard_block_padding))
 
             Row(
                 modifier = rekomendasiModifier,
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                horizontalArrangement = Arrangement.spacedBy(
+                    dimensionResource(R.dimen.dashboard_block_spacing)
+                )
             ) {
                 Box(
                     modifier = Modifier
-                        .size(38.dp)
+                        .size(dimensionResource(R.dimen.dashboard_block_icon_size))
                         .background(
                             color = PureWhite.copy(alpha = 0.16f),
-                            shape = RoundedCornerShape(10.dp)
+                            shape = RoundedCornerShape(
+                                dimensionResource(R.dimen.dashboard_block_icon_radius)
+                            )
                         ),
                     contentAlignment = Alignment.Center
                 ) {
@@ -553,7 +550,9 @@ private fun KartuRingkasanBelajar(
 
                 Column(
                     modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                    verticalArrangement = Arrangement.spacedBy(
+                        dimensionResource(R.dimen.dashboard_title_small_spacing)
+                    )
                 ) {
                     Text(
                         text = stringResource(R.string.dashboard_recommendation),
@@ -587,14 +586,14 @@ private fun KartuRingkasanBelajar(
                         }
                     } else {
                         Text(
-                            text = "Belum ada rekomendasi",
+                            text = stringResource(R.string.dashboard_no_recommendation_title),
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.SemiBold,
                             color = PureWhite
                         )
 
                         Text(
-                            text = "Rekomendasi muncul setelah ada hasil evaluasi.",
+                            text = stringResource(R.string.dashboard_no_recommendation_subtitle),
                             style = MaterialTheme.typography.labelSmall,
                             color = PureWhite.copy(alpha = 0.75f),
                             maxLines = 2,
@@ -606,9 +605,7 @@ private fun KartuRingkasanBelajar(
                 if (rekomendasiUtama != null) {
                     Icon(
                         imageVector = Icons.Outlined.PlayArrow,
-                        contentDescription = stringResource(
-                            R.string.dashboard_ui_start_recommendation
-                        ),
+                        contentDescription = stringResource(R.string.dashboard_ui_start_recommendation),
                         tint = AccentYellow
                     )
                 }
@@ -632,12 +629,8 @@ private fun KartuRingkasanBelajar(
 
                 Box(
                     modifier = Modifier
-                        .width(1.dp)
-                        .height(
-                            dimensionResource(
-                                R.dimen.dashboard_stat_divider_height
-                            )
-                        )
+                        .width(dimensionResource(R.dimen.dashboard_stat_divider_width))
+                        .height(dimensionResource(R.dimen.dashboard_stat_divider_height))
                         .background(PureWhite.copy(alpha = 0.3f))
                 )
 
@@ -649,19 +642,15 @@ private fun KartuRingkasanBelajar(
 
                 Box(
                     modifier = Modifier
-                        .width(1.dp)
-                        .height(
-                            dimensionResource(
-                                R.dimen.dashboard_stat_divider_height
-                            )
-                        )
+                        .width(dimensionResource(R.dimen.dashboard_stat_divider_width))
+                        .height(dimensionResource(R.dimen.dashboard_stat_divider_height))
                         .background(PureWhite.copy(alpha = 0.3f))
                 )
 
                 ItemStatistik(
                     modifier = Modifier.weight(1f),
                     angka = "${persentase.toInt()}%",
-                    label = "Progres"
+                    label = stringResource(R.string.dashboard_stat_progress)
                 )
             }
         }
@@ -677,7 +666,9 @@ private fun ItemStatistik(
     Column(
         modifier = modifier,
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(2.dp)
+        verticalArrangement = Arrangement.spacedBy(
+            dimensionResource(R.dimen.dashboard_title_small_spacing)
+        )
     ) {
         Text(
             text = angka,
@@ -709,21 +700,19 @@ private fun BagianAksesCepat(
     ) {
         JudulBagian(
             judul = stringResource(R.string.dashboard_quick_access),
-            keterangan = "Pintasan cepat untuk menambah materi atau bertanya ke AI."
+            keterangan = stringResource(R.string.dashboard_quick_access_desc)
         )
 
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(
-                dimensionResource(
-                    R.dimen.dashboard_quick_card_spacing
-                )
+                dimensionResource(R.dimen.dashboard_quick_card_spacing)
             )
         ) {
             KartuAksesCepat(
                 modifier = Modifier.weight(1f),
                 icon = Icons.Outlined.Description,
-                judul = "Tambah Materi",
+                judul = stringResource(R.string.dashboard_quick_add_material),
                 warna = MediumBlueSecondary,
                 onClick = onTambahMateri
             )
@@ -731,7 +720,7 @@ private fun BagianAksesCepat(
             KartuAksesCepat(
                 modifier = Modifier.weight(1f),
                 icon = Icons.Outlined.AutoAwesome,
-                judul = "StudyPilot AI",
+                judul = stringResource(R.string.dashboard_quick_ai),
                 warna = SuccessGreen,
                 onClick = onKeAI
             )
@@ -749,9 +738,7 @@ private fun KartuAksesCepat(
 ) {
     Card(
         modifier = modifier
-            .height(
-                dimensionResource(R.dimen.dashboard_quick_card_height)
-            )
+            .height(dimensionResource(R.dimen.dashboard_quick_card_height))
             .clickable(onClick = onClick),
         shape = RoundedCornerShape(
             dimensionResource(R.dimen.dashboard_quick_card_radius)
@@ -760,35 +747,23 @@ private fun KartuAksesCepat(
             containerColor = MaterialTheme.colorScheme.surface
         ),
         elevation = CardDefaults.cardElevation(
-            defaultElevation = dimensionResource(
-                R.dimen.dashboard_card_elevation
-            )
+            defaultElevation = dimensionResource(R.dimen.dashboard_card_elevation)
         )
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(
-                    dimensionResource(
-                        R.dimen.dashboard_quick_card_padding
-                    )
-                ),
+                .padding(dimensionResource(R.dimen.dashboard_quick_card_padding)),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
             Box(
                 modifier = Modifier
-                    .size(
-                        dimensionResource(
-                            R.dimen.dashboard_quick_icon_size
-                        )
-                    )
+                    .size(dimensionResource(R.dimen.dashboard_quick_icon_size))
                     .background(
                         color = warna.copy(alpha = 0.1f),
                         shape = RoundedCornerShape(
-                            dimensionResource(
-                                R.dimen.dashboard_quick_icon_radius
-                            )
+                            dimensionResource(R.dimen.dashboard_quick_icon_radius)
                         )
                     ),
                 contentAlignment = Alignment.Center
@@ -802,9 +777,7 @@ private fun KartuAksesCepat(
 
             Spacer(
                 modifier = Modifier.height(
-                    dimensionResource(
-                        R.dimen.dashboard_quick_text_spacing
-                    )
+                    dimensionResource(R.dimen.dashboard_quick_text_spacing)
                 )
             )
 
@@ -857,50 +830,36 @@ private fun KartuTerakhirDipelajari(
             .fillMaxWidth()
             .clickable(onClick = onBukaMateri),
         shape = RoundedCornerShape(
-            dimensionResource(
-                R.dimen.dashboard_content_card_radius
-            )
+            dimensionResource(R.dimen.dashboard_content_card_radius)
         ),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surface
         ),
         elevation = CardDefaults.cardElevation(
-            defaultElevation = dimensionResource(
-                R.dimen.dashboard_card_elevation
-            )
+            defaultElevation = dimensionResource(R.dimen.dashboard_card_elevation)
         )
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(
-                    dimensionResource(
-                        R.dimen.dashboard_content_card_padding
-                    )
-                ),
+                .padding(dimensionResource(R.dimen.dashboard_content_card_padding)),
             verticalArrangement = Arrangement.spacedBy(
-                dimensionResource(
-                    R.dimen.dashboard_card_content_spacing
-                )
+                dimensionResource(R.dimen.dashboard_card_content_spacing)
             )
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(
+                    dimensionResource(R.dimen.dashboard_item_row_spacing)
+                )
             ) {
                 Box(
                     modifier = Modifier
-                        .size(
-                            dimensionResource(
-                                R.dimen.dashboard_content_icon_size
-                            )
-                        )
+                        .size(dimensionResource(R.dimen.dashboard_content_icon_size))
                         .background(
                             SurfaceLightBlue,
                             RoundedCornerShape(
-                                dimensionResource(
-                                    R.dimen.dashboard_content_icon_radius
-                                )
+                                dimensionResource(R.dimen.dashboard_content_icon_radius)
                             )
                         ),
                     contentAlignment = Alignment.Center
@@ -959,9 +918,7 @@ private fun KartuTerakhirDipelajari(
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Outlined.ArrowForward,
-                        contentDescription = stringResource(
-                            R.string.dashboard_continue_learning
-                        )
+                        contentDescription = stringResource(R.string.dashboard_continue_learning)
                     )
                 }
             }
@@ -978,43 +935,31 @@ private fun KartuRecentMateriKosong(
             .fillMaxWidth()
             .clickable(onClick = onKeMataKuliah),
         shape = RoundedCornerShape(
-            dimensionResource(
-                R.dimen.dashboard_content_card_radius
-            )
+            dimensionResource(R.dimen.dashboard_content_card_radius)
         ),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surface
         ),
         elevation = CardDefaults.cardElevation(
-            defaultElevation = dimensionResource(
-                R.dimen.dashboard_card_elevation
-            )
+            defaultElevation = dimensionResource(R.dimen.dashboard_card_elevation)
         )
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(
-                    dimensionResource(
-                        R.dimen.dashboard_content_card_padding
-                    )
-                ),
+                .padding(dimensionResource(R.dimen.dashboard_content_card_padding)),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+            horizontalArrangement = Arrangement.spacedBy(
+                dimensionResource(R.dimen.dashboard_block_spacing)
+            )
         ) {
             Box(
                 modifier = Modifier
-                    .size(
-                        dimensionResource(
-                            R.dimen.dashboard_content_icon_size
-                        )
-                    )
+                    .size(dimensionResource(R.dimen.dashboard_content_icon_size))
                     .background(
                         SurfaceLightBlue,
                         RoundedCornerShape(
-                            dimensionResource(
-                                R.dimen.dashboard_content_icon_radius
-                            )
+                            dimensionResource(R.dimen.dashboard_content_icon_radius)
                         )
                     ),
                 contentAlignment = Alignment.Center
@@ -1028,16 +973,18 @@ private fun KartuRecentMateriKosong(
 
             Column(
                 modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(2.dp)
+                verticalArrangement = Arrangement.spacedBy(
+                    dimensionResource(R.dimen.dashboard_title_small_spacing)
+                )
             ) {
                 Text(
-                    text = "Belum ada materi terbaru",
+                    text = stringResource(R.string.dashboard_recent_empty_title),
                     style = MaterialTheme.typography.titleSmall,
                     color = NavyPrimary,
                     fontWeight = FontWeight.SemiBold
                 )
                 Text(
-                    text = "Buka halaman Materi untuk mulai belajar.",
+                    text = stringResource(R.string.dashboard_recent_empty_subtitle),
                     style = MaterialTheme.typography.bodySmall,
                     color = TextSecondaryGray
                 )
@@ -1066,29 +1013,21 @@ private fun ItemPenguasaanTopik(
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(
-            dimensionResource(
-                R.dimen.dashboard_content_card_radius
-            )
+            dimensionResource(R.dimen.dashboard_content_card_radius)
         ),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surface
         ),
         elevation = CardDefaults.cardElevation(
-            defaultElevation = dimensionResource(
-                R.dimen.dashboard_card_elevation
-            )
+            defaultElevation = dimensionResource(R.dimen.dashboard_card_elevation)
         )
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(
-                    dimensionResource(R.dimen.dashboard_topic_padding)
-                ),
+                .padding(dimensionResource(R.dimen.dashboard_topic_padding)),
             verticalArrangement = Arrangement.spacedBy(
-                dimensionResource(
-                    R.dimen.dashboard_card_content_spacing
-                )
+                dimensionResource(R.dimen.dashboard_card_content_spacing)
             )
         ) {
             Row(
@@ -1098,7 +1037,9 @@ private fun ItemPenguasaanTopik(
             ) {
                 Column(
                     modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(3.dp)
+                    verticalArrangement = Arrangement.spacedBy(
+                        dimensionResource(R.dimen.dashboard_topic_title_spacing)
+                    )
                 ) {
                     Text(
                         text = topik.topicTitle,
@@ -1131,11 +1072,7 @@ private fun ItemPenguasaanTopik(
                 },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(
-                        dimensionResource(
-                            R.dimen.dashboard_topic_progress_height
-                        )
-                    ),
+                    .height(dimensionResource(R.dimen.dashboard_topic_progress_height)),
                 color = MediumBlueSecondary,
                 trackColor = SurfaceLightBlue
             )
@@ -1159,44 +1096,32 @@ private fun ItemRekomendasi(
             .fillMaxWidth()
             .clickable(onClick = onKlik),
         shape = RoundedCornerShape(
-            dimensionResource(
-                R.dimen.dashboard_content_card_radius
-            )
+            dimensionResource(R.dimen.dashboard_content_card_radius)
         ),
         colors = CardDefaults.cardColors(
             containerColor = SuccessSurface
         ),
         elevation = CardDefaults.cardElevation(
-            defaultElevation = dimensionResource(
-                R.dimen.dashboard_card_elevation
-            )
+            defaultElevation = dimensionResource(R.dimen.dashboard_card_elevation)
         )
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(
-                    dimensionResource(
-                        R.dimen.dashboard_content_card_padding
-                    )
-                ),
+                .padding(dimensionResource(R.dimen.dashboard_content_card_padding)),
             verticalArrangement = Arrangement.spacedBy(
-                dimensionResource(
-                    R.dimen.dashboard_card_content_spacing
-                )
+                dimensionResource(R.dimen.dashboard_card_content_spacing)
             )
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(
+                    dimensionResource(R.dimen.dashboard_item_row_spacing)
+                )
             ) {
                 Box(
                     modifier = Modifier
-                        .size(
-                            dimensionResource(
-                                R.dimen.dashboard_content_icon_size
-                            )
-                        )
+                        .size(dimensionResource(R.dimen.dashboard_content_icon_size))
                         .background(
                             PureWhite.copy(alpha = 0.8f),
                             CircleShape
@@ -1259,9 +1184,7 @@ private fun ItemRekomendasi(
                 ) {
                     Icon(
                         imageVector = Icons.Outlined.PlayArrow,
-                        contentDescription = stringResource(
-                            R.string.dashboard_ui_start_recommendation
-                        )
+                        contentDescription = stringResource(R.string.dashboard_ui_start_recommendation)
                     )
                 }
             }
@@ -1300,16 +1223,12 @@ private fun DashboardError(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .padding(
-                dimensionResource(R.dimen.dashboard_error_padding)
-            ),
+            .padding(dimensionResource(R.dimen.dashboard_error_padding)),
         contentAlignment = Alignment.Center
     ) {
         Card(
             shape = RoundedCornerShape(
-                dimensionResource(
-                    R.dimen.dashboard_content_card_radius
-                )
+                dimensionResource(R.dimen.dashboard_content_card_radius)
             ),
             colors = CardDefaults.cardColors(
                 containerColor = MaterialTheme.colorScheme.surface
@@ -1318,22 +1237,14 @@ private fun DashboardError(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(
-                        dimensionResource(
-                            R.dimen.dashboard_content_card_padding
-                        )
-                    ),
+                    .padding(dimensionResource(R.dimen.dashboard_content_card_padding)),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(
-                    dimensionResource(
-                        R.dimen.dashboard_loading_spacing
-                    )
+                    dimensionResource(R.dimen.dashboard_loading_spacing)
                 )
             ) {
                 Text(
-                    text = stringResource(
-                        R.string.dashboard_ui_error_title
-                    ),
+                    text = stringResource(R.string.dashboard_ui_error_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.error

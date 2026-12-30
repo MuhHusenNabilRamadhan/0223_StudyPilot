@@ -1,5 +1,6 @@
 package com.example.studypilot.ui.fitur.materi.view
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -22,7 +23,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.studypilot.R
 import com.example.studypilot.ui.fitur.materi.viewmodel.FormTopikViewModel
@@ -77,7 +77,9 @@ fun FormTopikScreen(
             ) {
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                    verticalArrangement = Arrangement.spacedBy(
+                        dimensionResource(R.dimen.topic_form_spacing_12)
+                    )
                 ) {
                     CircularProgressIndicator()
                     Text(
@@ -102,7 +104,9 @@ fun FormTopikScreen(
             ) {
                 // Informasi form
                 Column(
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                    verticalArrangement = Arrangement.spacedBy(
+                        dimensionResource(R.dimen.topic_form_spacing_6)
+                    )
                 ) {
                     Text(
                         text = stringResource(R.string.topic_form_heading),
@@ -124,21 +128,25 @@ fun FormTopikScreen(
                         dimensionResource(R.dimen.topic_form_card_radius)
                     ),
                     color = MaterialTheme.colorScheme.surface,
-                    border = androidx.compose.foundation.BorderStroke(
-                        1.dp,
+                    border = BorderStroke(
+                        dimensionResource(R.dimen.topic_form_border_thin),
                         MaterialTheme.colorScheme.outlineVariant
                     ),
-                    shadowElevation = 1.dp
+                    shadowElevation = dimensionResource(R.dimen.topic_form_elevation_1)
                 ) {
                     Column(
                         modifier = Modifier.padding(
                             dimensionResource(R.dimen.topic_form_card_padding)
                         ),
-                        verticalArrangement = Arrangement.spacedBy(18.dp)
+                        verticalArrangement = Arrangement.spacedBy(
+                            dimensionResource(R.dimen.topic_form_spacing_18)
+                        )
                     ) {
                         // Pilihan Mata Kuliah
                         Column(
-                            verticalArrangement = Arrangement.spacedBy(7.dp)
+                            verticalArrangement = Arrangement.spacedBy(
+                                dimensionResource(R.dimen.topic_form_spacing_7)
+                            )
                         ) {
                             Text(
                                 text = stringResource(R.string.topic_form_course_label),
@@ -190,7 +198,9 @@ fun FormTopikScreen(
                                     singleLine = true,
                                     enabled = !state.menyimpan &&
                                             state.daftarMataKuliah.isNotEmpty(),
-                                    shape = RoundedCornerShape(14.dp)
+                                    shape = RoundedCornerShape(
+                                        dimensionResource(R.dimen.topic_form_radius_14)
+                                    )
                                 )
 
                                 if (!state.menyimpan &&
@@ -240,7 +250,9 @@ fun FormTopikScreen(
 
                         // Nama Topik
                         Column(
-                            verticalArrangement = Arrangement.spacedBy(7.dp)
+                            verticalArrangement = Arrangement.spacedBy(
+                                dimensionResource(R.dimen.topic_form_spacing_7)
+                            )
                         ) {
                             Text(
                                 text = stringResource(R.string.topic_form_name_label),
@@ -263,13 +275,17 @@ fun FormTopikScreen(
                                 },
                                 singleLine = true,
                                 enabled = !state.menyimpan,
-                                shape = RoundedCornerShape(14.dp)
+                                shape = RoundedCornerShape(
+                                    dimensionResource(R.dimen.topic_form_radius_14)
+                                )
                             )
                         }
 
                         // Nomor Pertemuan
                         Column(
-                            verticalArrangement = Arrangement.spacedBy(7.dp)
+                            verticalArrangement = Arrangement.spacedBy(
+                                dimensionResource(R.dimen.topic_form_spacing_7)
+                            )
                         ) {
                             Text(
                                 text = stringResource(R.string.topic_form_meeting_label),
@@ -295,13 +311,17 @@ fun FormTopikScreen(
                                 keyboardOptions = KeyboardOptions(
                                     keyboardType = KeyboardType.Number
                                 ),
-                                shape = RoundedCornerShape(14.dp)
+                                shape = RoundedCornerShape(
+                                    dimensionResource(R.dimen.topic_form_radius_14)
+                                )
                             )
                         }
 
                         // Deskripsi
                         Column(
-                            verticalArrangement = Arrangement.spacedBy(7.dp)
+                            verticalArrangement = Arrangement.spacedBy(
+                                dimensionResource(R.dimen.topic_form_spacing_7)
+                            )
                         ) {
                             Text(
                                 text = stringResource(R.string.topic_form_description_label),
@@ -325,7 +345,9 @@ fun FormTopikScreen(
                                 minLines = 3,
                                 maxLines = 5,
                                 enabled = !state.menyimpan,
-                                shape = RoundedCornerShape(14.dp)
+                                shape = RoundedCornerShape(
+                                    dimensionResource(R.dimen.topic_form_radius_14)
+                                )
                             )
                         }
 
@@ -333,12 +355,18 @@ fun FormTopikScreen(
                         state.pesanGalat?.let { pesan ->
                             Surface(
                                 color = MaterialTheme.colorScheme.errorContainer,
-                                shape = RoundedCornerShape(12.dp),
+                                shape = RoundedCornerShape(
+                                    dimensionResource(R.dimen.topic_form_radius_12)
+                                ),
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Row(
-                                    modifier = Modifier.padding(12.dp),
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    modifier = Modifier.padding(
+                                        dimensionResource(R.dimen.topic_form_padding_12)
+                                    ),
+                                    horizontalArrangement = Arrangement.spacedBy(
+                                        dimensionResource(R.dimen.topic_form_spacing_8)
+                                    ),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Text(
@@ -369,12 +397,16 @@ fun FormTopikScreen(
                                 .height(dimensionResource(R.dimen.topic_form_button_height))
                                 .semantics { contentDescription = labelSave },
                             enabled = !state.menyimpan,
-                            shape = RoundedCornerShape(14.dp)
+                            shape = RoundedCornerShape(
+                                dimensionResource(R.dimen.topic_form_radius_14)
+                            )
                         ) {
                             if (state.menyimpan) {
                                 CircularProgressIndicator(
-                                    modifier = Modifier.size(20.dp),
-                                    strokeWidth = 2.dp,
+                                    modifier = Modifier.size(
+                                        dimensionResource(R.dimen.topic_form_loading_size)
+                                    ),
+                                    strokeWidth = dimensionResource(R.dimen.topic_form_loading_stroke),
                                     color = MaterialTheme.colorScheme.onPrimary
                                 )
                             } else {

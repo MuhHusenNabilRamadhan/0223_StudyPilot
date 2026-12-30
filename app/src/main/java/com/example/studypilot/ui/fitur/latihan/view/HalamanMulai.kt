@@ -13,9 +13,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.studypilot.R
 import com.example.studypilot.ui.fitur.latihan.viewmodel.JenisLatihan
 import com.example.studypilot.ui.fitur.latihan.viewmodel.MulaiViewModel
 import com.example.studypilot.ui.komponen.HeaderStudyPilot
@@ -51,31 +53,40 @@ fun MulaiScreen(
             .background(MaterialTheme.colorScheme.background)
     ) {
         HeaderStudyPilot(
-            judul = "Mulai Latihan",
-            subjudul = "Pilih cara belajar yang sesuai",
+            judul = stringResource(R.string.mulai_title),
+            subjudul = stringResource(R.string.mulai_subtitle),
             onBack = onBack,
-            backContentDescription = "Kembali"
+            backContentDescription = stringResource(R.string.action_back)
         )
 
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp, vertical = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(22.dp)
+                .padding(
+                    horizontal = dimensionResource(R.dimen.mulai_screen_horizontal),
+                    vertical = dimensionResource(R.dimen.mulai_screen_vertical)
+                ),
+            verticalArrangement = Arrangement.spacedBy(
+                dimensionResource(R.dimen.mulai_section_spacing)
+            )
         ) {
             Column(
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                verticalArrangement = Arrangement.spacedBy(
+                    dimensionResource(R.dimen.mulai_spacing_8)
+                )
             ) {
                 Surface(
                     color = MaterialTheme.colorScheme.secondaryContainer,
-                    shape = RoundedCornerShape(50.dp)
+                    shape = RoundedCornerShape(
+                        dimensionResource(R.dimen.mulai_pill_radius)
+                    )
                 ) {
                     Text(
-                        text = "PUSAT LATIHAN",
+                        text = stringResource(R.string.mulai_center_badge),
                         modifier = Modifier.padding(
-                            horizontal = 12.dp,
-                            vertical = 6.dp
+                            horizontal = dimensionResource(R.dimen.mulai_badge_horizontal_12),
+                            vertical = dimensionResource(R.dimen.mulai_badge_vertical_6)
                         ),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
@@ -84,44 +95,56 @@ fun MulaiScreen(
                 }
 
                 Text(
-                    text = "Pilih Mode Belajar",
+                    text = stringResource(R.string.mulai_mode_title),
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onBackground
                 )
 
                 Text(
-                    text = "Tentukan sesi yang sesuai dengan target belajarmu saat ini.",
+                    text = stringResource(R.string.mulai_mode_subtitle),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
 
             val infoKonteks = listOfNotNull(
-                state.materialId?.let { "Materi #$it" },
-                state.topicId?.let { "Topik #$it" }
+                state.materialId?.let {
+                    stringResource(R.string.contextual_ai_material_fallback, it)
+                },
+                state.topicId?.let {
+                    stringResource(R.string.mulai_topic_fallback, it)
+                }
             ).joinToString(" • ")
 
             if (infoKonteks.isNotBlank()) {
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
                     color = MaterialTheme.colorScheme.secondaryContainer,
-                    shape = RoundedCornerShape(16.dp)
+                    shape = RoundedCornerShape(
+                        dimensionResource(R.dimen.mulai_card_radius_16)
+                    )
                 ) {
                     Row(
-                        modifier = Modifier.padding(16.dp),
+                        modifier = Modifier.padding(
+                            dimensionResource(R.dimen.mulai_card_padding_16)
+                        ),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        horizontalArrangement = Arrangement.spacedBy(
+                            dimensionResource(R.dimen.mulai_spacing_12)
+                        )
                     ) {
                         Surface(
                             color = MaterialTheme.colorScheme.primary,
-                            shape = RoundedCornerShape(10.dp)
+                            shape = RoundedCornerShape(
+                                dimensionResource(R.dimen.mulai_card_radius_10)
+                            )
                         ) {
                             Text(
-                                text = "TARGET",
+                                text = stringResource(R.string.mulai_target_badge),
                                 modifier = Modifier.padding(
-                                    horizontal = 10.dp,
-                                    vertical = 8.dp
+                                    horizontal = dimensionResource(R.dimen.mulai_badge_horizontal_10),
+                                    vertical = dimensionResource(R.dimen.mulai_badge_vertical_8)
                                 ),
                                 color = MaterialTheme.colorScheme.onPrimary,
                                 style = MaterialTheme.typography.labelSmall,
@@ -131,10 +154,12 @@ fun MulaiScreen(
 
                         Column(
                             modifier = Modifier.weight(1f),
-                            verticalArrangement = Arrangement.spacedBy(3.dp)
+                            verticalArrangement = Arrangement.spacedBy(
+                                dimensionResource(R.dimen.mulai_spacing_3)
+                            )
                         ) {
                             Text(
-                                text = "Konteks Pembelajaran",
+                                text = stringResource(R.string.mulai_context_title),
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSecondaryContainer
@@ -153,48 +178,58 @@ fun MulaiScreen(
             state.errorMessage?.let { pesan ->
                 Surface(
                     color = MaterialTheme.colorScheme.errorContainer,
-                    shape = RoundedCornerShape(14.dp),
+                    shape = RoundedCornerShape(
+                        dimensionResource(R.dimen.mulai_card_radius_14)
+                    ),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(
                         text = pesan,
                         color = MaterialTheme.colorScheme.onErrorContainer,
                         style = MaterialTheme.typography.bodyMedium,
-                        modifier = Modifier.padding(16.dp)
+                        modifier = Modifier.padding(
+                            dimensionResource(R.dimen.mulai_card_padding_16)
+                        )
                     )
                 }
             }
 
             Column(
-                verticalArrangement = Arrangement.spacedBy(14.dp)
+                verticalArrangement = Arrangement.spacedBy(
+                    dimensionResource(R.dimen.mulai_spacing_14)
+                )
             ) {
                 Text(
-                    text = "Pilih Jenis Latihan",
+                    text = stringResource(R.string.mulai_type_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface
                 )
 
                 KartuModeLatihan(
-                    badge = "LATIHAN MANDIRI",
-                    judul = "Practice",
-                    deskripsi = "Berlatih mengerjakan soal secara bertahap dengan umpan balik langsung. Gunakan mode ini untuk memperkuat pemahaman tanpa memengaruhi skor evaluasi akhir.",
-                    teksTombol = "Mulai Practice",
+                    badge = stringResource(R.string.mulai_practice_badge),
+                    judul = stringResource(R.string.mulai_practice_title),
+                    deskripsi = stringResource(R.string.mulai_practice_desc),
+                    teksTombol = stringResource(R.string.mulai_practice_button),
                     isUtama = false,
                     onPilih = viewModel::pilihPractice
                 )
 
                 KartuModeLatihan(
-                    badge = "EVALUASI PEMAHAMAN",
-                    judul = "Quiz",
-                    deskripsi = "Uji pemahamanmu melalui evaluasi untuk mengukur tingkat penguasaan materi dan mendapatkan rekomendasi belajar.",
-                    teksTombol = "Mulai Quiz",
+                    badge = stringResource(R.string.mulai_quiz_badge),
+                    judul = stringResource(R.string.mulai_quiz_title),
+                    deskripsi = stringResource(R.string.mulai_quiz_desc),
+                    teksTombol = stringResource(R.string.mulai_quiz_button),
                     isUtama = true,
                     onPilih = viewModel::pilihQuiz
                 )
             }
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(
+                modifier = Modifier.height(
+                    dimensionResource(R.dimen.mulai_spacing_8)
+                )
+            )
         }
     }
 }
@@ -222,15 +257,24 @@ private fun KartuModeLatihan(
 
     Surface(
         color = warnaLatar,
-        border = BorderStroke(1.dp, warnaBorder),
-        shape = RoundedCornerShape(20.dp),
+        border = BorderStroke(
+            dimensionResource(R.dimen.mulai_border_width),
+            warnaBorder
+        ),
+        shape = RoundedCornerShape(
+            dimensionResource(R.dimen.mulai_card_radius_20)
+        ),
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onPilih)
     ) {
         Column(
-            modifier = Modifier.padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
+            modifier = Modifier.padding(
+                dimensionResource(R.dimen.mulai_card_padding_20)
+            ),
+            verticalArrangement = Arrangement.spacedBy(
+                dimensionResource(R.dimen.mulai_spacing_14)
+            )
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -243,13 +287,15 @@ private fun KartuModeLatihan(
                     } else {
                         MaterialTheme.colorScheme.secondaryContainer
                     },
-                    shape = RoundedCornerShape(8.dp)
+                    shape = RoundedCornerShape(
+                        dimensionResource(R.dimen.mulai_card_radius_8)
+                    )
                 ) {
                     Text(
                         text = badge,
                         modifier = Modifier.padding(
-                            horizontal = 10.dp,
-                            vertical = 6.dp
+                            horizontal = dimensionResource(R.dimen.mulai_badge_horizontal_10),
+                            vertical = dimensionResource(R.dimen.mulai_badge_vertical_6)
                         ),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
@@ -264,13 +310,15 @@ private fun KartuModeLatihan(
                 if (isUtama) {
                     Surface(
                         color = MaterialTheme.colorScheme.tertiary,
-                        shape = RoundedCornerShape(50.dp)
+                        shape = RoundedCornerShape(
+                            dimensionResource(R.dimen.mulai_pill_radius)
+                        )
                     ) {
                         Text(
-                            text = "Evaluasi",
+                            text = stringResource(R.string.mulai_quiz_eval_chip),
                             modifier = Modifier.padding(
-                                horizontal = 10.dp,
-                                vertical = 5.dp
+                                horizontal = dimensionResource(R.dimen.mulai_badge_horizontal_10),
+                                vertical = dimensionResource(R.dimen.mulai_badge_vertical_5)
                             ),
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
@@ -302,8 +350,10 @@ private fun KartuModeLatihan(
                     onClick = onPilih,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(50.dp),
-                    shape = RoundedCornerShape(12.dp)
+                        .height(dimensionResource(R.dimen.mulai_button_height)),
+                    shape = RoundedCornerShape(
+                        dimensionResource(R.dimen.mulai_card_radius_12)
+                    )
                 ) {
                     Text(
                         text = teksTombol,
@@ -316,8 +366,10 @@ private fun KartuModeLatihan(
                     onClick = onPilih,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(50.dp),
-                    shape = RoundedCornerShape(12.dp)
+                        .height(dimensionResource(R.dimen.mulai_button_height)),
+                    shape = RoundedCornerShape(
+                        dimensionResource(R.dimen.mulai_card_radius_12)
+                    )
                 ) {
                     Text(
                         text = teksTombol,

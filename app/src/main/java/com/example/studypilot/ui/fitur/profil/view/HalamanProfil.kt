@@ -31,12 +31,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.studypilot.R
 import com.example.studypilot.ui.fitur.profil.viewmodel.ProfilViewModel
 import com.example.studypilot.ui.komponen.HeaderStudyPilot
 
@@ -48,6 +50,7 @@ fun ProfilScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val sedangProses = state.menyimpan || state.logout
+    val saveLabel = stringResource(R.string.profil_save_changes)
 
     Column(
         modifier = Modifier
@@ -55,8 +58,8 @@ fun ProfilScreen(
             .background(MaterialTheme.colorScheme.background)
     ) {
         HeaderStudyPilot(
-            judul = "Profil Saya",
-            subjudul = "Pengaturan akun",
+            judul = stringResource(R.string.profil_title),
+            subjudul = stringResource(R.string.profil_subtitle),
             onBack = onBack,
             backEnabled = !sedangProses
         )
@@ -68,13 +71,15 @@ fun ProfilScreen(
             ) {
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(14.dp)
+                    verticalArrangement = Arrangement.spacedBy(
+                        dimensionResource(R.dimen.profil_spacing_14)
+                    )
                 ) {
                     CircularProgressIndicator(
                         color = MaterialTheme.colorScheme.primary
                     )
                     Text(
-                        text = "Memuat profil...",
+                        text = stringResource(R.string.profil_loading),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -85,30 +90,41 @@ fun ProfilScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 20.dp, vertical = 22.dp),
-                verticalArrangement = Arrangement.spacedBy(20.dp)
+                    .padding(
+                        horizontal = dimensionResource(R.dimen.profil_screen_horizontal),
+                        vertical = dimensionResource(R.dimen.profil_screen_vertical)
+                    ),
+                verticalArrangement = Arrangement.spacedBy(
+                    dimensionResource(R.dimen.profil_section_spacing)
+                )
             ) {
                 // Kartu identitas pengguna
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
                     color = MaterialTheme.colorScheme.primary,
-                    shape = RoundedCornerShape(24.dp)
+                    shape = RoundedCornerShape(
+                        dimensionResource(R.dimen.profil_radius_24)
+                    )
                 ) {
                     Row(
-                        modifier = Modifier.padding(20.dp),
+                        modifier = Modifier.padding(
+                            dimensionResource(R.dimen.profil_card_padding_20)
+                        ),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(16.dp)
+                        horizontalArrangement = Arrangement.spacedBy(
+                            dimensionResource(R.dimen.profil_spacing_16)
+                        )
                     ) {
                         val inisial = state.nama
                             .trim()
                             .takeIf { it.isNotEmpty() }
                             ?.first()
                             ?.uppercase()
-                            ?: "S"
+                            ?: stringResource(R.string.dashboard_logo_initial)
 
                         Box(
                             modifier = Modifier
-                                .size(68.dp)
+                                .size(dimensionResource(R.dimen.profil_avatar_size))
                                 .clip(CircleShape)
                                 .background(MaterialTheme.colorScheme.tertiary),
                             contentAlignment = Alignment.Center
@@ -123,10 +139,14 @@ fun ProfilScreen(
 
                         Column(
                             modifier = Modifier.weight(1f),
-                            verticalArrangement = Arrangement.spacedBy(5.dp)
+                            verticalArrangement = Arrangement.spacedBy(
+                                dimensionResource(R.dimen.profil_spacing_5)
+                            )
                         ) {
                             Text(
-                                text = state.nama.ifBlank { "Mahasiswa StudyPilot" },
+                                text = state.nama.ifBlank {
+                                    stringResource(R.string.profil_name_fallback)
+                                },
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onPrimary
@@ -153,17 +173,19 @@ fun ProfilScreen(
 
                 // Informasi dan formulir profil
                 Column(
-                    verticalArrangement = Arrangement.spacedBy(7.dp)
+                    verticalArrangement = Arrangement.spacedBy(
+                        dimensionResource(R.dimen.profil_spacing_7)
+                    )
                 ) {
                     Text(
-                        text = "Pengaturan Profil",
+                        text = stringResource(R.string.profil_settings_title),
                         style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onBackground
                     )
 
                     Text(
-                        text = "Perbarui informasi akun agar data profilmu tetap sesuai.",
+                        text = stringResource(R.string.profil_settings_subtitle),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -172,18 +194,24 @@ fun ProfilScreen(
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
                     color = MaterialTheme.colorScheme.surface,
-                    shape = RoundedCornerShape(22.dp),
+                    shape = RoundedCornerShape(
+                        dimensionResource(R.dimen.profil_radius_22)
+                    ),
                     border = BorderStroke(
-                        1.dp,
+                        dimensionResource(R.dimen.profil_border_thin),
                         MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)
                     )
                 ) {
                     Column(
-                        modifier = Modifier.padding(18.dp),
-                        verticalArrangement = Arrangement.spacedBy(16.dp)
+                        modifier = Modifier.padding(
+                            dimensionResource(R.dimen.profil_card_padding_18)
+                        ),
+                        verticalArrangement = Arrangement.spacedBy(
+                            dimensionResource(R.dimen.profil_spacing_16)
+                        )
                     ) {
                         Text(
-                            text = "Data Pribadi",
+                            text = stringResource(R.string.profil_personal_data_title),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface
@@ -193,36 +221,44 @@ fun ProfilScreen(
                             value = state.nama,
                             onValueChange = viewModel::ubahNama,
                             modifier = Modifier.fillMaxWidth(),
-                            label = { Text("Nama Lengkap") },
-                            placeholder = { Text("Masukkan nama lengkap") },
+                            label = { Text(stringResource(R.string.profil_name_label)) },
+                            placeholder = { Text(stringResource(R.string.profil_name_placeholder)) },
                             singleLine = true,
                             enabled = !sedangProses,
-                            shape = RoundedCornerShape(14.dp)
+                            shape = RoundedCornerShape(
+                                dimensionResource(R.dimen.profil_radius_14)
+                            )
                         )
 
                         OutlinedTextField(
                             value = state.programStudi,
                             onValueChange = viewModel::ubahProgramStudi,
                             modifier = Modifier.fillMaxWidth(),
-                            label = { Text("Program Studi") },
-                            placeholder = { Text("Masukkan program studi") },
+                            label = { Text(stringResource(R.string.profil_study_program_label)) },
+                            placeholder = {
+                                Text(stringResource(R.string.profil_study_program_placeholder))
+                            },
                             singleLine = true,
                             enabled = !sedangProses,
-                            shape = RoundedCornerShape(14.dp)
+                            shape = RoundedCornerShape(
+                                dimensionResource(R.dimen.profil_radius_14)
+                            )
                         )
 
                         OutlinedTextField(
                             value = state.email,
                             onValueChange = viewModel::ubahEmail,
                             modifier = Modifier.fillMaxWidth(),
-                            label = { Text("Email") },
-                            placeholder = { Text("Masukkan alamat email") },
+                            label = { Text(stringResource(R.string.profil_email_label)) },
+                            placeholder = { Text(stringResource(R.string.profil_email_placeholder)) },
                             singleLine = true,
                             enabled = !sedangProses,
                             keyboardOptions = KeyboardOptions(
                                 keyboardType = KeyboardType.Email
                             ),
-                            shape = RoundedCornerShape(14.dp)
+                            shape = RoundedCornerShape(
+                                dimensionResource(R.dimen.profil_radius_14)
+                            )
                         )
                     }
                 }
@@ -241,11 +277,15 @@ fun ProfilScreen(
                         } else {
                             MaterialTheme.colorScheme.errorContainer
                         },
-                        shape = RoundedCornerShape(14.dp)
+                        shape = RoundedCornerShape(
+                            dimensionResource(R.dimen.profil_radius_14)
+                        )
                     ) {
                         Text(
                             text = pesan,
-                            modifier = Modifier.padding(14.dp),
+                            modifier = Modifier.padding(
+                                dimensionResource(R.dimen.profil_card_padding_14)
+                            ),
                             style = MaterialTheme.typography.bodyMedium,
                             color = if (adalahSukses) {
                                 MaterialTheme.colorScheme.onPrimaryContainer
@@ -261,26 +301,34 @@ fun ProfilScreen(
                     onClick = viewModel::simpanProfil,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(54.dp)
-                        .semantics { contentDescription = "Simpan Perubahan" },
+                        .height(dimensionResource(R.dimen.profil_button_height))
+                        .semantics { contentDescription = saveLabel },
                     enabled = !sedangProses,
-                    shape = RoundedCornerShape(16.dp)
+                    shape = RoundedCornerShape(
+                        dimensionResource(R.dimen.profil_radius_16)
+                    )
                 ) {
                     if (state.menyimpan) {
                         CircularProgressIndicator(
-                            modifier = Modifier.size(21.dp),
-                            strokeWidth = 2.dp,
+                            modifier = Modifier.size(
+                                dimensionResource(R.dimen.profil_loading_size)
+                            ),
+                            strokeWidth = dimensionResource(R.dimen.profil_loading_stroke),
                             color = MaterialTheme.colorScheme.onPrimary
                         )
                     } else {
                         Icon(
                             imageVector = Icons.Default.Save,
-                            contentDescription = "Simpan Perubahan"
+                            contentDescription = saveLabel
                         )
                     }
                 }
 
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(
+                    modifier = Modifier.height(
+                        dimensionResource(R.dimen.profil_spacing_8)
+                    )
+                )
             }
         }
     }

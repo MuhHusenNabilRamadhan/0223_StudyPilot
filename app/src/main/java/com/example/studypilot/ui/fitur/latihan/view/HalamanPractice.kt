@@ -21,11 +21,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.studypilot.R
 import com.example.studypilot.data.modeldata.PracticeAnswerFeedbackDto
 import com.example.studypilot.data.modeldata.PracticeResultDto
 import com.example.studypilot.data.modeldata.PracticeResultItemDto
@@ -41,6 +43,7 @@ fun PracticeScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val totalSoalHeader = state.session?.questions?.size ?: 0
+    val checkAnswerLabel = stringResource(R.string.practice_check_answer)
 
     Column(
         modifier = Modifier
@@ -48,21 +51,27 @@ fun PracticeScreen(
             .background(MaterialTheme.colorScheme.background)
     ) {
         HeaderStudyPilot(
-            judul = state.session?.title ?: "Latihan Soal",
-            subjudul = "Latihan interaktif",
+            judul = state.session?.title ?: stringResource(R.string.practice_title_fallback),
+            subjudul = stringResource(R.string.practice_subtitle),
             onBack = onBack,
             backEnabled = !state.isSubmittingAnswer && !state.isLoadingResult,
             actions = {
                 if (totalSoalHeader > 0 && state.finalResult == null) {
                     Surface(
                         color = SurfaceLightBlue,
-                        shape = RoundedCornerShape(10.dp)
+                        shape = RoundedCornerShape(
+                            dimensionResource(R.dimen.practice_radius_10)
+                        )
                     ) {
                         Text(
-                            text = "${state.currentIndex + 1}/$totalSoalHeader",
+                            text = stringResource(
+                                R.string.practice_header_counter,
+                                state.currentIndex + 1,
+                                totalSoalHeader
+                            ),
                             modifier = Modifier.padding(
-                                horizontal = 12.dp,
-                                vertical = 7.dp
+                                horizontal = dimensionResource(R.dimen.practice_badge_horizontal_12),
+                                vertical = dimensionResource(R.dimen.practice_badge_vertical_7)
                             ),
                             style = MaterialTheme.typography.labelLarge,
                             fontWeight = FontWeight.Bold,
@@ -77,9 +86,9 @@ fun PracticeScreen(
             state.isLoading || state.isLoadingResult -> {
                 TampilanMemuatPractice(
                     pesan = if (state.isLoadingResult) {
-                        "Menyusun hasil latihan..."
+                        stringResource(R.string.practice_loading_result)
                     } else {
-                        "Menyiapkan soal latihan..."
+                        stringResource(R.string.practice_loading_questions)
                     }
                 )
             }
@@ -109,7 +118,7 @@ fun PracticeScreen(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = "Soal latihan tidak tersedia.",
+                            text = stringResource(R.string.practice_empty),
                             color = TextSecondaryGray
                         )
                     }
@@ -122,12 +131,19 @@ fun PracticeScreen(
                         modifier = Modifier
                             .fillMaxSize()
                             .verticalScroll(rememberScrollState())
-                            .padding(horizontal = 20.dp, vertical = 22.dp),
-                        verticalArrangement = Arrangement.spacedBy(20.dp)
+                            .padding(
+                                horizontal = dimensionResource(R.dimen.practice_screen_horizontal),
+                                vertical = dimensionResource(R.dimen.practice_screen_vertical)
+                            ),
+                        verticalArrangement = Arrangement.spacedBy(
+                            dimensionResource(R.dimen.practice_section_spacing)
+                        )
                     ) {
                         // Progress latihan
                         Column(
-                            verticalArrangement = Arrangement.spacedBy(9.dp)
+                            verticalArrangement = Arrangement.spacedBy(
+                                dimensionResource(R.dimen.practice_spacing_9)
+                            )
                         ) {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
@@ -135,14 +151,18 @@ fun PracticeScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Text(
-                                    text = "Progres Latihan",
+                                    text = stringResource(R.string.practice_progress_title),
                                     style = MaterialTheme.typography.labelLarge,
                                     fontWeight = FontWeight.SemiBold,
                                     color = NavyPrimary
                                 )
 
                                 Text(
-                                    text = "${state.currentIndex + 1} dari $totalSoal soal",
+                                    text = stringResource(
+                                        R.string.practice_progress_counter,
+                                        state.currentIndex + 1,
+                                        totalSoal
+                                    ),
                                     style = MaterialTheme.typography.labelMedium,
                                     color = TextSecondaryGray
                                 )
@@ -155,7 +175,7 @@ fun PracticeScreen(
                                 },
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .height(8.dp)
+                                    .height(dimensionResource(R.dimen.practice_progress_height))
                                     .clip(CircleShape),
                                 color = MediumBlueSecondary,
                                 trackColor = BorderLightBlue
@@ -166,23 +186,37 @@ fun PracticeScreen(
                         Surface(
                             modifier = Modifier.fillMaxWidth(),
                             color = PureWhite,
-                            shape = RoundedCornerShape(20.dp),
-                            border = BorderStroke(1.dp, BorderLightBlue),
-                            shadowElevation = 1.dp
+                            shape = RoundedCornerShape(
+                                dimensionResource(R.dimen.practice_radius_20)
+                            ),
+                            border = BorderStroke(
+                                dimensionResource(R.dimen.practice_border_thin),
+                                BorderLightBlue
+                            ),
+                            shadowElevation = dimensionResource(R.dimen.practice_elevation_1)
                         ) {
                             Column(
-                                modifier = Modifier.padding(20.dp),
-                                verticalArrangement = Arrangement.spacedBy(14.dp)
+                                modifier = Modifier.padding(
+                                    dimensionResource(R.dimen.practice_card_padding_20)
+                                ),
+                                verticalArrangement = Arrangement.spacedBy(
+                                    dimensionResource(R.dimen.practice_spacing_14)
+                                )
                             ) {
                                 Surface(
                                     color = SurfaceLightBlue,
-                                    shape = RoundedCornerShape(9.dp)
+                                    shape = RoundedCornerShape(
+                                        dimensionResource(R.dimen.practice_radius_9)
+                                    )
                                 ) {
                                     Text(
-                                        text = "PERTANYAAN ${question.questionNumber}",
+                                        text = stringResource(
+                                            R.string.practice_question_badge,
+                                            question.questionNumber
+                                        ),
                                         modifier = Modifier.padding(
-                                            horizontal = 12.dp,
-                                            vertical = 7.dp
+                                            horizontal = dimensionResource(R.dimen.practice_badge_horizontal_12),
+                                            vertical = dimensionResource(R.dimen.practice_badge_vertical_7)
                                         ),
                                         style = MaterialTheme.typography.labelSmall,
                                         fontWeight = FontWeight.Bold,
@@ -198,7 +232,7 @@ fun PracticeScreen(
                                 )
 
                                 Text(
-                                    text = "Pilih satu jawaban yang paling tepat.",
+                                    text = stringResource(R.string.practice_select_hint),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = TextSecondaryGray
                                 )
@@ -207,10 +241,12 @@ fun PracticeScreen(
 
                         // Pilihan jawaban
                         Column(
-                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                            verticalArrangement = Arrangement.spacedBy(
+                                dimensionResource(R.dimen.practice_spacing_12)
+                            )
                         ) {
                             Text(
-                                text = "Pilihan Jawaban",
+                                text = stringResource(R.string.practice_options_title),
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.Bold,
                                 color = NavyPrimary
@@ -240,12 +276,21 @@ fun PracticeScreen(
                             Surface(
                                 modifier = Modifier.fillMaxWidth(),
                                 color = ErrorSurface,
-                                shape = RoundedCornerShape(12.dp),
-                                border = BorderStroke(1.dp, ErrorRed.copy(alpha = 0.25f))
+                                shape = RoundedCornerShape(
+                                    dimensionResource(R.dimen.practice_radius_12)
+                                ),
+                                border = BorderStroke(
+                                    dimensionResource(R.dimen.practice_border_thin),
+                                    ErrorRed.copy(alpha = 0.25f)
+                                )
                             ) {
                                 Row(
-                                    modifier = Modifier.padding(14.dp),
-                                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                    modifier = Modifier.padding(
+                                        dimensionResource(R.dimen.practice_card_padding_14)
+                                    ),
+                                    horizontalArrangement = Arrangement.spacedBy(
+                                        dimensionResource(R.dimen.practice_spacing_10)
+                                    ),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Text(
@@ -265,40 +310,46 @@ fun PracticeScreen(
                                         state.selectedOptionKey != null,
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .height(54.dp)
-                                    .semantics { contentDescription = "Periksa Jawaban" },
-                                shape = RoundedCornerShape(15.dp),
+                                    .height(dimensionResource(R.dimen.practice_button_height_54))
+                                    .semantics { contentDescription = checkAnswerLabel },
+                                shape = RoundedCornerShape(
+                                    dimensionResource(R.dimen.practice_radius_15)
+                                ),
                                 colors = ButtonDefaults.buttonColors(
                                     containerColor = NavyPrimary
                                 )
                             ) {
                                 if (state.isSubmittingAnswer) {
                                     CircularProgressIndicator(
-                                        modifier = Modifier.size(21.dp),
-                                        strokeWidth = 2.dp,
+                                        modifier = Modifier.size(
+                                            dimensionResource(R.dimen.practice_loading_size)
+                                        ),
+                                        strokeWidth = dimensionResource(R.dimen.practice_loading_stroke),
                                         color = PureWhite
                                     )
                                 } else {
                                     Icon(
                                         imageVector = Icons.Default.Check,
-                                        contentDescription = "Periksa Jawaban"
+                                        contentDescription = checkAnswerLabel
                                     )
                                 }
                             }
                         } else {
                             val labelNext = if (isSoalTerakhir) {
-                                "Lihat Hasil Akhir"
+                                stringResource(R.string.practice_view_final_result)
                             } else {
-                                "Soal Berikutnya"
+                                stringResource(R.string.practice_next_question)
                             }
 
                             Button(
                                 onClick = viewModel::nextOrFinish,
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .height(54.dp)
+                                    .height(dimensionResource(R.dimen.practice_button_height_54))
                                     .semantics { contentDescription = labelNext },
-                                shape = RoundedCornerShape(15.dp),
+                                shape = RoundedCornerShape(
+                                    dimensionResource(R.dimen.practice_radius_15)
+                                ),
                                 colors = ButtonDefaults.buttonColors(
                                     containerColor = NavyPrimary
                                 )
@@ -314,7 +365,11 @@ fun PracticeScreen(
                             }
                         }
 
-                        Spacer(modifier = Modifier.height(8.dp))
+                        Spacer(
+                            modifier = Modifier.height(
+                                dimensionResource(R.dimen.practice_spacing_8)
+                            )
+                        )
                     }
                 }
             }
@@ -327,12 +382,14 @@ private fun TampilanMemuatPractice(pesan: String) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .padding(24.dp),
+            .padding(dimensionResource(R.dimen.practice_card_padding_24)),
         contentAlignment = Alignment.Center
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            verticalArrangement = Arrangement.spacedBy(
+                dimensionResource(R.dimen.practice_spacing_16)
+            )
         ) {
             CircularProgressIndicator(
                 color = MediumBlueSecondary
@@ -352,25 +409,36 @@ private fun TampilanErrorPractice(
     pesan: String,
     onCobaLagi: () -> Unit
 ) {
+    val retryLabel = stringResource(R.string.button_retry)
+
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .padding(24.dp),
+            .padding(dimensionResource(R.dimen.practice_card_padding_24)),
         contentAlignment = Alignment.Center
     ) {
         Surface(
             modifier = Modifier.fillMaxWidth(),
             color = PureWhite,
-            shape = RoundedCornerShape(20.dp),
-            border = BorderStroke(1.dp, BorderLightBlue)
+            shape = RoundedCornerShape(
+                dimensionResource(R.dimen.practice_radius_20)
+            ),
+            border = BorderStroke(
+                dimensionResource(R.dimen.practice_border_thin),
+                BorderLightBlue
+            )
         ) {
             Column(
-                modifier = Modifier.padding(24.dp),
+                modifier = Modifier.padding(
+                    dimensionResource(R.dimen.practice_card_padding_24)
+                ),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(14.dp)
+                verticalArrangement = Arrangement.spacedBy(
+                    dimensionResource(R.dimen.practice_spacing_14)
+                )
             ) {
                 Text(
-                    text = "Soal Belum Tersedia",
+                    text = stringResource(R.string.practice_error_title),
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                     color = NavyPrimary
@@ -386,15 +454,17 @@ private fun TampilanErrorPractice(
                     onClick = onCobaLagi,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .semantics { contentDescription = "Coba Lagi" },
-                    shape = RoundedCornerShape(12.dp),
+                        .semantics { contentDescription = retryLabel },
+                    shape = RoundedCornerShape(
+                        dimensionResource(R.dimen.practice_radius_12)
+                    ),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = NavyPrimary
                     )
                 ) {
                     Icon(
                         imageVector = Icons.Default.Refresh,
-                        contentDescription = "Coba Lagi"
+                        contentDescription = retryLabel
                     )
                 }
             }
@@ -450,20 +520,30 @@ private fun ItemOpsiPractice(
                 onClick = onClick
             ),
         color = containerColor,
-        shape = RoundedCornerShape(15.dp),
+        shape = RoundedCornerShape(
+            dimensionResource(R.dimen.practice_radius_15)
+        ),
         border = BorderStroke(
-            width = if (isSelected || isCorrectOption) 1.8.dp else 1.dp,
+            width = if (isSelected || isCorrectOption) {
+                dimensionResource(R.dimen.practice_border_selected)
+            } else {
+                dimensionResource(R.dimen.practice_border_thin)
+            },
             color = borderColor
         )
     ) {
         Row(
-            modifier = Modifier.padding(15.dp),
+            modifier = Modifier.padding(
+                dimensionResource(R.dimen.practice_card_padding_15)
+            ),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(13.dp)
+            horizontalArrangement = Arrangement.spacedBy(
+                dimensionResource(R.dimen.practice_spacing_13)
+            )
         ) {
             Box(
                 modifier = Modifier
-                    .size(36.dp)
+                    .size(dimensionResource(R.dimen.practice_option_key_size))
                     .clip(CircleShape)
                     .background(keyBackground),
                 contentAlignment = Alignment.Center
@@ -491,7 +571,7 @@ private fun ItemOpsiPractice(
             when {
                 isCorrectOption -> {
                     Text(
-                        text = "Benar",
+                        text = stringResource(R.string.hasil_correct),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
                         color = SuccessGreen
@@ -500,7 +580,7 @@ private fun ItemOpsiPractice(
 
                 isWrongSelected -> {
                     Text(
-                        text = "Salah",
+                        text = stringResource(R.string.hasil_wrong),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
                         color = ErrorRed
@@ -530,21 +610,27 @@ private fun KartuUmpanBalikPractice(
     Surface(
         modifier = Modifier.fillMaxWidth(),
         color = containerColor,
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(
+            dimensionResource(R.dimen.practice_radius_18)
+        ),
         border = BorderStroke(
-            1.dp,
+            dimensionResource(R.dimen.practice_border_thin),
             accentColor.copy(alpha = 0.3f)
         )
     ) {
         Column(
-            modifier = Modifier.padding(18.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
+            modifier = Modifier.padding(
+                dimensionResource(R.dimen.practice_card_padding_18)
+            ),
+            verticalArrangement = Arrangement.spacedBy(
+                dimensionResource(R.dimen.practice_spacing_10)
+            )
         ) {
             Text(
                 text = if (feedback.isCorrect) {
-                    "Jawaban Benar!"
+                    stringResource(R.string.practice_feedback_correct)
                 } else {
-                    "Jawaban Kurang Tepat"
+                    stringResource(R.string.practice_feedback_wrong)
                 },
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
@@ -553,7 +639,10 @@ private fun KartuUmpanBalikPractice(
 
             if (!feedback.isCorrect) {
                 Text(
-                    text = "Jawaban benar: ${feedback.correctAnswer}",
+                    text = stringResource(
+                        R.string.practice_correct_answer,
+                        feedback.correctAnswer
+                    ),
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.SemiBold,
                     color = TextDarkNavy
@@ -573,7 +662,11 @@ private fun KartuUmpanBalikPractice(
             )
 
             Text(
-                text = "Benar sementara: ${feedback.currentCorrectCount} dari ${feedback.answeredCount} soal",
+                text = stringResource(
+                    R.string.practice_temp_score,
+                    feedback.currentCorrectCount,
+                    feedback.answeredCount
+                ),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.SemiBold,
                 color = TextSecondaryGray
@@ -588,26 +681,37 @@ private fun TampilanHasilAkhirPractice(
     onUlangi: () -> Unit,
     onSelesai: () -> Unit
 ) {
+    val retryLabel = stringResource(R.string.practice_retry)
+    val finishLabel = stringResource(R.string.practice_finish)
+
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(
-            horizontal = 20.dp,
-            vertical = 22.dp
+            horizontal = dimensionResource(R.dimen.practice_screen_horizontal),
+            vertical = dimensionResource(R.dimen.practice_screen_vertical)
         ),
-        verticalArrangement = Arrangement.spacedBy(18.dp)
+        verticalArrangement = Arrangement.spacedBy(
+            dimensionResource(R.dimen.practice_spacing_18)
+        )
     ) {
         item {
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 color = NavyPrimary,
-                shape = RoundedCornerShape(22.dp)
+                shape = RoundedCornerShape(
+                    dimensionResource(R.dimen.practice_radius_22)
+                )
             ) {
                 Column(
-                    modifier = Modifier.padding(22.dp),
-                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                    modifier = Modifier.padding(
+                        dimensionResource(R.dimen.practice_card_padding_22)
+                    ),
+                    verticalArrangement = Arrangement.spacedBy(
+                        dimensionResource(R.dimen.practice_spacing_16)
+                    )
                 ) {
                     Text(
-                        text = "Latihan Selesai",
+                        text = stringResource(R.string.practice_finished_title),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = PureWhite
@@ -624,7 +728,7 @@ private fun TampilanHasilAkhirPractice(
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Text(
-                            text = "SKOR LATIHAN",
+                            text = stringResource(R.string.practice_score_label),
                             style = MaterialTheme.typography.labelMedium,
                             color = PureWhite.copy(alpha = 0.75f)
                         )
@@ -646,19 +750,19 @@ private fun TampilanHasilAkhirPractice(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         RingkasanNilaiPractice(
-                            label = "Total",
+                            label = stringResource(R.string.practice_total),
                             nilai = "${hasil.totalQuestions}",
                             warna = PureWhite
                         )
 
                         RingkasanNilaiPractice(
-                            label = "Benar",
+                            label = stringResource(R.string.hasil_correct),
                             nilai = "${hasil.correctCount}",
                             warna = Color(0xFF8BE0B0)
                         )
 
                         RingkasanNilaiPractice(
-                            label = "Salah",
+                            label = stringResource(R.string.hasil_wrong),
                             nilai = "${hasil.wrongCount}",
                             warna = Color(0xFFFFB0B0)
                         )
@@ -670,17 +774,19 @@ private fun TampilanHasilAkhirPractice(
         if (hasil.items.isNotEmpty()) {
             item {
                 Column(
-                    verticalArrangement = Arrangement.spacedBy(5.dp)
+                    verticalArrangement = Arrangement.spacedBy(
+                        dimensionResource(R.dimen.practice_spacing_5)
+                    )
                 ) {
                     Text(
-                        text = "Pembahasan Soal",
+                        text = stringResource(R.string.practice_review_title),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         color = NavyPrimary
                     )
 
                     Text(
-                        text = "Pelajari kembali jawaban dan penjelasan setiap soal.",
+                        text = stringResource(R.string.practice_review_subtitle),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextSecondaryGray
                     )
@@ -698,20 +804,27 @@ private fun TampilanHasilAkhirPractice(
         item {
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                horizontalArrangement = Arrangement.spacedBy(
+                    dimensionResource(R.dimen.practice_spacing_12)
+                )
             ) {
                 OutlinedButton(
                     onClick = onUlangi,
                     modifier = Modifier
                         .weight(1f)
-                        .height(52.dp)
-                        .semantics { contentDescription = "Latihan Lagi" },
-                    shape = RoundedCornerShape(14.dp),
-                    border = BorderStroke(1.dp, NavyPrimary)
+                        .height(dimensionResource(R.dimen.practice_button_height_52))
+                        .semantics { contentDescription = retryLabel },
+                    shape = RoundedCornerShape(
+                        dimensionResource(R.dimen.practice_radius_14)
+                    ),
+                    border = BorderStroke(
+                        dimensionResource(R.dimen.practice_border_thin),
+                        NavyPrimary
+                    )
                 ) {
                     Icon(
                         imageVector = Icons.Default.Refresh,
-                        contentDescription = "Latihan Lagi",
+                        contentDescription = retryLabel,
                         tint = NavyPrimary
                     )
                 }
@@ -720,23 +833,29 @@ private fun TampilanHasilAkhirPractice(
                     onClick = onSelesai,
                     modifier = Modifier
                         .weight(1f)
-                        .height(52.dp)
-                        .semantics { contentDescription = "Selesai" },
-                    shape = RoundedCornerShape(14.dp),
+                        .height(dimensionResource(R.dimen.practice_button_height_52))
+                        .semantics { contentDescription = finishLabel },
+                    shape = RoundedCornerShape(
+                        dimensionResource(R.dimen.practice_radius_14)
+                    ),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = NavyPrimary
                     )
                 ) {
                     Icon(
                         imageVector = Icons.Default.Check,
-                        contentDescription = "Selesai"
+                        contentDescription = finishLabel
                     )
                 }
             }
         }
 
         item {
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(
+                modifier = Modifier.height(
+                    dimensionResource(R.dimen.practice_spacing_8)
+                )
+            )
         }
     }
 }
@@ -749,7 +868,9 @@ private fun RingkasanNilaiPractice(
 ) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(4.dp)
+        verticalArrangement = Arrangement.spacedBy(
+            dimensionResource(R.dimen.practice_spacing_4)
+        )
     ) {
         Text(
             text = label,
@@ -777,12 +898,21 @@ private fun ItemPembahasanPractice(
     Surface(
         modifier = Modifier.fillMaxWidth(),
         color = PureWhite,
-        shape = RoundedCornerShape(16.dp),
-        border = BorderStroke(1.dp, BorderLightBlue)
+        shape = RoundedCornerShape(
+            dimensionResource(R.dimen.practice_radius_16)
+        ),
+        border = BorderStroke(
+            dimensionResource(R.dimen.practice_border_thin),
+            BorderLightBlue
+        )
     ) {
         Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
+            modifier = Modifier.padding(
+                dimensionResource(R.dimen.practice_card_padding_16)
+            ),
+            verticalArrangement = Arrangement.spacedBy(
+                dimensionResource(R.dimen.practice_spacing_10)
+            )
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -791,13 +921,18 @@ private fun ItemPembahasanPractice(
             ) {
                 Surface(
                     color = SurfaceLightBlue,
-                    shape = RoundedCornerShape(8.dp)
+                    shape = RoundedCornerShape(
+                        dimensionResource(R.dimen.practice_radius_8)
+                    )
                 ) {
                     Text(
-                        text = "SOAL ${item.questionNumber}",
+                        text = stringResource(
+                            R.string.practice_question_number,
+                            item.questionNumber
+                        ),
                         modifier = Modifier.padding(
-                            horizontal = 10.dp,
-                            vertical = 5.dp
+                            horizontal = dimensionResource(R.dimen.practice_badge_horizontal_10),
+                            vertical = dimensionResource(R.dimen.practice_badge_vertical_5)
                         ),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
@@ -807,13 +942,19 @@ private fun ItemPembahasanPractice(
 
                 Surface(
                     color = warnaLatarStatus,
-                    shape = RoundedCornerShape(8.dp)
+                    shape = RoundedCornerShape(
+                        dimensionResource(R.dimen.practice_radius_8)
+                    )
                 ) {
                     Text(
-                        text = if (isBenar) "Benar" else "Salah",
+                        text = if (isBenar) {
+                            stringResource(R.string.hasil_correct)
+                        } else {
+                            stringResource(R.string.hasil_wrong)
+                        },
                         modifier = Modifier.padding(
-                            horizontal = 10.dp,
-                            vertical = 5.dp
+                            horizontal = dimensionResource(R.dimen.practice_badge_horizontal_10),
+                            vertical = dimensionResource(R.dimen.practice_badge_vertical_5)
                         ),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
@@ -833,9 +974,16 @@ private fun ItemPembahasanPractice(
 
             HorizontalDivider(color = BorderLightBlue)
 
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(
+                    dimensionResource(R.dimen.practice_spacing_4)
+                )
+            ) {
                 Text(
-                    text = "Jawaban kamu: ${item.selectedAnswer?.takeIf { it.isNotBlank() } ?: "-"}",
+                    text = stringResource(
+                        R.string.practice_your_answer,
+                        item.selectedAnswer?.takeIf { it.isNotBlank() } ?: "-"
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     color = warnaAksen,
                     fontWeight = FontWeight.Medium
@@ -843,7 +991,10 @@ private fun ItemPembahasanPractice(
 
                 if (!isBenar) {
                     Text(
-                        text = "Jawaban benar: ${item.correctAnswer?.takeIf { it.isNotBlank() } ?: "-"}",
+                        text = stringResource(
+                            R.string.practice_correct_answer,
+                            item.correctAnswer?.takeIf { it.isNotBlank() } ?: "-"
+                        ),
                         style = MaterialTheme.typography.bodySmall,
                         color = SuccessGreen,
                         fontWeight = FontWeight.SemiBold

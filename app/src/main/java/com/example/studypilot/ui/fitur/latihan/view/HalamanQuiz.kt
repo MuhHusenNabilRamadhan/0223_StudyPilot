@@ -22,11 +22,13 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.studypilot.R
 import com.example.studypilot.data.modeldata.EvaluationDto
 import com.example.studypilot.data.modeldata.QuestionOptionDto
 import com.example.studypilot.ui.fitur.latihan.viewmodel.QuizViewModel
@@ -53,23 +55,33 @@ fun QuizScreen(
 
         AlertDialog(
             onDismissRequest = { tampilDialogSubmit = false },
-            shape = RoundedCornerShape(24.dp),
+            shape = RoundedCornerShape(
+                dimensionResource(R.dimen.quiz_radius_24)
+            ),
             containerColor = MaterialTheme.colorScheme.surface,
             title = {
                 Text(
-                    text = "Kumpulkan Quiz?",
+                    text = stringResource(R.string.quiz_submit_title),
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface
                 )
             },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(
+                        dimensionResource(R.dimen.quiz_spacing_8)
+                    )
+                ) {
                     Text(
-                        text = "Kamu telah menjawab $terjawab dari $totalSoal soal.",
+                        text = stringResource(
+                            R.string.quiz_submit_count,
+                            terjawab,
+                            totalSoal
+                        ),
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Text(
-                        text = "Setelah dikumpulkan, jawaban tidak dapat diubah lagi.",
+                        text = stringResource(R.string.quiz_submit_warning),
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
@@ -83,7 +95,7 @@ fun QuizScreen(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Check,
-                        contentDescription = "Kumpulkan",
+                        contentDescription = stringResource(R.string.quiz_submit_confirm),
                         tint = MaterialTheme.colorScheme.primary
                     )
                 }
@@ -92,7 +104,7 @@ fun QuizScreen(
                 IconButton(onClick = { tampilDialogSubmit = false }) {
                     Icon(
                         imageVector = Icons.Default.Close,
-                        contentDescription = "Periksa Lagi",
+                        contentDescription = stringResource(R.string.quiz_submit_review),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
@@ -106,11 +118,11 @@ fun QuizScreen(
             .background(MaterialTheme.colorScheme.background)
     ) {
         HeaderStudyPilot(
-            judul = state.session?.title ?: "Quiz Evaluasi",
-            subjudul = "Evaluasi Pemahaman",
+            judul = state.session?.title ?: stringResource(R.string.quiz_title_fallback),
+            subjudul = stringResource(R.string.quiz_subtitle),
             onBack = onBack,
             backEnabled = !state.isSubmitting,
-            backContentDescription = "Keluar",
+            backContentDescription = stringResource(R.string.quiz_exit),
             actions = {
                 if (
                     state.session != null &&
@@ -125,17 +137,19 @@ fun QuizScreen(
                         } else {
                             MaterialTheme.colorScheme.secondaryContainer
                         },
-                        shape = RoundedCornerShape(12.dp)
+                        shape = RoundedCornerShape(
+                            dimensionResource(R.dimen.quiz_radius_12)
+                        )
                     ) {
                         Column(
                             modifier = Modifier.padding(
-                                horizontal = 12.dp,
-                                vertical = 7.dp
+                                horizontal = dimensionResource(R.dimen.quiz_padding_12),
+                                vertical = dimensionResource(R.dimen.quiz_padding_7)
                             ),
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
                             Text(
-                                text = "WAKTU",
+                                text = stringResource(R.string.quiz_timer_label),
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold,
                                 color = if (waktuKritis) {
@@ -175,7 +189,7 @@ fun QuizScreen(
             state.isAttemptInvalidated -> {
                 TampilanQuizDibatalkan(
                     pesan = state.invalidationMessage
-                        ?: "Koneksi terputus saat Quiz berlangsung.",
+                        ?: stringResource(R.string.quiz_disconnected_default),
                     onBack = onBack,
                     onMulaiUlang = viewModel::startQuiz
                 )
@@ -228,8 +242,10 @@ fun QuizScreen(
                                 .weight(1f)
                                 .fillMaxWidth()
                                 .verticalScroll(rememberScrollState())
-                                .padding(20.dp),
-                            verticalArrangement = Arrangement.spacedBy(18.dp)
+                                .padding(dimensionResource(R.dimen.quiz_padding_20)),
+                            verticalArrangement = Arrangement.spacedBy(
+                                dimensionResource(R.dimen.quiz_spacing_18)
+                            )
                         ) {
                             KartuPertanyaanQuiz(
                                 nomorSoal = currentQuestion.questionNumber,
@@ -238,10 +254,12 @@ fun QuizScreen(
                             )
 
                             Column(
-                                verticalArrangement = Arrangement.spacedBy(12.dp)
+                                verticalArrangement = Arrangement.spacedBy(
+                                    dimensionResource(R.dimen.quiz_spacing_12)
+                                )
                             ) {
                                 Text(
-                                    text = "Pilih Jawaban",
+                                    text = stringResource(R.string.quiz_select_answer),
                                     style = MaterialTheme.typography.titleSmall,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.onSurface
@@ -262,13 +280,19 @@ fun QuizScreen(
                             state.submitError?.let { pesan ->
                                 Surface(
                                     color = MaterialTheme.colorScheme.errorContainer,
-                                    shape = RoundedCornerShape(14.dp),
+                                    shape = RoundedCornerShape(
+                                        dimensionResource(R.dimen.quiz_radius_14)
+                                    ),
                                     modifier = Modifier.fillMaxWidth()
                                 ) {
                                     Row(
-                                        modifier = Modifier.padding(14.dp),
+                                        modifier = Modifier.padding(
+                                            dimensionResource(R.dimen.quiz_padding_14)
+                                        ),
                                         verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                        horizontalArrangement = Arrangement.spacedBy(
+                                            dimensionResource(R.dimen.quiz_spacing_10)
+                                        )
                                     ) {
                                         Text(
                                             text = pesan,
@@ -281,7 +305,7 @@ fun QuizScreen(
                                         ) {
                                             Icon(
                                                 imageVector = Icons.Default.Close,
-                                                contentDescription = "Tutup",
+                                                contentDescription = stringResource(R.string.quiz_close),
                                                 tint = MaterialTheme.colorScheme.onErrorContainer
                                             )
                                         }
@@ -314,8 +338,13 @@ private fun InformasiQuiz(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 20.dp, vertical = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+            .padding(
+                horizontal = dimensionResource(R.dimen.quiz_padding_20),
+                vertical = dimensionResource(R.dimen.quiz_padding_16)
+            ),
+        verticalArrangement = Arrangement.spacedBy(
+            dimensionResource(R.dimen.quiz_spacing_12)
+        )
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -324,13 +353,15 @@ private fun InformasiQuiz(
         ) {
             Surface(
                 color = MaterialTheme.colorScheme.secondaryContainer,
-                shape = RoundedCornerShape(8.dp)
+                shape = RoundedCornerShape(
+                    dimensionResource(R.dimen.quiz_radius_8)
+                )
             ) {
                 Text(
-                    text = "Level: $difficulty",
+                    text = stringResource(R.string.quiz_level_label, difficulty),
                     modifier = Modifier.padding(
-                        horizontal = 12.dp,
-                        vertical = 7.dp
+                        horizontal = dimensionResource(R.dimen.quiz_padding_12),
+                        vertical = dimensionResource(R.dimen.quiz_padding_7)
                     ),
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.SemiBold,
@@ -339,7 +370,11 @@ private fun InformasiQuiz(
             }
 
             Text(
-                text = "$jumlahTerjawab dari $totalSoal terjawab",
+                text = stringResource(
+                    R.string.quiz_answered_progress,
+                    jumlahTerjawab,
+                    totalSoal
+                ),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary
@@ -356,7 +391,7 @@ private fun InformasiQuiz(
             },
             modifier = Modifier
                 .fillMaxWidth()
-                .height(7.dp)
+                .height(dimensionResource(R.dimen.quiz_progress_height))
                 .clip(CircleShape),
             color = MaterialTheme.colorScheme.primary,
             trackColor = MaterialTheme.colorScheme.surfaceVariant
@@ -375,8 +410,13 @@ private fun <T> NavigasiNomorSoal(
 ) {
     LazyRow(
         modifier = Modifier.fillMaxWidth(),
-        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp)
+        contentPadding = PaddingValues(
+            horizontal = dimensionResource(R.dimen.quiz_padding_20),
+            vertical = dimensionResource(R.dimen.quiz_padding_12)
+        ),
+        horizontalArrangement = Arrangement.spacedBy(
+            dimensionResource(R.dimen.quiz_spacing_10)
+        )
     ) {
         itemsIndexed(questions) { index, item ->
             val id = questionId(item)
@@ -397,14 +437,19 @@ private fun <T> NavigasiNomorSoal(
 
             Surface(
                 color = backgroundColor,
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(
+                    dimensionResource(R.dimen.quiz_radius_12)
+                ),
                 border = if (isAktif) {
-                    BorderStroke(1.dp, MaterialTheme.colorScheme.primary)
+                    BorderStroke(
+                        dimensionResource(R.dimen.quiz_border_thin),
+                        MaterialTheme.colorScheme.primary
+                    )
                 } else {
                     null
                 },
                 modifier = Modifier
-                    .size(42.dp)
+                    .size(dimensionResource(R.dimen.quiz_nav_item_size))
                     .clickable(enabled = enabled) {
                         onPilihSoal(index)
                     }
@@ -430,30 +475,40 @@ private fun KartuPertanyaanQuiz(
 ) {
     Surface(
         color = MaterialTheme.colorScheme.surface,
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(
+            dimensionResource(R.dimen.quiz_radius_20)
+        ),
         border = BorderStroke(
-            1.dp,
+            dimensionResource(R.dimen.quiz_border_thin),
             MaterialTheme.colorScheme.outlineVariant
         ),
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(
-            modifier = Modifier.padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
+            modifier = Modifier.padding(
+                dimensionResource(R.dimen.quiz_padding_20)
+            ),
+            verticalArrangement = Arrangement.spacedBy(
+                dimensionResource(R.dimen.quiz_spacing_14)
+            )
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(
+                    dimensionResource(R.dimen.quiz_spacing_8)
+                )
             ) {
                 Surface(
                     color = MaterialTheme.colorScheme.primary,
-                    shape = RoundedCornerShape(8.dp)
+                    shape = RoundedCornerShape(
+                        dimensionResource(R.dimen.quiz_radius_8)
+                    )
                 ) {
                     Text(
-                        text = "SOAL $nomorSoal",
+                        text = stringResource(R.string.quiz_question_badge, nomorSoal),
                         modifier = Modifier.padding(
-                            horizontal = 11.dp,
-                            vertical = 6.dp
+                            horizontal = dimensionResource(R.dimen.quiz_padding_11),
+                            vertical = dimensionResource(R.dimen.quiz_padding_6)
                         ),
                         color = MaterialTheme.colorScheme.onPrimary,
                         style = MaterialTheme.typography.labelMedium,
@@ -462,7 +517,7 @@ private fun KartuPertanyaanQuiz(
                 }
 
                 Text(
-                    text = "dari $totalSoal soal",
+                    text = stringResource(R.string.quiz_of_total, totalSoal),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -500,10 +555,16 @@ private fun ItemOpsiQuiz(
     Surface(
         color = backgroundColor,
         border = BorderStroke(
-            width = if (isSelected) 2.dp else 1.dp,
+            width = if (isSelected) {
+                dimensionResource(R.dimen.quiz_border_selected)
+            } else {
+                dimensionResource(R.dimen.quiz_border_thin)
+            },
             color = borderColor
         ),
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(
+            dimensionResource(R.dimen.quiz_radius_16)
+        ),
         modifier = Modifier
             .fillMaxWidth()
             .clickable(
@@ -512,13 +573,17 @@ private fun ItemOpsiQuiz(
             )
     ) {
         Row(
-            modifier = Modifier.padding(15.dp),
+            modifier = Modifier.padding(
+                dimensionResource(R.dimen.quiz_padding_15)
+            ),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(14.dp)
+            horizontalArrangement = Arrangement.spacedBy(
+                dimensionResource(R.dimen.quiz_spacing_14)
+            )
         ) {
             Box(
                 modifier = Modifier
-                    .size(36.dp)
+                    .size(dimensionResource(R.dimen.quiz_option_key_size))
                     .clip(CircleShape)
                     .background(
                         if (isSelected) {
@@ -555,7 +620,7 @@ private fun ItemOpsiQuiz(
 
             if (isSelected) {
                 Text(
-                    text = "✓",
+                    text = stringResource(R.string.quiz_checkmark),
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Bold
                 )
@@ -573,31 +638,42 @@ private fun NavigasiBawahQuiz(
     onNext: () -> Unit,
     onSubmit: () -> Unit
 ) {
-    val labelLanjut = if (isLast) "Kumpulkan Quiz" else "Selanjutnya"
+    val labelLanjut = if (isLast) {
+        stringResource(R.string.quiz_submit_action)
+    } else {
+        stringResource(R.string.quiz_next)
+    }
+    val labelPrevious = stringResource(R.string.quiz_previous)
 
     Surface(
         color = MaterialTheme.colorScheme.surface,
-        shadowElevation = 8.dp
+        shadowElevation = dimensionResource(R.dimen.quiz_bottom_elevation)
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .navigationBarsPadding()
-                .padding(horizontal = 20.dp, vertical = 14.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                .padding(
+                    horizontal = dimensionResource(R.dimen.quiz_padding_20),
+                    vertical = dimensionResource(R.dimen.quiz_padding_14)
+                ),
+            horizontalArrangement = Arrangement.spacedBy(
+                dimensionResource(R.dimen.quiz_spacing_12)
+            )
         ) {
             OutlinedButton(
                 onClick = onPrevious,
                 enabled = !isFirst && !isSubmitting,
                 modifier = Modifier
                     .weight(1f)
-                    .height(52.dp)
-                    .semantics { contentDescription = "Sebelumnya" },
-                shape = RoundedCornerShape(14.dp)
+                    .height(dimensionResource(R.dimen.quiz_button_height_52))
+                    .semantics { contentDescription = labelPrevious },
+                shape = RoundedCornerShape(
+                    dimensionResource(R.dimen.quiz_radius_14)
+                )
             ) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "Sebelumnya"
+                    contentDescription = labelPrevious
                 )
             }
 
@@ -606,14 +682,18 @@ private fun NavigasiBawahQuiz(
                 enabled = !isSubmitting,
                 modifier = Modifier
                     .weight(1f)
-                    .height(52.dp)
+                    .height(dimensionResource(R.dimen.quiz_button_height_52))
                     .semantics { contentDescription = labelLanjut },
-                shape = RoundedCornerShape(14.dp)
+                shape = RoundedCornerShape(
+                    dimensionResource(R.dimen.quiz_radius_14)
+                )
             ) {
                 if (isSubmitting) {
                     CircularProgressIndicator(
-                        modifier = Modifier.size(20.dp),
-                        strokeWidth = 2.dp,
+                        modifier = Modifier.size(
+                            dimensionResource(R.dimen.quiz_loading_size)
+                        ),
+                        strokeWidth = dimensionResource(R.dimen.quiz_loading_stroke),
                         color = MaterialTheme.colorScheme.onPrimary
                     )
                 } else {
@@ -636,18 +716,20 @@ private fun TampilanMemuatQuiz() {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .padding(24.dp),
+            .padding(dimensionResource(R.dimen.quiz_padding_24)),
         contentAlignment = Alignment.Center
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            verticalArrangement = Arrangement.spacedBy(
+                dimensionResource(R.dimen.quiz_spacing_16)
+            )
         ) {
             CircularProgressIndicator(
                 color = MaterialTheme.colorScheme.primary
             )
             Text(
-                text = "Menyiapkan soal quiz...",
+                text = stringResource(R.string.quiz_loading),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -660,28 +742,36 @@ private fun TampilanErrorQuiz(
     pesan: String,
     onCobaLagi: () -> Unit
 ) {
+    val retryLabel = stringResource(R.string.button_retry)
+
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .padding(24.dp),
+            .padding(dimensionResource(R.dimen.quiz_padding_24)),
         contentAlignment = Alignment.Center
     ) {
         Surface(
             color = MaterialTheme.colorScheme.surface,
-            shape = RoundedCornerShape(20.dp),
+            shape = RoundedCornerShape(
+                dimensionResource(R.dimen.quiz_radius_20)
+            ),
             border = BorderStroke(
-                1.dp,
+                dimensionResource(R.dimen.quiz_border_thin),
                 MaterialTheme.colorScheme.outlineVariant
             ),
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(
-                modifier = Modifier.padding(24.dp),
+                modifier = Modifier.padding(
+                    dimensionResource(R.dimen.quiz_padding_24)
+                ),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(14.dp)
+                verticalArrangement = Arrangement.spacedBy(
+                    dimensionResource(R.dimen.quiz_spacing_14)
+                )
             ) {
                 Text(
-                    text = "Quiz Belum Tersedia",
+                    text = stringResource(R.string.quiz_error_title),
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface
@@ -693,15 +783,17 @@ private fun TampilanErrorQuiz(
                 )
                 Button(
                     onClick = onCobaLagi,
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(
+                        dimensionResource(R.dimen.quiz_radius_12)
+                    ),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(48.dp)
-                        .semantics { contentDescription = "Coba Lagi" }
+                        .height(dimensionResource(R.dimen.quiz_button_height_48))
+                        .semantics { contentDescription = retryLabel }
                 ) {
                     Icon(
                         imageVector = Icons.Default.Refresh,
-                        contentDescription = "Coba Lagi"
+                        contentDescription = retryLabel
                     )
                 }
             }
@@ -715,23 +807,32 @@ private fun TampilanQuizDibatalkan(
     onBack: () -> Unit,
     onMulaiUlang: () -> Unit
 ) {
+    val backLabel = stringResource(R.string.action_back)
+    val restartLabel = stringResource(R.string.quiz_restart)
+
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .padding(24.dp),
+            .padding(dimensionResource(R.dimen.quiz_padding_24)),
         contentAlignment = Alignment.Center
     ) {
         Surface(
             color = MaterialTheme.colorScheme.errorContainer,
-            shape = RoundedCornerShape(20.dp),
+            shape = RoundedCornerShape(
+                dimensionResource(R.dimen.quiz_radius_20)
+            ),
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(
-                modifier = Modifier.padding(22.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp)
+                modifier = Modifier.padding(
+                    dimensionResource(R.dimen.quiz_padding_22)
+                ),
+                verticalArrangement = Arrangement.spacedBy(
+                    dimensionResource(R.dimen.quiz_spacing_14)
+                )
             ) {
                 Text(
-                    text = "Percobaan Quiz Dibatalkan",
+                    text = stringResource(R.string.quiz_invalidated_title),
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onErrorContainer
@@ -745,19 +846,23 @@ private fun TampilanQuizDibatalkan(
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    horizontalArrangement = Arrangement.spacedBy(
+                        dimensionResource(R.dimen.quiz_spacing_10)
+                    )
                 ) {
                     OutlinedButton(
                         onClick = onBack,
                         modifier = Modifier
                             .weight(1f)
-                            .height(48.dp)
-                            .semantics { contentDescription = "Kembali" },
-                        shape = RoundedCornerShape(12.dp)
+                            .height(dimensionResource(R.dimen.quiz_button_height_48))
+                            .semantics { contentDescription = backLabel },
+                        shape = RoundedCornerShape(
+                            dimensionResource(R.dimen.quiz_radius_12)
+                        )
                     ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Kembali"
+                            contentDescription = backLabel
                         )
                     }
 
@@ -765,13 +870,15 @@ private fun TampilanQuizDibatalkan(
                         onClick = onMulaiUlang,
                         modifier = Modifier
                             .weight(1f)
-                            .height(48.dp)
-                            .semantics { contentDescription = "Mulai Ulang" },
-                        shape = RoundedCornerShape(12.dp)
+                            .height(dimensionResource(R.dimen.quiz_button_height_48))
+                            .semantics { contentDescription = restartLabel },
+                        shape = RoundedCornerShape(
+                            dimensionResource(R.dimen.quiz_radius_12)
+                        )
                     ) {
                         Icon(
                             imageVector = Icons.Default.Refresh,
-                            contentDescription = "Mulai Ulang"
+                            contentDescription = restartLabel
                         )
                     }
                 }
@@ -785,34 +892,44 @@ private fun TampilanQuizSelesai(
     evaluasi: EvaluationDto,
     onLihatEvaluasi: () -> Unit
 ) {
+    val detailLabel = stringResource(R.string.quiz_view_detail)
+
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .padding(24.dp),
+            .padding(dimensionResource(R.dimen.quiz_padding_24)),
         contentAlignment = Alignment.Center
     ) {
         Surface(
             color = MaterialTheme.colorScheme.surface,
-            shape = RoundedCornerShape(24.dp),
+            shape = RoundedCornerShape(
+                dimensionResource(R.dimen.quiz_radius_24)
+            ),
             border = BorderStroke(
-                1.dp,
+                dimensionResource(R.dimen.quiz_border_thin),
                 MaterialTheme.colorScheme.outlineVariant
             ),
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(
-                modifier = Modifier.padding(24.dp),
+                modifier = Modifier.padding(
+                    dimensionResource(R.dimen.quiz_padding_24)
+                ),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(16.dp)
+                verticalArrangement = Arrangement.spacedBy(
+                    dimensionResource(R.dimen.quiz_spacing_16)
+                )
             ) {
                 Surface(
                     color = MaterialTheme.colorScheme.secondaryContainer,
                     shape = CircleShape,
-                    modifier = Modifier.size(76.dp)
+                    modifier = Modifier.size(
+                        dimensionResource(R.dimen.quiz_finished_icon_size)
+                    )
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Text(
-                            text = "✓",
+                            text = stringResource(R.string.quiz_checkmark),
                             style = MaterialTheme.typography.headlineLarge,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.primary
@@ -821,14 +938,14 @@ private fun TampilanQuizSelesai(
                 }
 
                 Text(
-                    text = "Quiz Selesai!",
+                    text = stringResource(R.string.quiz_finished_title),
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface
                 )
 
                 Text(
-                    text = "Hasil pengerjaan Quiz kamu sudah tersedia.",
+                    text = stringResource(R.string.quiz_finished_subtitle),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -836,14 +953,20 @@ private fun TampilanQuizSelesai(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(16.dp))
+                        .clip(
+                            RoundedCornerShape(
+                                dimensionResource(R.dimen.quiz_radius_16)
+                            )
+                        )
                         .background(MaterialTheme.colorScheme.surfaceVariant)
-                        .padding(18.dp),
+                        .padding(dimensionResource(R.dimen.quiz_padding_18)),
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                    verticalArrangement = Arrangement.spacedBy(
+                        dimensionResource(R.dimen.quiz_spacing_6)
+                    )
                 ) {
                     Text(
-                        text = "SKOR AKHIR",
+                        text = stringResource(R.string.hasil_final_score).uppercase(),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -868,13 +991,15 @@ private fun TampilanQuizSelesai(
                     onClick = onLihatEvaluasi,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(52.dp)
-                        .semantics { contentDescription = "Lihat Detail Evaluasi" },
-                    shape = RoundedCornerShape(14.dp)
+                        .height(dimensionResource(R.dimen.quiz_button_height_52))
+                        .semantics { contentDescription = detailLabel },
+                    shape = RoundedCornerShape(
+                        dimensionResource(R.dimen.quiz_radius_14)
+                    )
                 ) {
                     Icon(
                         imageVector = Icons.Default.Visibility,
-                        contentDescription = "Lihat Detail Evaluasi"
+                        contentDescription = detailLabel
                     )
                 }
             }
@@ -887,11 +1012,11 @@ private fun TampilanSoalTidakTersedia() {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .padding(24.dp),
+            .padding(dimensionResource(R.dimen.quiz_padding_24)),
         contentAlignment = Alignment.Center
     ) {
         Text(
-            text = "Soal quiz tidak tersedia.",
+            text = stringResource(R.string.quiz_empty),
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )

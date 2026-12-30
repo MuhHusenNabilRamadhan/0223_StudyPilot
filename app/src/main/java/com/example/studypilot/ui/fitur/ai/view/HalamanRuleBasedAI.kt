@@ -20,6 +20,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -27,6 +29,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.studypilot.R
 import com.example.studypilot.ui.fitur.ai.viewmodel.RuleBasedAIViewModel
 import com.example.studypilot.ui.komponen.HeaderStudyPilot
 
@@ -50,6 +53,7 @@ fun RuleBasedAIScreen(
             viewModel.kirimPesan()
         }
     }
+    val sendLabel = stringResource(R.string.contextual_ai_send)
 
     LaunchedEffect(state.daftarPesan.size) {
         if (state.daftarPesan.isNotEmpty()) {
@@ -64,21 +68,23 @@ fun RuleBasedAIScreen(
             .imePadding()
     ) {
         HeaderStudyPilot(
-            judul = "StudyPilot AI",
-            subjudul = "Asisten belajar umum",
+            judul = stringResource(R.string.rule_ai_title),
+            subjudul = stringResource(R.string.rule_ai_subtitle),
             onBack = {
                 tutupKeyboard()
                 onBack()
             }
         )
 
-        // RIWAYAT PERCAKAPAN
         if (state.daftarPercakapan.isNotEmpty()) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 20.dp, vertical = 12.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                    .padding(
+                        horizontal = dimensionResource(R.dimen.rule_ai_horizontal_20),
+                        vertical = dimensionResource(R.dimen.ai_padding_12)
+                    ),
+                verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.ai_padding_8))
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -87,14 +93,14 @@ fun RuleBasedAIScreen(
                 ) {
                     Column {
                         Text(
-                            text = "Riwayat Percakapan",
+                            text = stringResource(R.string.rule_ai_history_title),
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface
                         )
 
                         Text(
-                            text = "Pilih percakapan sebelumnya",
+                            text = stringResource(R.string.rule_ai_history_subtitle),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -108,7 +114,7 @@ fun RuleBasedAIScreen(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Add,
-                            contentDescription = "Percakapan Baru",
+                            contentDescription = stringResource(R.string.rule_ai_new_conversation),
                             tint = MaterialTheme.colorScheme.primary
                         )
                     }
@@ -117,8 +123,8 @@ fun RuleBasedAIScreen(
                 LazyColumn(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .heightIn(max = 112.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                        .heightIn(max = dimensionResource(R.dimen.rule_ai_history_max_height)),
+                    verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.ai_padding_6))
                 ) {
                     items(
                         items = state.daftarPercakapan,
@@ -134,14 +140,14 @@ fun RuleBasedAIScreen(
                                 MaterialTheme.colorScheme.surface
                             },
                             border = BorderStroke(
-                                1.dp,
+                                dimensionResource(R.dimen.ai_border_width),
                                 if (terpilih) {
                                     MaterialTheme.colorScheme.secondary
                                 } else {
                                     MaterialTheme.colorScheme.outlineVariant
                                 }
                             ),
-                            shape = RoundedCornerShape(12.dp),
+                            shape = RoundedCornerShape(dimensionResource(R.dimen.ai_radius_12)),
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clickable {
@@ -151,11 +157,11 @@ fun RuleBasedAIScreen(
                         ) {
                             Text(
                                 text = percakapan.title.ifBlank {
-                                    "Percakapan #${percakapan.id}"
+                                    stringResource(R.string.rule_ai_conversation_fallback, percakapan.id)
                                 },
                                 modifier = Modifier.padding(
-                                    horizontal = 12.dp,
-                                    vertical = 10.dp
+                                    horizontal = dimensionResource(R.dimen.ai_padding_12),
+                                    vertical = dimensionResource(R.dimen.ai_padding_10)
                                 ),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = if (terpilih) {
@@ -171,12 +177,9 @@ fun RuleBasedAIScreen(
                 }
             }
 
-            HorizontalDivider(
-                color = MaterialTheme.colorScheme.outlineVariant
-            )
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         }
 
-        // AREA PERCAKAPAN (ketuk ruang kosong untuk menutup keyboard)
         Box(
             modifier = Modifier
                 .weight(1f)
@@ -192,12 +195,12 @@ fun RuleBasedAIScreen(
                     Column(
                         modifier = Modifier.align(Alignment.Center),
                         horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.ai_padding_12))
                     ) {
                         CircularProgressIndicator()
 
                         Text(
-                            text = "Memuat percakapan...",
+                            text = stringResource(R.string.rule_ai_loading_conversation),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -209,10 +212,10 @@ fun RuleBasedAIScreen(
                         state = listState,
                         modifier = Modifier
                             .fillMaxSize()
-                            .padding(horizontal = 18.dp),
+                            .padding(horizontal = dimensionResource(R.dimen.rule_ai_horizontal_18)),
                         reverseLayout = true,
-                        contentPadding = PaddingValues(vertical = 18.dp),
-                        verticalArrangement = Arrangement.spacedBy(14.dp)
+                        contentPadding = PaddingValues(vertical = dimensionResource(R.dimen.rule_ai_horizontal_18)),
+                        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.ai_padding_14))
                     ) {
                         items(
                             items = state.daftarPesan.reversed(),
@@ -231,35 +234,35 @@ fun RuleBasedAIScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .align(Alignment.Center)
-                            .padding(horizontal = 28.dp),
+                            .padding(horizontal = dimensionResource(R.dimen.rule_ai_horizontal_28)),
                         horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.ai_padding_12))
                     ) {
                         Surface(
                             color = MaterialTheme.colorScheme.secondaryContainer,
-                            shape = RoundedCornerShape(22.dp)
+                            shape = RoundedCornerShape(dimensionResource(R.dimen.rule_ai_vertical_22))
                         ) {
                             Text(
-                                text = "AI",
+                                text = stringResource(R.string.contextual_ai_badge),
                                 style = MaterialTheme.typography.headlineMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.padding(
-                                    horizontal = 22.dp,
-                                    vertical = 16.dp
+                                    horizontal = dimensionResource(R.dimen.rule_ai_vertical_22),
+                                    vertical = dimensionResource(R.dimen.ai_padding_16)
                                 )
                             )
                         }
 
                         Text(
-                            text = "Halo! Ada yang ingin kamu pelajari hari ini?",
+                            text = stringResource(R.string.rule_ai_empty_title),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface
                         )
 
                         Text(
-                            text = "Tanyakan materi atau konsep yang ingin kamu pahami. StudyPilot AI siap membantu proses belajarmu.",
+                            text = stringResource(R.string.rule_ai_empty_subtitle),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -268,19 +271,21 @@ fun RuleBasedAIScreen(
             }
         }
 
-        // PESAN ERROR
         state.pesanError?.let { pesan ->
             Surface(
                 color = MaterialTheme.colorScheme.errorContainer,
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(dimensionResource(R.dimen.ai_radius_12)),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 6.dp)
+                    .padding(
+                        horizontal = dimensionResource(R.dimen.ai_padding_16),
+                        vertical = dimensionResource(R.dimen.ai_padding_6)
+                    )
             ) {
                 Row(
                     modifier = Modifier.padding(
-                        horizontal = 12.dp,
-                        vertical = 8.dp
+                        horizontal = dimensionResource(R.dimen.ai_padding_12),
+                        vertical = dimensionResource(R.dimen.ai_padding_8)
                     ),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -294,56 +299,52 @@ fun RuleBasedAIScreen(
             }
         }
 
-        // INPUT PESAN (terangkat tepat di atas keyboard)
         Surface(
             color = MaterialTheme.colorScheme.surface,
-            shadowElevation = 4.dp
+            shadowElevation = dimensionResource(R.dimen.ai_elevation_4)
         ) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 14.dp, vertical = 12.dp),
+                    .padding(
+                        horizontal = dimensionResource(R.dimen.ai_padding_14),
+                        vertical = dimensionResource(R.dimen.ai_padding_12)
+                    ),
                 verticalAlignment = Alignment.Bottom
             ) {
                 OutlinedTextField(
                     value = state.inputPesan,
                     onValueChange = viewModel::ubahInput,
                     modifier = Modifier.weight(1f),
-                    placeholder = {
-                        Text("Tanyakan sesuatu...")
-                    },
-                    shape = RoundedCornerShape(18.dp),
+                    placeholder = { Text(stringResource(R.string.rule_ai_input_placeholder)) },
+                    shape = RoundedCornerShape(dimensionResource(R.dimen.ai_radius_18)),
                     maxLines = 4,
                     enabled = !state.mengirim,
-                    keyboardOptions = KeyboardOptions(
-                        imeAction = ImeAction.Send
-                    ),
-                    keyboardActions = KeyboardActions(
-                        onSend = { kirimDanTutupKeyboard() }
-                    )
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
+                    keyboardActions = KeyboardActions(onSend = { kirimDanTutupKeyboard() })
                 )
 
-                Spacer(modifier = Modifier.width(8.dp))
+                Spacer(modifier = Modifier.width(dimensionResource(R.dimen.ai_padding_8)))
 
                 Button(
                     onClick = kirimDanTutupKeyboard,
                     enabled = !state.mengirim && state.inputPesan.isNotBlank(),
                     modifier = Modifier
-                        .size(52.dp)
-                        .semantics { contentDescription = "Kirim" },
-                    shape = RoundedCornerShape(14.dp),
+                        .size(dimensionResource(R.dimen.rule_ai_send_button_size))
+                        .semantics { contentDescription = sendLabel },
+                    shape = RoundedCornerShape(dimensionResource(R.dimen.ai_radius_14)),
                     contentPadding = PaddingValues(0.dp)
                 ) {
                     if (state.mengirim) {
                         CircularProgressIndicator(
-                            modifier = Modifier.size(19.dp),
-                            strokeWidth = 2.dp,
+                            modifier = Modifier.size(dimensionResource(R.dimen.ai_progress_size)),
+                            strokeWidth = dimensionResource(R.dimen.ai_progress_stroke),
                             color = MaterialTheme.colorScheme.onPrimary
                         )
                     } else {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.Send,
-                            contentDescription = "Kirim"
+                            contentDescription = sendLabel
                         )
                     }
                 }
@@ -357,66 +358,53 @@ private fun ChatBubble(
     message: String,
     isUser: Boolean
 ) {
+    val radiusLarge = dimensionResource(R.dimen.ai_radius_18)
+    val radiusSmall = dimensionResource(R.dimen.ai_radius_4)
+
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = if (isUser) {
-            Arrangement.End
-        } else {
-            Arrangement.Start
-        },
+        horizontalArrangement = if (isUser) Arrangement.End else Arrangement.Start,
         verticalAlignment = Alignment.Top
     ) {
         if (!isUser) {
             Surface(
                 color = MaterialTheme.colorScheme.secondaryContainer,
-                shape = RoundedCornerShape(10.dp)
+                shape = RoundedCornerShape(dimensionResource(R.dimen.ai_radius_10))
             ) {
                 Text(
-                    text = "AI",
+                    text = stringResource(R.string.contextual_ai_badge),
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSecondaryContainer,
-                    modifier = Modifier.padding(9.dp)
+                    modifier = Modifier.padding(dimensionResource(R.dimen.ai_padding_9))
                 )
             }
 
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.width(dimensionResource(R.dimen.ai_padding_8)))
         }
 
         Surface(
-            color = if (isUser) {
-                MaterialTheme.colorScheme.primary
-            } else {
-                MaterialTheme.colorScheme.surface
-            },
-            border = if (isUser) {
-                null
-            } else {
-                BorderStroke(
-                    1.dp,
-                    MaterialTheme.colorScheme.outlineVariant
-                )
-            },
-            shape = RoundedCornerShape(
-                topStart = 18.dp,
-                topEnd = 18.dp,
-                bottomStart = if (isUser) 18.dp else 4.dp,
-                bottomEnd = if (isUser) 4.dp else 18.dp
+            color = if (isUser) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface,
+            border = if (isUser) null else BorderStroke(
+                dimensionResource(R.dimen.ai_border_width),
+                MaterialTheme.colorScheme.outlineVariant
             ),
-            modifier = Modifier.widthIn(max = 300.dp)
+            shape = RoundedCornerShape(
+                topStart = radiusLarge,
+                topEnd = radiusLarge,
+                bottomStart = if (isUser) radiusLarge else radiusSmall,
+                bottomEnd = if (isUser) radiusSmall else radiusLarge
+            ),
+            modifier = Modifier.widthIn(max = dimensionResource(R.dimen.rule_ai_bubble_max_width))
         ) {
             Text(
                 text = message,
                 modifier = Modifier.padding(
-                    horizontal = 14.dp,
-                    vertical = 12.dp
+                    horizontal = dimensionResource(R.dimen.ai_padding_14),
+                    vertical = dimensionResource(R.dimen.ai_padding_12)
                 ),
                 style = MaterialTheme.typography.bodyMedium,
-                color = if (isUser) {
-                    MaterialTheme.colorScheme.onPrimary
-                } else {
-                    MaterialTheme.colorScheme.onSurface
-                }
+                color = if (isUser) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
             )
         }
     }

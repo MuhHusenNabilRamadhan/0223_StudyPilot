@@ -355,7 +355,11 @@ fun LoginScreen(
                 color = TextSecondaryGray
             )
 
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(
+                modifier = Modifier.width(
+                    dimensionResource(R.dimen.auth_footer_link_spacing)
+                )
+            )
 
             FilledTonalIconButton(
                 onClick = onNavigateToRegister,
@@ -378,8 +382,8 @@ fun LoginScreen(
 }
 
 /**
-- Ikon mata untuk menampilkan atau menyembunyikan password.
-- Tidak membutuhkan dependency material-icons-extended.
+ * Ikon mata untuk menampilkan atau menyembunyikan password.
+ * Tidak membutuhkan dependency material-icons-extended.
  */
 @Composable
 private fun IkonMataPassword(
@@ -388,7 +392,9 @@ private fun IkonMataPassword(
     val warna = LocalContentColor.current
 
     Canvas(
-        modifier = Modifier.size(24.dp)
+        modifier = Modifier.size(
+            dimensionResource(R.dimen.auth_eye_icon_size)
+        )
     ) {
         val lebar = size.width
         val tinggi = size.height

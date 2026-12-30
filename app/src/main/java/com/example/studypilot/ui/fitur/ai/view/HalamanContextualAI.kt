@@ -24,6 +24,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -31,6 +33,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.studypilot.R
 import com.example.studypilot.data.modeldata.ChatMessageDto
 import com.example.studypilot.data.modeldata.ChatResult
 import com.example.studypilot.data.modeldata.ConversationSummaryDto
@@ -59,8 +62,9 @@ fun ContextualAIScreen(
     }
 
     val judulMateri = state.judulMateri.ifBlank {
-        "Materi #${state.materiId}"
+        stringResource(R.string.contextual_ai_material_fallback, state.materiId)
     }
+    val sendLabel = stringResource(R.string.contextual_ai_send)
 
     Column(
         modifier = Modifier
@@ -69,7 +73,7 @@ fun ContextualAIScreen(
             .imePadding()
     ) {
         HeaderStudyPilot(
-            judul = "Contextual AI",
+            judul = stringResource(R.string.contextual_ai_title),
             subjudul = judulMateri,
             onBack = {
                 tutupKeyboard()
@@ -86,14 +90,13 @@ fun ContextualAIScreen(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Add,
-                        contentDescription = "Chat Baru",
+                        contentDescription = stringResource(R.string.contextual_ai_new_chat),
                         tint = MaterialTheme.colorScheme.primary
                     )
                 }
             }
         )
 
-        // Riwayat percakapan
         RiwayatContextualAI(
             daftarPercakapan = state.daftarPercakapan,
             percakapanAktifId = state.percakapanAktifId,
@@ -111,7 +114,6 @@ fun ContextualAIScreen(
 
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
-        // Area percakapan
         Column(
             modifier = Modifier
                 .weight(1f)
@@ -122,29 +124,31 @@ fun ContextualAIScreen(
                     onClick = tutupKeyboard
                 )
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+                .padding(
+                    horizontal = dimensionResource(R.dimen.ai_padding_16),
+                    vertical = dimensionResource(R.dimen.ai_padding_16)
+                ),
+            verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.ai_padding_16))
         ) {
-            // Informasi konteks materi
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 color = MaterialTheme.colorScheme.primaryContainer,
-                shape = RoundedCornerShape(18.dp)
+                shape = RoundedCornerShape(dimensionResource(R.dimen.ai_radius_18))
             ) {
                 Row(
-                    modifier = Modifier.padding(16.dp),
+                    modifier = Modifier.padding(dimensionResource(R.dimen.ai_padding_16)),
                     verticalAlignment = Alignment.Top,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.ai_padding_12))
                 ) {
                     Surface(
                         color = MaterialTheme.colorScheme.surface.copy(alpha = 0.8f),
-                        shape = RoundedCornerShape(12.dp)
+                        shape = RoundedCornerShape(dimensionResource(R.dimen.ai_radius_12))
                     ) {
                         Text(
-                            text = "AI",
+                            text = stringResource(R.string.contextual_ai_badge),
                             modifier = Modifier.padding(
-                                horizontal = 12.dp,
-                                vertical = 10.dp
+                                horizontal = dimensionResource(R.dimen.ai_padding_12),
+                                vertical = dimensionResource(R.dimen.ai_padding_10)
                             ),
                             color = MaterialTheme.colorScheme.primary,
                             fontWeight = FontWeight.Bold
@@ -152,17 +156,17 @@ fun ContextualAIScreen(
                     }
 
                     Column(
-                        verticalArrangement = Arrangement.spacedBy(5.dp)
+                        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.ai_padding_5))
                     ) {
                         Text(
-                            text = "Mode Diskusi Kontekstual",
+                            text = stringResource(R.string.contextual_ai_mode_title),
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onPrimaryContainer
                         )
 
                         Text(
-                            text = "Diskusikan materi \"$judulMateri\". Jawaban AI akan mengacu pada isi materi yang dipilih.",
+                            text = stringResource(R.string.contextual_ai_mode_desc, judulMateri),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onPrimaryContainer
                         )
@@ -170,17 +174,16 @@ fun ContextualAIScreen(
                 }
             }
 
-            // Pesan error
             state.pesanError?.let { pesan ->
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
                     color = MaterialTheme.colorScheme.errorContainer,
-                    shape = RoundedCornerShape(14.dp)
+                    shape = RoundedCornerShape(dimensionResource(R.dimen.ai_radius_14))
                 ) {
                     Row(
-                        modifier = Modifier.padding(12.dp),
+                        modifier = Modifier.padding(dimensionResource(R.dimen.ai_padding_12)),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.ai_padding_8))
                     ) {
                         Text(
                             text = pesan,
@@ -194,7 +197,7 @@ fun ContextualAIScreen(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Refresh,
-                                contentDescription = "Muat Ulang",
+                                contentDescription = stringResource(R.string.contextual_ai_reload),
                                 tint = MaterialTheme.colorScheme.onErrorContainer
                             )
                         }
@@ -202,7 +205,6 @@ fun ContextualAIScreen(
                 }
             }
 
-            // Hasil chat atau panduan awal
             val hasilChat = state.hasilChat
 
             if (hasilChat != null) {
@@ -214,25 +216,24 @@ fun ContextualAIScreen(
                 )
             }
 
-            // Status AI sedang memproses
             if (state.mengirim) {
                 Surface(
                     color = MaterialTheme.colorScheme.surfaceVariant,
-                    shape = RoundedCornerShape(14.dp),
+                    shape = RoundedCornerShape(dimensionResource(R.dimen.ai_radius_14)),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Row(
-                        modifier = Modifier.padding(14.dp),
+                        modifier = Modifier.padding(dimensionResource(R.dimen.ai_padding_14)),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.ai_padding_12))
                     ) {
                         CircularProgressIndicator(
-                            modifier = Modifier.size(20.dp),
-                            strokeWidth = 2.dp
+                            modifier = Modifier.size(dimensionResource(R.dimen.ai_progress_size)),
+                            strokeWidth = dimensionResource(R.dimen.ai_progress_stroke)
                         )
 
                         Text(
-                            text = "AI sedang menganalisis isi materi...",
+                            text = stringResource(R.string.contextual_ai_analyzing),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -241,55 +242,53 @@ fun ContextualAIScreen(
             }
         }
 
-        // Komposer pesan
         Surface(
             color = MaterialTheme.colorScheme.surface,
-            shadowElevation = 4.dp
+            shadowElevation = dimensionResource(R.dimen.ai_elevation_4)
         ) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                    .padding(
+                        horizontal = dimensionResource(R.dimen.ai_padding_16),
+                        vertical = dimensionResource(R.dimen.ai_padding_12)
+                    ),
                 verticalAlignment = Alignment.Bottom,
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.ai_padding_10))
             ) {
                 OutlinedTextField(
                     value = state.inputPesan,
                     onValueChange = viewModel::ubahInput,
                     modifier = Modifier.weight(1f),
                     placeholder = {
-                        Text("Tanyakan isi materi ini...")
+                        Text(stringResource(R.string.contextual_ai_input_placeholder))
                     },
                     enabled = !state.mengirim,
                     maxLines = 4,
-                    shape = RoundedCornerShape(16.dp),
-                    keyboardOptions = KeyboardOptions(
-                        imeAction = ImeAction.Send
-                    ),
-                    keyboardActions = KeyboardActions(
-                        onSend = { kirimDanTutupKeyboard() }
-                    )
+                    shape = RoundedCornerShape(dimensionResource(R.dimen.ai_radius_16)),
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
+                    keyboardActions = KeyboardActions(onSend = { kirimDanTutupKeyboard() })
                 )
 
                 Button(
                     onClick = kirimDanTutupKeyboard,
                     enabled = !state.mengirim && state.inputPesan.isNotBlank(),
                     modifier = Modifier
-                        .size(54.dp)
-                        .semantics { contentDescription = "Kirim" },
-                    shape = RoundedCornerShape(16.dp),
+                        .size(dimensionResource(R.dimen.ai_send_button_size))
+                        .semantics { contentDescription = sendLabel },
+                    shape = RoundedCornerShape(dimensionResource(R.dimen.ai_radius_16)),
                     contentPadding = PaddingValues(0.dp)
                 ) {
                     if (state.mengirim) {
                         CircularProgressIndicator(
-                            modifier = Modifier.size(20.dp),
-                            strokeWidth = 2.dp,
+                            modifier = Modifier.size(dimensionResource(R.dimen.ai_progress_size)),
+                            strokeWidth = dimensionResource(R.dimen.ai_progress_stroke),
                             color = MaterialTheme.colorScheme.onPrimary
                         )
                     } else {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.Send,
-                            contentDescription = "Kirim"
+                            contentDescription = sendLabel
                         )
                     }
                 }
@@ -311,46 +310,47 @@ private fun RiwayatContextualAI(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 14.dp),
+                .padding(
+                    horizontal = dimensionResource(R.dimen.ai_padding_16),
+                    vertical = dimensionResource(R.dimen.ai_padding_14)
+                ),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
+            horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.ai_padding_10))
         ) {
             CircularProgressIndicator(
-                modifier = Modifier.size(18.dp),
-                strokeWidth = 2.dp
+                modifier = Modifier.size(dimensionResource(R.dimen.ai_progress_small)),
+                strokeWidth = dimensionResource(R.dimen.ai_progress_stroke)
             )
 
             Text(
-                text = "Memuat riwayat percakapan...",
+                text = stringResource(R.string.contextual_ai_loading_history),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
     } else if (daftarPercakapan.isNotEmpty()) {
         Column(
-            modifier = Modifier.padding(vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp)
+            modifier = Modifier.padding(vertical = dimensionResource(R.dimen.ai_padding_8)),
+            verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.ai_padding_6))
         ) {
             Text(
-                text = "RIWAYAT PERCAKAPAN",
-                modifier = Modifier.padding(horizontal = 16.dp),
+                text = stringResource(R.string.contextual_ai_history_header),
+                modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.ai_padding_16)),
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
             LazyRow(
-                contentPadding = PaddingValues(horizontal = 16.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.ai_padding_16)),
+                horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.ai_padding_8))
             ) {
                 item(key = "chat_baru") {
                     FilterChip(
                         selected = percakapanAktifId == null,
                         onClick = onPercakapanBaru,
                         enabled = !mengirim,
-                        label = {
-                            Text("Sesi Baru")
-                        }
+                        label = { Text(stringResource(R.string.contextual_ai_new_session)) }
                     )
                 }
 
@@ -360,14 +360,12 @@ private fun RiwayatContextualAI(
                 ) { percakapan ->
                     FilterChip(
                         selected = percakapanAktifId == percakapan.id.toInt(),
-                        onClick = {
-                            onPilihPercakapan(percakapan.id.toInt())
-                        },
+                        onClick = { onPilihPercakapan(percakapan.id.toInt()) },
                         enabled = !mengirim,
                         label = {
                             Text(
                                 text = percakapan.title.ifBlank {
-                                    "Sesi #${percakapan.id}"
+                                    stringResource(R.string.contextual_ai_session_fallback, percakapan.id)
                                 },
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
@@ -386,41 +384,41 @@ private fun PanduanTanyaKontekstual(
     onPilihSaran: (String) -> Unit
 ) {
     val saranPertanyaan = listOf(
-        "Buatkan ringkasan poin-poin utama dari materi ini.",
-        "Jelaskan konsep paling penting dalam materi ini dengan bahasa sederhana.",
-        "Apa saja istilah kunci yang perlu saya pahami dari materi ini?"
+        stringResource(R.string.contextual_ai_suggestion_1),
+        stringResource(R.string.contextual_ai_suggestion_2),
+        stringResource(R.string.contextual_ai_suggestion_3)
     )
 
     Column(
-        verticalArrangement = Arrangement.spacedBy(14.dp)
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.ai_padding_14))
     ) {
         if (percakapanAktifId != null) {
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 color = MaterialTheme.colorScheme.secondaryContainer,
-                shape = RoundedCornerShape(14.dp)
+                shape = RoundedCornerShape(dimensionResource(R.dimen.ai_radius_14))
             ) {
                 Text(
-                    text = "Melanjutkan sesi percakapan #$percakapanAktifId. Ketik pertanyaanmu di bawah.",
+                    text = stringResource(R.string.contextual_ai_continue_session, percakapanAktifId),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSecondaryContainer,
-                    modifier = Modifier.padding(14.dp)
+                    modifier = Modifier.padding(dimensionResource(R.dimen.ai_padding_14))
                 )
             }
         }
 
         Column(
-            verticalArrangement = Arrangement.spacedBy(5.dp)
+            verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.ai_padding_5))
         ) {
             Text(
-                text = "Mulai Diskusi",
+                text = stringResource(R.string.contextual_ai_start_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface
             )
 
             Text(
-                text = "Pilih salah satu pertanyaan berikut atau tulis pertanyaanmu sendiri.",
+                text = stringResource(R.string.contextual_ai_start_subtitle),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -430,30 +428,28 @@ private fun PanduanTanyaKontekstual(
             Surface(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable {
-                        onPilihSaran(saran)
-                    },
+                    .clickable { onPilihSaran(saran) },
                 color = MaterialTheme.colorScheme.surface,
                 border = BorderStroke(
-                    1.dp,
+                    dimensionResource(R.dimen.ai_border_width),
                     MaterialTheme.colorScheme.outlineVariant
                 ),
-                shape = RoundedCornerShape(16.dp)
+                shape = RoundedCornerShape(dimensionResource(R.dimen.ai_radius_16))
             ) {
                 Row(
-                    modifier = Modifier.padding(15.dp),
+                    modifier = Modifier.padding(dimensionResource(R.dimen.ai_padding_15)),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.ai_padding_12))
                 ) {
                     Surface(
                         color = MaterialTheme.colorScheme.secondaryContainer,
-                        shape = RoundedCornerShape(10.dp)
+                        shape = RoundedCornerShape(dimensionResource(R.dimen.ai_radius_10))
                     ) {
                         Text(
                             text = "${index + 1}",
                             modifier = Modifier.padding(
-                                horizontal = 11.dp,
-                                vertical = 8.dp
+                                horizontal = dimensionResource(R.dimen.ai_padding_11),
+                                vertical = dimensionResource(R.dimen.ai_padding_8)
                             ),
                             color = MaterialTheme.colorScheme.onSecondaryContainer,
                             fontWeight = FontWeight.Bold
@@ -477,7 +473,7 @@ private fun TampilanHasilChatContextual(
     hasil: ChatResult
 ) {
     Column(
-        verticalArrangement = Arrangement.spacedBy(14.dp)
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.ai_padding_14))
     ) {
         hasil.userMessage?.let { pesanUser ->
             BubblePesanContextual(
@@ -491,8 +487,7 @@ private fun TampilanHasilChatContextual(
             BubblePesanContextual(
                 pesan = pesanAi,
                 isUser = false,
-                foundInMaterial = pesanAi.foundInMaterial
-                    ?: hasil.foundInMaterial
+                foundInMaterial = pesanAi.foundInMaterial ?: hasil.foundInMaterial
             )
         }
     }
@@ -504,40 +499,31 @@ private fun BubblePesanContextual(
     isUser: Boolean,
     foundInMaterial: Boolean?
 ) {
+    val radiusLarge = dimensionResource(R.dimen.ai_radius_18)
+    val radiusSmall = dimensionResource(R.dimen.ai_radius_5)
+
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = if (isUser) {
-            Arrangement.End
-        } else {
-            Arrangement.Start
-        }
+        horizontalArrangement = if (isUser) Arrangement.End else Arrangement.Start
     ) {
         Surface(
-            color = if (isUser) {
-                MaterialTheme.colorScheme.primary
-            } else {
-                MaterialTheme.colorScheme.surface
-            },
-            border = if (isUser) {
-                null
-            } else {
-                BorderStroke(
-                    1.dp,
-                    MaterialTheme.colorScheme.outlineVariant
-                )
-            },
+            color = if (isUser) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface,
+            border = if (isUser) null else BorderStroke(
+                dimensionResource(R.dimen.ai_border_width),
+                MaterialTheme.colorScheme.outlineVariant
+            ),
             shape = RoundedCornerShape(
-                topStart = 18.dp,
-                topEnd = 18.dp,
-                bottomStart = if (isUser) 18.dp else 5.dp,
-                bottomEnd = if (isUser) 5.dp else 18.dp
+                topStart = radiusLarge,
+                topEnd = radiusLarge,
+                bottomStart = if (isUser) radiusLarge else radiusSmall,
+                bottomEnd = if (isUser) radiusSmall else radiusLarge
             ),
             modifier = Modifier.fillMaxWidth(0.9f),
-            shadowElevation = if (isUser) 0.dp else 1.dp
+            shadowElevation = if (isUser) dimensionResource(R.dimen.ai_elevation_0) else dimensionResource(R.dimen.ai_elevation_1)
         ) {
             Column(
-                modifier = Modifier.padding(14.dp),
-                verticalArrangement = Arrangement.spacedBy(9.dp)
+                modifier = Modifier.padding(dimensionResource(R.dimen.ai_padding_14)),
+                verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.ai_padding_9))
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -545,14 +531,14 @@ private fun BubblePesanContextual(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = if (isUser) "Kamu" else "StudyPilot AI",
+                        text = if (isUser) {
+                            stringResource(R.string.contextual_ai_sender_user)
+                        } else {
+                            stringResource(R.string.contextual_ai_sender_ai)
+                        },
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.Bold,
-                        color = if (isUser) {
-                            MaterialTheme.colorScheme.onPrimary
-                        } else {
-                            MaterialTheme.colorScheme.primary
-                        }
+                        color = if (isUser) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.primary
                     )
 
                     if (!isUser && foundInMaterial != null) {
@@ -562,13 +548,13 @@ private fun BubblePesanContextual(
                             } else {
                                 MaterialTheme.colorScheme.tertiaryContainer
                             },
-                            shape = RoundedCornerShape(8.dp)
+                            shape = RoundedCornerShape(dimensionResource(R.dimen.ai_radius_8))
                         ) {
                             Text(
                                 text = if (foundInMaterial) {
-                                    "Sesuai Materi"
+                                    stringResource(R.string.contextual_ai_in_material)
                                 } else {
-                                    "Penjelasan Umum"
+                                    stringResource(R.string.contextual_ai_general_explanation)
                                 },
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Medium,
@@ -578,8 +564,8 @@ private fun BubblePesanContextual(
                                     MaterialTheme.colorScheme.onTertiaryContainer
                                 },
                                 modifier = Modifier.padding(
-                                    horizontal = 8.dp,
-                                    vertical = 4.dp
+                                    horizontal = dimensionResource(R.dimen.ai_padding_8),
+                                    vertical = dimensionResource(R.dimen.ai_padding_4)
                                 )
                             )
                         }
@@ -589,11 +575,7 @@ private fun BubblePesanContextual(
                 Text(
                     text = pesan.content,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = if (isUser) {
-                        MaterialTheme.colorScheme.onPrimary
-                    } else {
-                        MaterialTheme.colorScheme.onSurface
-                    }
+                    color = if (isUser) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
                 )
 
                 pesan.createdAt?.let { waktu ->

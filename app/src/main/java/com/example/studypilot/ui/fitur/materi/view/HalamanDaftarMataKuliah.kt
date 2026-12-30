@@ -29,7 +29,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -55,6 +54,9 @@ fun DaftarMataKuliahScreen(
     val labelAdd = stringResource(R.string.course_list_add)
     val labelRetry = stringResource(R.string.course_list_retry)
     val labelAddFirst = stringResource(R.string.course_list_add_first)
+    val labelCancel = stringResource(R.string.course_list_cancel)
+    val labelDelete = stringResource(R.string.course_list_delete)
+    val labelClose = stringResource(R.string.course_list_close)
 
     DisposableEffect(lifecycleOwner, viewModel) {
         val observer = LifecycleEventObserver { _, event ->
@@ -86,24 +88,27 @@ fun DaftarMataKuliahScreen(
             },
             title = {
                 Text(
-                    text = "Hapus Mata Kuliah?",
+                    text = stringResource(R.string.course_list_delete_title),
                     fontWeight = FontWeight.Bold
                 )
             },
             text = {
                 Text(
-                    text = "Apakah kamu yakin ingin menghapus \"${target.namaMk}\"? Semua topik, materi, dan berkas terkait akan ikut terhapus permanen."
+                    text = stringResource(
+                        R.string.course_list_delete_message,
+                        target.namaMk
+                    )
                 )
             },
             dismissButton = {
                 OutlinedIconButton(
                     onClick = { mataKuliahAkanDihapus = null },
                     enabled = state.sedangMenghapusMataKuliah == null,
-                    modifier = Modifier.semantics { contentDescription = "Batal" }
+                    modifier = Modifier.semantics { contentDescription = labelCancel }
                 ) {
                     Icon(
                         imageVector = Icons.Default.Close,
-                        contentDescription = "Batal"
+                        contentDescription = labelCancel
                     )
                 }
             },
@@ -115,7 +120,7 @@ fun DaftarMataKuliahScreen(
                     },
                     enabled = state.sedangMenghapusMataKuliah == null,
                     modifier = Modifier.semantics {
-                        contentDescription = "Hapus Mata Kuliah"
+                        contentDescription = labelDelete
                     },
                     colors = IconButtonDefaults.filledIconButtonColors(
                         containerColor = MaterialTheme.colorScheme.error,
@@ -124,7 +129,7 @@ fun DaftarMataKuliahScreen(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Delete,
-                        contentDescription = "Hapus Mata Kuliah"
+                        contentDescription = labelDelete
                     )
                 }
             }
@@ -145,10 +150,12 @@ fun DaftarMataKuliahScreen(
                 Button(
                     onClick = onTambahMataKuliah,
                     modifier = Modifier.semantics { contentDescription = labelAdd },
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(
+                        dimensionResource(R.dimen.course_list_radius_12)
+                    ),
                     contentPadding = PaddingValues(
-                        horizontal = 14.dp,
-                        vertical = 10.dp
+                        horizontal = dimensionResource(R.dimen.course_list_padding_14),
+                        vertical = dimensionResource(R.dimen.course_list_padding_10)
                     )
                 ) {
                     Icon(
@@ -177,7 +184,9 @@ fun DaftarMataKuliahScreen(
                 ) {
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                        verticalArrangement = Arrangement.spacedBy(
+                            dimensionResource(R.dimen.course_list_spacing_12)
+                        )
                     ) {
                         CircularProgressIndicator(
                             color = MaterialTheme.colorScheme.primary
@@ -198,15 +207,17 @@ fun DaftarMataKuliahScreen(
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxWidth()
-                        .padding(24.dp),
+                        .padding(dimensionResource(R.dimen.course_list_padding_24)),
                     contentAlignment = Alignment.Center
                 ) {
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(14.dp)
+                        verticalArrangement = Arrangement.spacedBy(
+                            dimensionResource(R.dimen.course_list_spacing_14)
+                        )
                     ) {
                         Text(
-                            text = "!",
+                            text = stringResource(R.string.course_list_error_icon),
                             style = MaterialTheme.typography.headlineLarge,
                             color = MaterialTheme.colorScheme.error
                         )
@@ -244,23 +255,27 @@ fun DaftarMataKuliahScreen(
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxWidth()
-                        .padding(24.dp),
+                        .padding(dimensionResource(R.dimen.course_list_padding_24)),
                     contentAlignment = Alignment.Center
                 ) {
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                        verticalArrangement = Arrangement.spacedBy(
+                            dimensionResource(R.dimen.course_list_spacing_12)
+                        )
                     ) {
                         state.pesanSukses?.let { pesan ->
                             Surface(
                                 color = MaterialTheme.colorScheme.secondaryContainer,
-                                shape = RoundedCornerShape(12.dp),
+                                shape = RoundedCornerShape(
+                                    dimensionResource(R.dimen.course_list_radius_12)
+                                ),
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Row(
                                     modifier = Modifier.padding(
-                                        horizontal = 12.dp,
-                                        vertical = 8.dp
+                                        horizontal = dimensionResource(R.dimen.course_list_padding_12),
+                                        vertical = dimensionResource(R.dimen.course_list_padding_8)
                                     ),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
@@ -274,7 +289,7 @@ fun DaftarMataKuliahScreen(
                                     IconButton(onClick = viewModel::hapusPesan) {
                                         Icon(
                                             imageVector = Icons.Default.Close,
-                                            contentDescription = "Tutup",
+                                            contentDescription = labelClose,
                                             tint = MaterialTheme.colorScheme.onSecondaryContainer
                                         )
                                     }
@@ -283,15 +298,19 @@ fun DaftarMataKuliahScreen(
                         }
 
                         Surface(
-                            shape = RoundedCornerShape(22.dp),
+                            shape = RoundedCornerShape(
+                                dimensionResource(R.dimen.course_list_radius_22)
+                            ),
                             color = MaterialTheme.colorScheme.surfaceVariant
                         ) {
                             Box(
-                                modifier = Modifier.size(76.dp),
+                                modifier = Modifier.size(
+                                    dimensionResource(R.dimen.course_list_empty_icon_size)
+                                ),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Text(
-                                    text = "▤",
+                                    text = stringResource(R.string.course_list_card_icon),
                                     style = MaterialTheme.typography.headlineLarge,
                                     color = MaterialTheme.colorScheme.primary
                                 )
@@ -340,17 +359,19 @@ fun DaftarMataKuliahScreen(
                                     horizontal = dimensionResource(
                                         R.dimen.course_list_horizontal
                                     ),
-                                    vertical = 8.dp
+                                    vertical = dimensionResource(R.dimen.course_list_padding_8)
                                 ),
                             color = MaterialTheme.colorScheme.secondaryContainer,
-                            shape = RoundedCornerShape(12.dp)
+                            shape = RoundedCornerShape(
+                                dimensionResource(R.dimen.course_list_radius_12)
+                            )
                         ) {
                             Row(
                                 modifier = Modifier.padding(
-                                    start = 12.dp,
-                                    end = 4.dp,
-                                    top = 4.dp,
-                                    bottom = 4.dp
+                                    start = dimensionResource(R.dimen.course_list_padding_12),
+                                    end = dimensionResource(R.dimen.course_list_padding_4),
+                                    top = dimensionResource(R.dimen.course_list_padding_4),
+                                    bottom = dimensionResource(R.dimen.course_list_padding_4)
                                 ),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
@@ -364,7 +385,7 @@ fun DaftarMataKuliahScreen(
                                 IconButton(onClick = viewModel::hapusPesan) {
                                     Icon(
                                         imageVector = Icons.Default.Close,
-                                        contentDescription = "Tutup",
+                                        contentDescription = labelClose,
                                         tint = MaterialTheme.colorScheme.onSecondaryContainer
                                     )
                                 }
@@ -382,14 +403,18 @@ fun DaftarMataKuliahScreen(
                                     horizontal = dimensionResource(
                                         R.dimen.course_list_horizontal
                                     ),
-                                    vertical = 8.dp
+                                    vertical = dimensionResource(R.dimen.course_list_padding_8)
                                 ),
                             color = MaterialTheme.colorScheme.errorContainer,
-                            shape = RoundedCornerShape(12.dp)
+                            shape = RoundedCornerShape(
+                                dimensionResource(R.dimen.course_list_radius_12)
+                            )
                         ) {
                             Text(
                                 text = pesan,
-                                modifier = Modifier.padding(12.dp),
+                                modifier = Modifier.padding(
+                                    dimensionResource(R.dimen.course_list_padding_12)
+                                ),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onErrorContainer
                             )
@@ -420,7 +445,9 @@ fun DaftarMataKuliahScreen(
                                 ),
                                 style = MaterialTheme.typography.labelLarge,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(bottom = 2.dp)
+                                modifier = Modifier.padding(
+                                    bottom = dimensionResource(R.dimen.course_list_padding_2)
+                                )
                             )
                         }
 
@@ -469,6 +496,7 @@ private fun ItemKartuMataKuliah(
     }
     val labelEdit = stringResource(R.string.course_list_edit)
     val labelOpen = stringResource(R.string.course_list_open)
+    val labelDelete = stringResource(R.string.course_list_delete)
 
     Surface(
         modifier = Modifier
@@ -479,41 +507,51 @@ private fun ItemKartuMataKuliah(
         ),
         color = MaterialTheme.colorScheme.surface,
         border = BorderStroke(
-            1.dp,
+            dimensionResource(R.dimen.course_list_border_thin),
             MaterialTheme.colorScheme.outlineVariant
         ),
-        shadowElevation = 1.dp
+        shadowElevation = dimensionResource(R.dimen.course_list_elevation_1)
     ) {
         Column(
             modifier = Modifier.padding(
                 dimensionResource(R.dimen.course_list_card_padding)
             ),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            verticalArrangement = Arrangement.spacedBy(
+                dimensionResource(R.dimen.course_list_spacing_12)
+            )
         ) {
             Row(
                 verticalAlignment = Alignment.Top
             ) {
                 Surface(
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(
+                        dimensionResource(R.dimen.course_list_radius_12)
+                    ),
                     color = MaterialTheme.colorScheme.surfaceVariant
                 ) {
                     Box(
-                        modifier = Modifier.size(46.dp),
+                        modifier = Modifier.size(
+                            dimensionResource(R.dimen.course_list_card_icon_size)
+                        ),
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = "▤",
+                            text = stringResource(R.string.course_list_card_icon),
                             style = MaterialTheme.typography.titleLarge,
                             color = MaterialTheme.colorScheme.primary
                         )
                     }
                 }
 
-                Spacer(Modifier.width(12.dp))
+                Spacer(
+                    Modifier.width(dimensionResource(R.dimen.course_list_padding_12))
+                )
 
                 Column(
                     modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                    verticalArrangement = Arrangement.spacedBy(
+                        dimensionResource(R.dimen.course_list_spacing_4)
+                    )
                 ) {
                     mataKuliah.kodeMk
                         ?.takeIf { it.isNotBlank() }
@@ -550,19 +588,21 @@ private fun ItemKartuMataKuliah(
                         onClick = onHapus,
                         enabled = !sedangMenghapus,
                         modifier = Modifier.semantics {
-                            contentDescription = "Hapus Mata Kuliah"
+                            contentDescription = labelDelete
                         }
                     ) {
                         if (sedangMenghapus) {
                             CircularProgressIndicator(
-                                modifier = Modifier.size(18.dp),
-                                strokeWidth = 2.dp,
+                                modifier = Modifier.size(
+                                    dimensionResource(R.dimen.course_list_loading_size)
+                                ),
+                                strokeWidth = dimensionResource(R.dimen.course_list_loading_stroke),
                                 color = MaterialTheme.colorScheme.error
                             )
                         } else {
                             Icon(
                                 imageVector = Icons.Default.Delete,
-                                contentDescription = "Hapus Mata Kuliah",
+                                contentDescription = labelDelete,
                                 tint = MaterialTheme.colorScheme.error
                             )
                         }
@@ -592,7 +632,9 @@ private fun ItemKartuMataKuliah(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Surface(
-                    shape = RoundedCornerShape(50.dp),
+                    shape = RoundedCornerShape(
+                        dimensionResource(R.dimen.course_list_radius_50)
+                    ),
                     color = MaterialTheme.colorScheme.secondaryContainer
                 ) {
                     Text(
@@ -601,8 +643,8 @@ private fun ItemKartuMataKuliah(
                             totalTopik
                         ),
                         modifier = Modifier.padding(
-                            horizontal = 12.dp,
-                            vertical = 7.dp
+                            horizontal = dimensionResource(R.dimen.course_list_padding_12),
+                            vertical = dimensionResource(R.dimen.course_list_padding_7)
                         ),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.SemiBold,

@@ -1,5 +1,6 @@
 package com.example.studypilot.ui.fitur.riwayat.view
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -14,12 +15,14 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.studypilot.R
 import com.example.studypilot.data.modeldata.AiConversationHistoryItemDto
 import com.example.studypilot.data.modeldata.LastStudiedMaterialDto
 import com.example.studypilot.data.modeldata.LatestEvaluationSummaryDto
@@ -29,12 +32,12 @@ import com.example.studypilot.ui.fitur.riwayat.viewmodel.RiwayatUiState
 import com.example.studypilot.ui.fitur.riwayat.viewmodel.RiwayatViewModel
 import com.example.studypilot.ui.komponen.HeaderStudyPilot
 
-private enum class FilterRiwayat(val label: String) {
-    SEMUA("Semua"),
-    LATIHAN("Latihan"),
-    KUIS("Kuis"),
-    AI("Percakapan AI"),
-    EVALUASI("Evaluasi")
+private enum class FilterRiwayat(@StringRes val labelRes: Int) {
+    SEMUA(R.string.riwayat_filter_all),
+    LATIHAN(R.string.riwayat_filter_practice),
+    KUIS(R.string.riwayat_filter_quiz),
+    AI(R.string.riwayat_filter_ai),
+    EVALUASI(R.string.riwayat_filter_evaluation)
 }
 
 @Composable
@@ -47,6 +50,7 @@ fun RiwayatScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     var filterAktif by remember { mutableStateOf(FilterRiwayat.SEMUA) }
+    val retryLabel = stringResource(R.string.button_retry)
 
     Column(
         modifier = Modifier
@@ -54,15 +58,15 @@ fun RiwayatScreen(
             .background(MaterialTheme.colorScheme.background)
     ) {
         HeaderStudyPilot(
-            judul = "Riwayat Belajar",
-            subjudul = "Lihat aktivitas pembelajaranmu",
+            judul = stringResource(R.string.riwayat_title),
+            subjudul = stringResource(R.string.riwayat_subtitle),
             onBack = onBack,
-            backContentDescription = "Kembali",
+            backContentDescription = stringResource(R.string.action_back),
             actions = {
                 IconButton(onClick = viewModel::muat) {
                     Icon(
                         imageVector = Icons.Default.Refresh,
-                        contentDescription = "Muat Ulang",
+                        contentDescription = stringResource(R.string.riwayat_reload),
                         tint = MaterialTheme.colorScheme.primary
                     )
                 }
@@ -77,14 +81,16 @@ fun RiwayatScreen(
                 ) {
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(14.dp)
+                        verticalArrangement = Arrangement.spacedBy(
+                            dimensionResource(R.dimen.riwayat_spacing_14)
+                        )
                     ) {
                         CircularProgressIndicator(
                             color = MaterialTheme.colorScheme.primary
                         )
 
                         Text(
-                            text = "Memuat riwayat belajar...",
+                            text = stringResource(R.string.riwayat_loading),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -96,22 +102,28 @@ fun RiwayatScreen(
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(24.dp),
+                        .padding(dimensionResource(R.dimen.riwayat_padding_24)),
                     contentAlignment = Alignment.Center
                 ) {
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
                         color = MaterialTheme.colorScheme.surface,
-                        shape = RoundedCornerShape(20.dp),
-                        tonalElevation = 2.dp
+                        shape = RoundedCornerShape(
+                            dimensionResource(R.dimen.riwayat_radius_20)
+                        ),
+                        tonalElevation = dimensionResource(R.dimen.riwayat_elevation_2)
                     ) {
                         Column(
-                            modifier = Modifier.padding(24.dp),
+                            modifier = Modifier.padding(
+                                dimensionResource(R.dimen.riwayat_padding_24)
+                            ),
                             horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(14.dp)
+                            verticalArrangement = Arrangement.spacedBy(
+                                dimensionResource(R.dimen.riwayat_spacing_14)
+                            )
                         ) {
                             Text(
-                                text = "Riwayat Belum Dapat Dimuat",
+                                text = stringResource(R.string.riwayat_error_title),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -127,12 +139,14 @@ fun RiwayatScreen(
                                 onClick = viewModel::muat,
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .semantics { contentDescription = "Coba Lagi" },
-                                shape = RoundedCornerShape(12.dp)
+                                    .semantics { contentDescription = retryLabel },
+                                shape = RoundedCornerShape(
+                                    dimensionResource(R.dimen.riwayat_radius_12)
+                                )
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Refresh,
-                                    contentDescription = "Coba Lagi"
+                                    contentDescription = retryLabel
                                 )
                             }
                         }
@@ -154,29 +168,35 @@ fun RiwayatScreen(
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
-                            .padding(24.dp),
+                            .padding(dimensionResource(R.dimen.riwayat_padding_24)),
                         contentAlignment = Alignment.Center
                     ) {
                         Surface(
                             modifier = Modifier.fillMaxWidth(),
                             color = MaterialTheme.colorScheme.surface,
-                            shape = RoundedCornerShape(20.dp),
-                            tonalElevation = 1.dp
+                            shape = RoundedCornerShape(
+                                dimensionResource(R.dimen.riwayat_radius_20)
+                            ),
+                            tonalElevation = dimensionResource(R.dimen.riwayat_elevation_1)
                         ) {
                             Column(
-                                modifier = Modifier.padding(24.dp),
+                                modifier = Modifier.padding(
+                                    dimensionResource(R.dimen.riwayat_padding_24)
+                                ),
                                 horizontalAlignment = Alignment.CenterHorizontally,
-                                verticalArrangement = Arrangement.spacedBy(10.dp)
+                                verticalArrangement = Arrangement.spacedBy(
+                                    dimensionResource(R.dimen.riwayat_spacing_10)
+                                )
                             ) {
                                 Text(
-                                    text = "Belum Ada Riwayat",
+                                    text = stringResource(R.string.riwayat_empty_title),
                                     style = MaterialTheme.typography.titleMedium,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
 
                                 Text(
-                                    text = "Aktivitas belajar yang kamu lakukan akan muncul di halaman ini.",
+                                    text = stringResource(R.string.riwayat_empty_subtitle),
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -188,10 +208,12 @@ fun RiwayatScreen(
                     LazyRow(
                         modifier = Modifier.fillMaxWidth(),
                         contentPadding = PaddingValues(
-                            horizontal = 20.dp,
-                            vertical = 14.dp
+                            horizontal = dimensionResource(R.dimen.riwayat_screen_horizontal),
+                            vertical = dimensionResource(R.dimen.riwayat_filter_vertical)
                         ),
-                        horizontalArrangement = Arrangement.spacedBy(9.dp)
+                        horizontalArrangement = Arrangement.spacedBy(
+                            dimensionResource(R.dimen.riwayat_spacing_9)
+                        )
                     ) {
                         items(FilterRiwayat.entries) { filter ->
                             FilterChip(
@@ -199,7 +221,7 @@ fun RiwayatScreen(
                                 onClick = { filterAktif = filter },
                                 label = {
                                     Text(
-                                        text = filter.label,
+                                        text = stringResource(filter.labelRes),
                                         fontWeight = if (filterAktif == filter) {
                                             FontWeight.SemiBold
                                         } else {
@@ -207,7 +229,9 @@ fun RiwayatScreen(
                                         }
                                     )
                                 },
-                                shape = RoundedCornerShape(12.dp)
+                                shape = RoundedCornerShape(
+                                    dimensionResource(R.dimen.riwayat_radius_12)
+                                )
                             )
                         }
                     }
@@ -224,28 +248,37 @@ fun RiwayatScreen(
                         Box(
                             modifier = Modifier
                                 .fillMaxSize()
-                                .padding(24.dp),
+                                .padding(dimensionResource(R.dimen.riwayat_padding_24)),
                             contentAlignment = Alignment.Center
                         ) {
                             Surface(
                                 modifier = Modifier.fillMaxWidth(),
                                 color = MaterialTheme.colorScheme.surface,
-                                shape = RoundedCornerShape(18.dp)
+                                shape = RoundedCornerShape(
+                                    dimensionResource(R.dimen.riwayat_radius_18)
+                                )
                             ) {
                                 Column(
-                                    modifier = Modifier.padding(24.dp),
+                                    modifier = Modifier.padding(
+                                        dimensionResource(R.dimen.riwayat_padding_24)
+                                    ),
                                     horizontalAlignment = Alignment.CenterHorizontally,
-                                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                                    verticalArrangement = Arrangement.spacedBy(
+                                        dimensionResource(R.dimen.riwayat_spacing_8)
+                                    )
                                 ) {
                                     Text(
-                                        text = "Belum Ada ${filterAktif.label}",
+                                        text = stringResource(
+                                            R.string.riwayat_filter_empty_title,
+                                            stringResource(filterAktif.labelRes)
+                                        ),
                                         style = MaterialTheme.typography.titleMedium,
                                         fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.onSurface
                                     )
 
                                     Text(
-                                        text = "Belum ada aktivitas pada kategori ini.",
+                                        text = stringResource(R.string.riwayat_filter_empty_subtitle),
                                         style = MaterialTheme.typography.bodyMedium,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -256,10 +289,12 @@ fun RiwayatScreen(
                         LazyColumn(
                             modifier = Modifier.fillMaxSize(),
                             contentPadding = PaddingValues(
-                                horizontal = 20.dp,
-                                vertical = 8.dp
+                                horizontal = dimensionResource(R.dimen.riwayat_screen_horizontal),
+                                vertical = dimensionResource(R.dimen.riwayat_list_vertical)
                             ),
-                            verticalArrangement = Arrangement.spacedBy(14.dp)
+                            verticalArrangement = Arrangement.spacedBy(
+                                dimensionResource(R.dimen.riwayat_spacing_14)
+                            )
                         ) {
                             if (filterAktif == FilterRiwayat.SEMUA) {
                                 data.lastStudiedMaterial?.let { materi ->
@@ -281,7 +316,7 @@ fun RiwayatScreen(
                             ) {
                                 item {
                                     JudulBagianRiwayat(
-                                        judul = "Riwayat Latihan",
+                                        judul = stringResource(R.string.riwayat_section_practice),
                                         jumlah = data.practiceHistory.size
                                     )
                                 }
@@ -306,7 +341,7 @@ fun RiwayatScreen(
                             ) {
                                 item {
                                     JudulBagianRiwayat(
-                                        judul = "Riwayat Kuis",
+                                        judul = stringResource(R.string.riwayat_section_quiz),
                                         jumlah = data.quizHistory.size
                                     )
                                 }
@@ -337,7 +372,7 @@ fun RiwayatScreen(
                             ) {
                                 item {
                                     JudulBagianRiwayat(
-                                        judul = "Percakapan AI",
+                                        judul = stringResource(R.string.riwayat_section_ai),
                                         jumlah = data.aiConversations.size
                                     )
                                 }
@@ -362,7 +397,7 @@ fun RiwayatScreen(
                             ) {
                                 item {
                                     JudulBagianRiwayat(
-                                        judul = "Evaluasi Sebelumnya",
+                                        judul = stringResource(R.string.riwayat_section_evaluation),
                                         jumlah = data.previousEvaluations.size
                                     )
                                 }
@@ -381,7 +416,11 @@ fun RiwayatScreen(
                             }
 
                             item {
-                                Spacer(modifier = Modifier.height(8.dp))
+                                Spacer(
+                                    modifier = Modifier.height(
+                                        dimensionResource(R.dimen.riwayat_spacing_8)
+                                    )
+                                )
                             }
                         }
                     }
@@ -399,7 +438,7 @@ private fun JudulBagianRiwayat(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(top = 8.dp),
+            .padding(top = dimensionResource(R.dimen.riwayat_section_top)),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
@@ -412,11 +451,16 @@ private fun JudulBagianRiwayat(
 
         Surface(
             color = MaterialTheme.colorScheme.secondaryContainer,
-            shape = RoundedCornerShape(8.dp)
+            shape = RoundedCornerShape(
+                dimensionResource(R.dimen.riwayat_radius_8)
+            )
         ) {
             Text(
                 text = jumlah.toString(),
-                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                modifier = Modifier.padding(
+                    horizontal = dimensionResource(R.dimen.riwayat_badge_horizontal_10),
+                    vertical = dimensionResource(R.dimen.riwayat_badge_vertical_4)
+                ),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSecondaryContainer
@@ -432,17 +476,23 @@ private fun KartuRiwayatTerakhirDipelajari(
 ) {
     Surface(
         color = MaterialTheme.colorScheme.primaryContainer,
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(
+            dimensionResource(R.dimen.riwayat_radius_20)
+        ),
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onBukaMateri)
     ) {
         Column(
-            modifier = Modifier.padding(18.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            modifier = Modifier.padding(
+                dimensionResource(R.dimen.riwayat_padding_18)
+            ),
+            verticalArrangement = Arrangement.spacedBy(
+                dimensionResource(R.dimen.riwayat_spacing_8)
+            )
         ) {
             Text(
-                text = "TERAKHIR DIPELAJARI",
+                text = stringResource(R.string.riwayat_last_studied_label),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onPrimaryContainer
@@ -472,7 +522,7 @@ private fun KartuRiwayatTerakhirDipelajari(
 
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                contentDescription = "Buka Materi",
+                contentDescription = stringResource(R.string.riwayat_open_material),
                 tint = MaterialTheme.colorScheme.onPrimaryContainer,
                 modifier = Modifier.align(Alignment.End)
             )
@@ -487,15 +537,21 @@ private fun ItemRiwayatLatihan(
 ) {
     Surface(
         color = MaterialTheme.colorScheme.surface,
-        shape = RoundedCornerShape(16.dp),
-        tonalElevation = 1.dp,
+        shape = RoundedCornerShape(
+            dimensionResource(R.dimen.riwayat_radius_16)
+        ),
+        tonalElevation = dimensionResource(R.dimen.riwayat_elevation_1),
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onBukaMateri)
     ) {
         Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            modifier = Modifier.padding(
+                dimensionResource(R.dimen.riwayat_padding_16)
+            ),
+            verticalArrangement = Arrangement.spacedBy(
+                dimensionResource(R.dimen.riwayat_spacing_8)
+            )
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -511,7 +567,10 @@ private fun ItemRiwayatLatihan(
                 )
 
                 Text(
-                    text = "Skor: ${item.score}",
+                    text = stringResource(
+                        R.string.riwayat_score_format,
+                        item.score.toString()
+                    ),
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary
@@ -520,7 +579,10 @@ private fun ItemRiwayatLatihan(
 
             if (item.topicTitle.isNotBlank()) {
                 Text(
-                    text = "Topik: ${item.topicTitle}",
+                    text = stringResource(
+                        R.string.riwayat_topic_format,
+                        item.topicTitle
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -533,7 +595,11 @@ private fun ItemRiwayatLatihan(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    text = "Benar ${item.correctCount} dari ${item.totalQuestions} soal",
+                    text = stringResource(
+                        R.string.riwayat_practice_correct_count,
+                        item.correctCount,
+                        item.totalQuestions
+                    ),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -557,15 +623,21 @@ private fun ItemRiwayatKuis(
 ) {
     Surface(
         color = MaterialTheme.colorScheme.surface,
-        shape = RoundedCornerShape(16.dp),
-        tonalElevation = 1.dp,
+        shape = RoundedCornerShape(
+            dimensionResource(R.dimen.riwayat_radius_16)
+        ),
+        tonalElevation = dimensionResource(R.dimen.riwayat_elevation_1),
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onKlik)
     ) {
         Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            modifier = Modifier.padding(
+                dimensionResource(R.dimen.riwayat_padding_16)
+            ),
+            verticalArrangement = Arrangement.spacedBy(
+                dimensionResource(R.dimen.riwayat_spacing_8)
+            )
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -581,7 +653,10 @@ private fun ItemRiwayatKuis(
                 )
 
                 Text(
-                    text = "Skor: ${item.score}",
+                    text = stringResource(
+                        R.string.riwayat_score_format,
+                        item.score.toString()
+                    ),
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary
@@ -590,7 +665,10 @@ private fun ItemRiwayatKuis(
 
             if (item.topicTitle.isNotBlank()) {
                 Text(
-                    text = "Topik: ${item.topicTitle}",
+                    text = stringResource(
+                        R.string.riwayat_topic_format,
+                        item.topicTitle
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -626,22 +704,28 @@ private fun ItemRiwayatAI(
     onKlik: () -> Unit
 ) {
     val labelTipe = if (percakapan.aiType == "contextual") {
-        "Contextual AI"
+        stringResource(R.string.riwayat_ai_type_contextual)
     } else {
-        "Rule-Based AI"
+        stringResource(R.string.riwayat_ai_type_rule_based)
     }
 
     Surface(
         color = MaterialTheme.colorScheme.surface,
-        shape = RoundedCornerShape(16.dp),
-        tonalElevation = 1.dp,
+        shape = RoundedCornerShape(
+            dimensionResource(R.dimen.riwayat_radius_16)
+        ),
+        tonalElevation = dimensionResource(R.dimen.riwayat_elevation_1),
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onKlik)
     ) {
         Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            modifier = Modifier.padding(
+                dimensionResource(R.dimen.riwayat_padding_16)
+            ),
+            verticalArrangement = Arrangement.spacedBy(
+                dimensionResource(R.dimen.riwayat_spacing_8)
+            )
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -650,7 +734,7 @@ private fun ItemRiwayatAI(
             ) {
                 Text(
                     text = percakapan.title.ifBlank {
-                        "Percakapan Tanpa Judul"
+                        stringResource(R.string.riwayat_ai_untitled)
                     },
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
@@ -660,7 +744,9 @@ private fun ItemRiwayatAI(
 
                 Surface(
                     color = MaterialTheme.colorScheme.secondaryContainer,
-                    shape = RoundedCornerShape(8.dp)
+                    shape = RoundedCornerShape(
+                        dimensionResource(R.dimen.riwayat_radius_8)
+                    )
                 ) {
                     Text(
                         text = labelTipe,
@@ -668,8 +754,8 @@ private fun ItemRiwayatAI(
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSecondaryContainer,
                         modifier = Modifier.padding(
-                            horizontal = 9.dp,
-                            vertical = 5.dp
+                            horizontal = dimensionResource(R.dimen.riwayat_badge_horizontal_9),
+                            vertical = dimensionResource(R.dimen.riwayat_badge_vertical_5)
                         )
                     )
                 }
@@ -705,15 +791,21 @@ private fun ItemRiwayatEvaluasi(
 ) {
     Surface(
         color = MaterialTheme.colorScheme.surface,
-        shape = RoundedCornerShape(16.dp),
-        tonalElevation = 1.dp,
+        shape = RoundedCornerShape(
+            dimensionResource(R.dimen.riwayat_radius_16)
+        ),
+        tonalElevation = dimensionResource(R.dimen.riwayat_elevation_1),
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onKlik)
     ) {
         Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            modifier = Modifier.padding(
+                dimensionResource(R.dimen.riwayat_padding_16)
+            ),
+            verticalArrangement = Arrangement.spacedBy(
+                dimensionResource(R.dimen.riwayat_spacing_8)
+            )
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -722,7 +814,10 @@ private fun ItemRiwayatEvaluasi(
             ) {
                 Text(
                     text = evaluasi.topicTitle
-                        ?: "Evaluasi Kuis #${evaluasi.quizId}",
+                        ?: stringResource(
+                            R.string.riwayat_evaluation_fallback,
+                            evaluasi.quizId.toString()
+                        ),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -730,7 +825,10 @@ private fun ItemRiwayatEvaluasi(
                 )
 
                 Text(
-                    text = "Skor: ${evaluasi.score}",
+                    text = stringResource(
+                        R.string.riwayat_score_format,
+                        evaluasi.score.toString()
+                    ),
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary
@@ -744,7 +842,11 @@ private fun ItemRiwayatEvaluasi(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    text = "${evaluasi.masteryCategory} • Tingkat: ${evaluasi.difficulty}",
+                    text = stringResource(
+                        R.string.riwayat_evaluation_meta,
+                        evaluasi.masteryCategory,
+                        evaluasi.difficulty
+                    ),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f)
