@@ -31,8 +31,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
+import com.example.studypilot.R
 import com.example.studypilot.ui.theme.ErrorRed
 import com.example.studypilot.ui.theme.ErrorSurface
 import com.example.studypilot.ui.theme.MediumBlueSecondary
@@ -48,21 +50,21 @@ import com.example.studypilot.ui.theme.WarningSurface
 
 @Composable
 fun LoadingIndicator(
-    message: String = "Memuat data...",
+    message: String = stringResource(R.string.status_loading_default),
     modifier: Modifier = Modifier
 ) {
     Box(
         modifier = modifier
             .fillMaxSize()
-            .padding(24.dp),
+            .padding(dimensionResource(R.dimen.status_padding_24)),
         contentAlignment = Alignment.Center
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             CircularProgressIndicator(
                 color = NavyPrimary,
-                strokeWidth = 3.dp
+                strokeWidth = dimensionResource(R.dimen.status_loading_stroke_3)
             )
-            Spacer(modifier = Modifier.height(14.dp))
+            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.status_spacing_14)))
             Text(
                 text = message,
                 style = MaterialTheme.typography.bodyMedium,
@@ -85,13 +87,13 @@ fun EmptyState(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(28.dp),
+            .padding(dimensionResource(R.dimen.status_padding_28)),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
         Box(
             modifier = Modifier
-                .size(64.dp)
+                .size(dimensionResource(R.dimen.status_icon_box_64))
                 .clip(CircleShape)
                 .background(SurfaceLightBlue),
             contentAlignment = Alignment.Center
@@ -100,17 +102,17 @@ fun EmptyState(
                 imageVector = icon,
                 contentDescription = null,
                 tint = MediumBlueSecondary,
-                modifier = Modifier.size(32.dp)
+                modifier = Modifier.size(dimensionResource(R.dimen.status_icon_32))
             )
         }
-        Spacer(modifier = Modifier.height(14.dp))
+        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.status_spacing_14)))
         Text(
             text = title,
             style = MaterialTheme.typography.titleMedium,
             color = TextDarkNavy,
             textAlign = TextAlign.Center
         )
-        Spacer(modifier = Modifier.height(6.dp))
+        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.status_spacing_6)))
         Text(
             text = description,
             style = MaterialTheme.typography.bodyMedium,
@@ -118,11 +120,11 @@ fun EmptyState(
             textAlign = TextAlign.Center
         )
         if (!actionLabel.isNullOrBlank() && onAction != null) {
-            Spacer(modifier = Modifier.height(18.dp))
+            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.status_spacing_18)))
             PrimaryButton(
                 text = actionLabel,
                 onClick = onAction,
-                modifier = Modifier.width(72.dp)
+                modifier = Modifier.width(dimensionResource(R.dimen.status_button_width_72))
             )
         }
     }
@@ -133,18 +135,18 @@ fun ErrorState(
     message: String,
     onRetry: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
-    retryLabel: String = "Coba Lagi"
+    retryLabel: String = stringResource(R.string.button_retry)
 ) {
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(28.dp),
+            .padding(dimensionResource(R.dimen.status_padding_28)),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
         Box(
             modifier = Modifier
-                .size(64.dp)
+                .size(dimensionResource(R.dimen.status_icon_box_64))
                 .clip(CircleShape)
                 .background(ErrorSurface),
             contentAlignment = Alignment.Center
@@ -153,17 +155,17 @@ fun ErrorState(
                 imageVector = Icons.Default.ErrorOutline,
                 contentDescription = null,
                 tint = ErrorRed,
-                modifier = Modifier.size(32.dp)
+                modifier = Modifier.size(dimensionResource(R.dimen.status_icon_32))
             )
         }
-        Spacer(modifier = Modifier.height(14.dp))
+        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.status_spacing_14)))
         Text(
-            text = "Terjadi Kesalahan",
+            text = stringResource(R.string.status_error_title),
             style = MaterialTheme.typography.titleMedium,
             color = TextDarkNavy,
             textAlign = TextAlign.Center
         )
-        Spacer(modifier = Modifier.height(6.dp))
+        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.status_spacing_6)))
         Text(
             text = message,
             style = MaterialTheme.typography.bodyMedium,
@@ -171,12 +173,12 @@ fun ErrorState(
             textAlign = TextAlign.Center
         )
         if (onRetry != null) {
-            Spacer(modifier = Modifier.height(18.dp))
+            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.status_spacing_18)))
             PrimaryButton(
                 text = retryLabel,
                 onClick = onRetry,
                 leadingIcon = Icons.Default.Refresh,
-                modifier = Modifier.width(72.dp)
+                modifier = Modifier.width(dimensionResource(R.dimen.status_button_width_72))
             )
         }
     }
@@ -186,8 +188,8 @@ fun ErrorState(
 fun ConfirmationDialog(
     title: String,
     message: String,
-    confirmText: String = "Hapus",
-    dismissText: String = "Batal",
+    confirmText: String = stringResource(R.string.button_delete),
+    dismissText: String = stringResource(R.string.button_cancel),
     isDestructive: Boolean = true,
     onConfirm: () -> Unit,
     onDismiss: () -> Unit
@@ -195,7 +197,7 @@ fun ConfirmationDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = PureWhite,
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(dimensionResource(R.dimen.status_radius_18)),
         title = {
             Text(
                 text = title,
@@ -240,14 +242,17 @@ fun StatusBadge(
 ) {
     Surface(
         modifier = modifier,
-        shape = RoundedCornerShape(8.dp),
+        shape = RoundedCornerShape(dimensionResource(R.dimen.status_radius_8)),
         color = containerColor
     ) {
         Text(
             text = text,
             style = MaterialTheme.typography.labelSmall,
             color = contentColor,
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+            modifier = Modifier.padding(
+                horizontal = dimensionResource(R.dimen.status_padding_8),
+                vertical = dimensionResource(R.dimen.status_padding_4)
+            )
         )
     }
 }
@@ -255,10 +260,26 @@ fun StatusBadge(
 @Composable
 fun ProcessingStatusBadge(status: String) {
     val (label, bg, fg) = when (status.lowercase()) {
-        "selesai" -> Triple("Selesai", SuccessSurface, SuccessGreen)
-        "diproses" -> Triple("Diproses", WarningSurface, WarningOrange)
-        "gagal" -> Triple("Gagal", ErrorSurface, ErrorRed)
-        else -> Triple("Menunggu", SurfaceLightBlue, MediumBlueSecondary)
+        "selesai" -> Triple(
+            stringResource(R.string.status_processing_done),
+            SuccessSurface,
+            SuccessGreen
+        )
+        "diproses" -> Triple(
+            stringResource(R.string.status_processing_in_progress),
+            WarningSurface,
+            WarningOrange
+        )
+        "gagal" -> Triple(
+            stringResource(R.string.status_processing_failed),
+            ErrorSurface,
+            ErrorRed
+        )
+        else -> Triple(
+            stringResource(R.string.status_processing_pending),
+            SurfaceLightBlue,
+            MediumBlueSecondary
+        )
     }
     StatusBadge(text = label, containerColor = bg, contentColor = fg)
 }
